@@ -16,7 +16,7 @@ window.CONFIG = {
   discord: "ahbangkun",
   discordId: "480747939212558347",   // opens discord.com/users/<id>
   // Website chat (WidgetBot Crate): fill in after adding WidgetBot and running /crate in the channel
-  chat: { server: "", channel: "" },
+  chat: { server: "1572946367377309767", channel: "1576225857377407136" },
   email: "",          // ← your email (shows the contact form)
   formEndpoint: "",   // ← optional Formspree endpoint
   // Drawings posted on X. img = the part after https://pbs.twimg.com/media/
