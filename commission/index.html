@@ -200,7 +200,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
     <div class="card" id="pay">
       <h3>2 · Pay with PayPal</h3>
       <p class="sub">Only pay after I've confirmed your quote.</p>
-      <label for="quote">Your quoted total (RM / MYR)</label>
+      <label for="quote">The total I quoted you (in RM)</label>
       <input id="quote" type="number" min="1" step="1" inputmode="decimal" placeholder="e.g. 120" />
       <div class="calc">
         <div><span>50% deposit (before I start)</span><b id="dep">–</b></div>
@@ -212,7 +212,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
         <a class="btn pp off" id="payDep" target="_blank" rel="noopener">Pay deposit</a>
         <a class="btn pp alt off" id="payRem" target="_blank" rel="noopener">Pay remaining</a>
       </div>
-      <p class="fine">You'll be taken to <b>paypal.me/Ahbangkun</b>. You're charged in MYR, and PayPal or your card converts it to your currency, so the final amount may differ slightly from the estimate shown here. Please add your name in the PayPal note.</p>
+      <p class="fine"><span id="payNote"></span> You'll be taken to <b>paypal.me/Ahbangkun</b>. Please add your name in the PayPal note.</p>
       <div class="closed-note">Commissions are closed, so new deposits are paused. If you already have a quote from me, you can still pay the remaining 50%.</div>
     </div>
   </section>
@@ -308,9 +308,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
     const d = ok ? Math.round(q * 50) / 100 : 0, r = ok ? Math.round((q - d) * 100) / 100 : 0;
     $('#dep').textContent = ok ? rm(d) : '–'; $('#rem').textContent = ok ? rm(r) : '–';
     $('#depL').textContent = ok ? approx(d) : ''; $('#remL').textContent = ok ? approx(r) : '';
-    const set = (a, amt, on) => { a.classList.toggle('off', !on); if (on) a.href = `${PAYPAL}/${amt.toFixed(2)}MYR`; else a.removeAttribute('href'); };
-    set($('#payDep'), d, ok && !closed); set($('#payRem'), r, ok);
-    $('#payDep').textContent = ok ? `Pay deposit · ${rm(d)}` : 'Pay deposit'; $('#payRem').textContent = ok ? `Pay remaining · ${rm(r)}` : 'Pay remaining';
+    // PayPal only allows MYR between Malaysian accounts, so overseas buyers pay in USD at today's rate.
+    const local = cur === 'MYR', usdRate = rates && rates.USD;
+    const payAmt = myr => local ? { v: myr, c: 'MYR', t: rm(myr) } : usdRate ? (v => ({ v, c: 'USD', t: 'US$' + v.toFixed(2) }))(Math.ceil(myr * usdRate * 100) / 100) : null;
+    const set = (a, myr, on, label) => { const pa = ok ? payAmt(myr) : null; const live = on && pa; a.classList.toggle('off', !live);
+      if (live) a.href = `${PAYPAL}/${pa.v.toFixed(2)}${pa.c}`; else a.removeAttribute('href'); a.textContent = pa ? `${label} · ${pa.t}` : label; };
+    set($('#payDep'), d, ok && !closed, 'Pay deposit'); set($('#payRem'), r, ok, 'Pay remaining');
+    $('#payNote').innerHTML = local ? 'Paying from Malaysia: you pay in <b>RM</b>.' : usdRate ? `Paying from outside Malaysia: PayPal charges you in <b>US dollars</b>, converted from the RM quote at today's rate. Your bank or PayPal may convert that to ${cur === 'USD' ? 'your card currency' : cur}.` : 'Exchange rates did not load, so I can\'t work out the USD amount. Please refresh, or ask me for the amount in USD.';
   }
   $('#quote').addEventListener('input', updatePay);
 
