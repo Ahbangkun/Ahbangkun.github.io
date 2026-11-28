@@ -2003,8 +2003,10 @@ start();
 })();
 </script>
 <script>
-/* Neko: Ahbangkun's assistant. Runs fully in the browser, no AI API, no data sent anywhere.
-   It only knows the public facts below + live site data, and refuses personal/private questions. */
+/* Neko v2: Ahbangkun's assistant. Runs fully in the browser: no AI API, nothing sent or stored.
+   Knows only public site info + live data; refuses personal/private questions.
+   Smarter: synonyms + typo tolerance, entity lookup (models / TikToks / comics / videos), conversation memory,
+   currency conversion, order estimates, multi-question answers, "did you mean", Malay replies. */
 (() => {
   const $ = s => document.querySelector(s), C = window.CONFIG || {}, L = C.links || {};
   const btn = $('#botBtn'), panel = $('#botPanel'), log = $('#botLog'), form = $('#botForm'), input = $('#botIn'), chipsBox = $('#botChips');
@@ -2012,123 +2014,241 @@ start();
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const link = (href, txt) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
   const go = id => `<button data-go-page="${id}">Open ${id.charAt(0).toUpperCase() + id.slice(1)} page</button>`;
-  const fmtK = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K' : n;
+  const acts = (...a) => `<div class="acts">${a.join('')}</div>`;
+  const pick = a => a[(Math.random() * a.length) | 0];
+  const num = n => Number(n).toLocaleString('en');
 
-  // ---------- live data ----------
-  let commOpen = null;
+  /* ---------- live data ---------- */
+  let commOpen = null, rates = null;
   const loadStatus = () => fetch('status.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { commOpen = j.commissions === 'open'; }).catch(() => {});
-  loadStatus();
+  const loadRates = async () => {
+    if (rates) return rates;
+    try { const c = JSON.parse(localStorage.getItem('ahb-rates') || 'null'); if (c && Date.now() - c.t < 6 * 36e5) return (rates = c.r); } catch (e) {}
+    try { const j = await fetch('https://open.er-api.com/v6/latest/MYR').then(r => r.json()); if (j && j.rates) { rates = j.rates; try { localStorage.setItem('ahb-rates', JSON.stringify({ t: Date.now(), r: rates, d: '' })); } catch (e) {} } } catch (e) {}
+    return rates;
+  };
+  loadStatus(); loadRates();
+  const hourSarawak = () => +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuching', hour: 'numeric', hour12: false }).format(new Date());
   const sarawakTime = () => new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuching', hour: 'numeric', minute: '2-digit', hour12: true, weekday: 'long' }).format(new Date());
   const liveModels = () => { const t = ($('#lvModels') || {}).textContent; return t && t !== '–' ? t : C.modelCount; };
-  const clips = (C.clips || []).slice().sort((a, b) => (b.v || 0) - (a.v || 0));
-  const topClip = (C.clips || [])[0];
 
-  // ---------- knowledge (public info only) ----------
-  const K = [
-    { id: 'private', w: 3, k: ['real name', 'full name', 'nama sebenar', 'nama penuh', 'your name irl', 'how old', 'your age', 'umur', 'birthday', 'birth date', 'born', 'address', 'alamat', 'where exactly', 'which city', 'which town', 'what city', 'live where', 'tinggal', 'school', 'sekolah', 'university', 'college', 'phone', 'number', 'whatsapp', 'nombor', 'face', 'muka', 'reveal', 'girlfriend', 'boyfriend', 'married', 'single', 'wife', 'husband', 'family', 'parents', 'siblings', 'salary', 'income', 'how much do you earn', 'earn', 'gaji', 'bank', 'ic number', 'ic', 'passport', 'ip address', 'password', 'religion', 'agama', 'race', 'bangsa', 'ethnic', 'ethnicity', 'is he malay', 'are you malay', 'is he chinese', 'are you chinese', 'malay or chinese', 'chinese or malay', 'iban', 'bidayuh', 'melanau', 'kadazan', 'muslim', 'christian', 'is he muslim', 'gay', 'straight', 'height', 'weight', 'tall', 'look like', 'photo of you', 'selfie', 'job', 'kerja', 'workplace', 'where do you work'],
-      a: () => `That one's private, so I can't share it 🙈 Ahbangkun keeps personal details (like real name, age, exact location, school or work, family and contact numbers) offline. I'm happy to help with his art, 3D models or commissions though!` },
-    { id: 'hi', k: ['hi', 'hello', 'hey', 'helo', 'hai', 'halo', 'yo', 'sup', 'konnichiwa', 'こんにちは', 'good morning', 'good evening', 'selamat'],
-      a: () => `Hi! 👋 I'm Neko, Ahbangkun's little helper. Ask me about his 3D models, TikTok, comics, art, or commissions (prices, payment, how to order).` },
-    { id: 'bot', k: ['who are you', 'are you ai', 'are you a bot', 'are you real', 'robot', 'neko', 'what are you', 'chatgpt'],
-      a: () => `I'm Neko 🐱, a small helper bot on Ahbangkun's site. I'm not a person and not a big AI: I only know the public info on this website, so I can't see private stuff and I don't store your messages.` },
-    { id: 'who', k: ['who is', 'who are', 'about', 'ahbangkun', 'introduce', 'siapa', 'tell me about', 'what do you do', 'what does he do', 'creator', 'artist'],
-      a: () => `Ahbangkun is a Blender 3D artist and digital creator from Sarawak, Malaysia 🇲🇾 Most of the work is tokusatsu (transformation belts, devices, weapons and heroes from Kamen Rider, Ultraman and Super Sentai), plus anime fan art, comics and gaming videos.<div class="acts">${go('profile')}${go('models')}</div>` },
-    { id: 'where', k: ['where', 'from', 'country', 'malaysia', 'sarawak', 'borneo', 'location', 'negeri', 'dari mana'],
-      a: () => `Ahbangkun is based in Sarawak, Malaysia 🇲🇾 (that's as specific as it gets, for privacy). It's ${sarawakTime()} there right now.` },
-    { id: 'time', k: ['what time', 'time there', 'time now', 'timezone', 'time zone', 'pukul', 'jam'],
-      a: () => `It's ${sarawakTime()} in Sarawak (Malaysia time, UTC+8).` },
-    { id: 'commstatus', k: ['open', 'closed', 'close', 'available', 'slot', 'slots', 'accept', 'taking', 'buka', 'tutup', 'commission open', 'commissions open', 'status'],
-      a: () => commOpen === null ? `Let me check… try again in a second, or look at the badge on the Home page.` : commOpen
-        ? `Good news: commissions are <b>open</b> right now ✅<div class="acts">${go('commissions')}</div>`
-        : `Commissions are <b>closed</b> for now ⛔ The status updates automatically from Ahbangkun's TikTok bio, so follow ${link(L.tiktok, 'TikTok')} to catch the next opening.<div class="acts">${go('commissions')}</div>` },
-    { id: 'price', w: 1.4, k: ['price', 'prices', 'cost', 'how much', 'harga', 'berapa', 'rate', 'rates', 'charge', 'rm', 'usd', 'dollar', 'cheap', 'expensive', 'budget', 'quote'],
-      a: () => `Low-poly 3D model commissions start at:<br>• <b>Simple / Chibi</b> from RM50<br>• <b>Standard</b> character from RM100<br>• <b>Props</b> from RM10<br>These are starting prices; the final quote depends on complexity. The Commissions page shows them in your own currency.<div class="acts">${go('commissions')}</div>` },
-    { id: 'howto', k: ['how to commission', 'how do i commission', 'order', 'request', 'process', 'steps', 'how to order', 'how to buy', 'commission', 'commissions', 'tempah', 'nak commission', 'hire'],
-      a: () => `How it works: 1) send your reference 2) describe what you need 3) get a price estimate 4) pay a 50% deposit 5) modeling begins 6) get progress previews 7) pay the remaining 50% 8) receive your 3D files. You can fill the request form on the Commissions page and send it via TikTok DM.<div class="acts">${go('commissions')}</div>` },
-    { id: 'pay', w: 1.3, k: ['pay', 'payment', 'paypal', 'sociabuzz', 'bayar', 'pembayaran', 'deposit', 'card', 'credit card', 'duitnow', 'tng', 'touch n go', 'bank transfer', 'currency'],
-      a: () => `Payment is a 50% deposit before work starts and 50% before the final files are delivered. You can pay with <b>PayPal</b> (overseas buyers pay in USD, Malaysians in RM) or <b>Sociabuzz</b>. The Commissions page has ready-made PayPal buttons once you have a quote.<div class="acts">${go('commissions')}</div>` },
-    { id: 'time2', k: ['how long', 'how many days', 'duration', 'deadline', 'turnaround', 'rush', 'urgent', 'berapa lama', 'fast'],
-      a: () => `A commission can take from about 2 days to a month, depending on complexity and workload. Rush orders may have an extra fee.` },
-    { id: 'policy', k: ['refund', 'cancel', 'revision', 'revisions', 'change', 'policy', 'terms', 'rules', 'tos'],
-      a: () => `Policy in short: no refunds once modeling has started; if Ahbangkun has to cancel on his side, 30% of the deposit is refunded; final files are delivered after full payment; major revisions or design changes may cost extra.<div class="acts">${go('commissions')}</div>` },
-    { id: 'files', k: ['format', 'formats', 'file', 'files', 'fbx', 'obj', 'blend', 'rig', 'rigging', 'rigged', 'animation ready', 'vrchat', 'game ready', 'unity', '3d print', 'printing'],
-      a: () => `Models are delivered as <b>.BLEND, .FBX or .OBJ</b>. Rigging is <b>not</b> included. Clear references (front / side / back) help a lot.` },
-    { id: 'refuse', k: ['nsfw', '18+', 'gore', 'politic', 'political', 'hate', 'won\'t you', 'dont do', 'don\'t do', 'refuse', 'not allowed'],
-      a: () => `Ahbangkun may refuse commissions involving hate speech, gore or extreme violence, political content, sensitive or controversial subjects, offensive imagery, or anything he's uncomfortable making.` },
-    { id: 'tools', k: ['software', 'blender', 'tool', 'tools', 'program', 'app do you use', 'what do you use', 'zbrush', 'maya', 'substance'],
-      a: () => `The main tool is <b>Blender</b> for 3D modeling and animation. Models are shared on Sketchfab, and videos go on TikTok and YouTube.` },
-    { id: 'models', k: ['model', 'models', 'sketchfab', '3d', 'download', 'free model', 'belt', 'weapon', 'prop', 'stl'],
-      a: () => `There are ${liveModels()} 3D models on ${link(L.sketchfab, 'Sketchfab')}, most of them free to download. Popular ones include ${(C.models || []).slice(0, 3).map(m => esc(m.title)).join(', ')}.<div class="acts">${go('models')}</div>` },
-    { id: 'tiktok', k: ['tiktok', 'followers', 'viral', 'most viewed', 'popular video', 'famous', 'views', 'likes'],
-      a: () => `On ${link(L.tiktok, 'TikTok')} Ahbangkun has 65.8K followers and 1.7M likes. The most-watched video is <b>${esc(topClip ? topClip.title : 'Kamen Rider Wizard')}</b> with over 1.1M views.<div class="acts">${go('tiktok')}</div>` },
-    { id: 'videos', k: ['youtube', 'video', 'videos', 'gaming', 'game', 'games', 'pubg', 'gta', 'valheim', 'zomboid', 'montage', 'edit', 'editing', 'stream', 'live'],
-      a: () => `On ${link(L.youtube, 'YouTube')} and ${link(L.instagram, 'Instagram')} you'll find 3D animations, art and gaming videos, from PUBG montages to Valheim and Project Zomboid with friends.<div class="acts">${go('videos')}</div>` },
-    { id: 'webtoon', k: ['webtoon', 'comic', 'comics', 'manhwa', 'series', 'story', 'good guy', 'isekai', 'demon', 'canvas', 'read'],
-      a: () => `Ahbangkun makes comics too! Three WEBTOON Canvas series: <b>${(C.webtoons || []).map(w => esc(w.title)).join('</b>, <b>')}</b>. You can read them right on this site.<div class="acts">${go('webtoon')}</div>` },
-    { id: 'art', k: ['art', 'drawing', 'draw', 'fan art', 'fanart', 'illustration', 'sketch', 'paint', 'vtuber', 'lukisan'],
-      a: () => `Fan art of anime, VTubers and tokusatsu, posted on ${link(L.twitter, 'X')} and ${link(L.instagram, 'Instagram')}. The Art page collects them.<div class="acts">${go('art')}</div>` },
-    { id: 'fandom', k: ['favorite', 'favourite', 'fav', 'like', 'fandom', 'kamen rider', 'ultraman', 'sentai', 'tokusatsu', 'anime', 'gundam', 'one piece', 'kaiju', 'kagurabachi', 'ryukendo', 'ichi the witch', 'suka'],
-      a: () => `Favourite fandoms: Kamen Rider, Ultraman, Super Sentai, Gundam, One Piece, Kaiju No. 8, Kagurabachi, Ryukendo and Ichi the Witch. Tokusatsu is the big one! 🦗` },
-    { id: 'skills', k: ['skill', 'skills', 'can you', 'what can he', 'animation', 'animate', '2d', 'coding', 'code', 'storyboard'],
-      a: () => `Skills: ${(C.skills || []).map(s => esc(s.name)).join(', ')}.<div class="acts">${go('skills')}</div>` },
-    { id: 'lang', k: ['japanese', 'nihongo', 'language', 'languages', 'speak', 'english', 'malay', 'bahasa', 'chinese'],
-      a: () => `The site is in English, and Ahbangkun is learning Japanese as a beginner (よろしく!). Feel free to ask in English or Malay.` },
-    { id: 'contact', k: ['contact', 'discord', 'dm', 'message', 'reach', 'email', 'talk to', 'hubungi', 'inbox', 'social', 'socials', 'instagram', 'twitter', ' x '],
-      a: () => `Best way to reach Ahbangkun: a DM on ${link(L.tiktok, 'TikTok')} or Discord (@${esc(C.discord || 'ahbangkun')}). Socials: ${link(L.youtube, 'YouTube')}, ${link(L.instagram, 'Instagram')}, ${link(L.twitter, 'X')}, ${link(L.sketchfab, 'Sketchfab')}.<div class="acts">${go('contact')}</div>` },
-    { id: 'learn', k: ['learn blender', 'how to learn', 'tutorial', 'tips', 'teach', 'beginner', 'start 3d', 'belajar'],
-      a: () => `Ahbangkun doesn't run classes, but watching the 3D work on ${link(L.tiktok, 'TikTok')} and ${link(L.youtube, 'YouTube')} and downloading the free models on ${link(L.sketchfab, 'Sketchfab')} to study is a great start. Blender itself is free!` },
-    { id: 'site', k: ['help', 'what can you', 'menu', 'options', 'website', 'site', 'features', 'cat', 'pet'],
-      a: () => `I can answer questions about Ahbangkun's work, socials, comics and commissions. Tip: tap the calico cat on the Home page to pet it 🐾` },
-    { id: 'thanks', k: ['thanks', 'thank you', 'thx', 'ty', 'terima kasih', 'arigato', 'ありがとう', 'nice', 'cool', 'awesome', 'love', 'great'],
-      a: () => `You're welcome! 💜 If you like the work, a follow on ${link(L.tiktok, 'TikTok')} or a tap on the ♥ button means a lot.` },
-    { id: 'bye', k: ['bye', 'goodbye', 'see you', 'cya', 'jumpa lagi', 'sayonara'], a: () => `Bye bye! 👋 Come back anytime.` }
-  ];
-
-  // ---------- matching ----------
-  const norm = t => ' ' + t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9'+぀-ヿ一-鿿 ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  /* ---------- text normalising ---------- */
+  const SYN = { commision: 'commission', comission: 'commission', comision: 'commission', commisions: 'commission', comm: 'commission', comms: 'commission', komisen: 'commission', komisyen: 'commission', commish: 'commission', tempahan: 'commission',
+    harga: 'price', prise: 'price', pricing: 'price', cost: 'price', costs: 'price', rate: 'price', rates: 'price', berapa: 'price', how_much: 'price',
+    bayar: 'pay', payment: 'pay', pembayaran: 'pay', paid: 'pay', paying: 'pay', paypal: 'paypal', pp: 'paypal',
+    u: 'you', ur: 'your', r: 'are', pls: 'please', plz: 'please', thx: 'thanks', ty: 'thanks', tq: 'thanks',
+    models: 'model', modelling: 'model', modeling: 'model', 'three-d': '3d', komik: 'comic', comics: 'comic', manhwa: 'comic', drawings: 'drawing', lukisan: 'drawing',
+    vids: 'video', vid: 'video', videos: 'video', yt: 'youtube', ig: 'instagram', insta: 'instagram', twt: 'twitter', tt: 'tiktok', tik: 'tiktok',
+    buka: 'open', tutup: 'closed', close: 'closed', tak: 'not', x: 'not', nak: 'want', boleh: 'can', saya: 'i', awak: 'you', kau: 'you', dia: 'he' };
+  const stem = w => w.length > 4 ? w.replace(/(ies)$/, 'y').replace(/(ing|ed)$/, '').replace(/(?<!s)s$/, '') : w;
+  const norm = t => t.toLowerCase().replace(/[’`]/g, "'").replace(/how much/g, 'how_much').replace(/[^a-z0-9'+_぀-ヿ一-鿿 ]+/g, ' ').split(/\s+/).filter(Boolean).map(w => SYN[w] || w).map(w => SYN[stem(w)] || stem(w));
   const near = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, d = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } } return d + (a.length - i) + (b.length - j) <= 1; };
-  const answer = q => {
-    const t = norm(q), words = t.trim().split(' ');
-    let best = null, bestS = 0;
-    for (const it of K) {
-      let s = 0;
-      for (const k of it.k) {
-        const kk = ' ' + k.trim() + ' ';
-        if (t.includes(kk)) s += k.includes(' ') ? 2 : 1;
-        else if (!k.includes(' ') && k.length >= 5 && words.some(w => w.length >= 4 && near(w, k))) s += .7;
-      }
-      s *= it.w || 1;
-      if (s > bestS) { bestS = s; best = it; }
-    }
-    if (best && bestS >= .7) return best.a();
-    return `Hmm, I'm not sure about that one 🤔 I only know the public stuff on this site. Try one of the buttons below, or ask Ahbangkun directly on ${link(L.tiktok, 'TikTok')}.`;
+  const isMalay = t => /\b(apa|berapa|boleh|saya|nak|macam ?mana|bila|tak|ke|ada|tu|ni|dengan|untuk|harga|bayar|buka|tutup|komisen|siapa|mana|awak|kau|terima kasih)\b/i.test(t);
+
+  /* ---------- prices / currency / order estimate ---------- */
+  const PRICE = { chibi: 50, simple: 50, standard: 100, character: 100, prop: 10, props: 10, weapon: 10, belt: 10 };
+  const CUR = { usd: 'USD', dollar: 'USD', dollars: 'USD', us: 'USD', eur: 'EUR', euro: 'EUR', euros: 'EUR', gbp: 'GBP', pound: 'GBP', pounds: 'GBP', sgd: 'SGD', idr: 'IDR', rupiah: 'IDR', php: 'PHP', peso: 'PHP', pesos: 'PHP', thb: 'THB', baht: 'THB', jpy: 'JPY', yen: 'JPY', krw: 'KRW', won: 'KRW', aud: 'AUD', cad: 'CAD', inr: 'INR', rupee: 'INR', vnd: 'VND', dong: 'VND', cny: 'CNY', yuan: 'CNY', rmb: 'CNY', hkd: 'HKD', twd: 'TWD', brl: 'BRL', real: 'BRL', myr: 'MYR', ringgit: 'MYR' };
+  const curIn = w => { for (const x of w) if (CUR[x]) return CUR[x]; return null; };
+  const money = (myr, cur) => { if (!cur || cur === 'MYR' || !rates || !rates[cur]) return ''; try { return ' ≈ ' + new Intl.NumberFormat('en', { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(Math.round(myr * rates[cur])); } catch (e) { return ''; } };
+  const WORDNUM = { a: 1, an: 1, one: 1, satu: 1, two: 2, dua: 2, three: 3, tiga: 3, four: 4, empat: 4, five: 5, lima: 5 };
+  const orderEstimate = w => {
+    const items = []; for (let i = 0; i < w.length; i++) { const p = PRICE[w[i]] ?? PRICE[stem(w[i])]; if (p == null) continue; const prev = w[i - 1], n = /^\d+$/.test(prev) ? +prev : WORDNUM[prev] || 1; items.push([w[i].replace(/s$/, ''), n, p]); }
+    if (items.length < 2 && !(items.length === 1 && items[0][1] > 1)) return null;
+    const total = items.reduce((s, [, n, p]) => s + n * p, 0);
+    return { items, total };
   };
 
-  // ---------- UI ----------
+  /* ---------- entities (public items on the site) ---------- */
+  const ENT = [];
+  (C.models || []).forEach(m => ENT.push({ type: 'model', name: m.title, d: m }));
+  (C.clips || []).forEach(c => ENT.push({ type: 'clip', name: c.title, d: c }));
+  (C.webtoons || []).forEach(w => ENT.push({ type: 'webtoon', name: w.title, d: w }));
+  (C.videos || []).forEach(v => ENT.push({ type: 'video', name: v.title, d: v }));
+  const STOP = new Set(['kamen', 'rider', 'the', 'a', 'of', 'and', 'ultraman', 'sentai', 'no', 'no.1', 'is', 'i', 'as', 'm', "i'm", 'funny', 'montage', 'part']);
+  const findEntities = w => {
+    const hits = [];
+    for (const e of ENT) {
+      const tw = norm(e.name), key = tw.filter(x => !STOP.has(x) && x.length > 1);
+      if (!key.length) continue;
+      const got = key.filter(k => w.some(x => x === k || (k.length >= 5 && near(x, k)))).length;
+      if (got && got / key.length >= .5) hits.push({ e, s: got / key.length + got * .1 });
+    }
+    return hits.sort((a, b) => b.s - a.s);
+  };
+  const describe = e => {
+    const d = e.d;
+    if (e.type === 'model') return `<b>${esc(d.title)}</b> is one of Ahbangkun's 3D models${d.fr ? ` (${esc(d.fr)})` : ''}. ${esc(d.desc || '')} It has ${num(d.views || 0)} views${d.downloads ? ` and ${num(d.downloads)} downloads` : ''} on Sketchfab.` + acts(link('https://sketchfab.com/models/' + d.uid, 'View on Sketchfab ↗'), go('models'));
+    if (e.type === 'clip') return `<b>${esc(d.title)}</b> is one of the most-watched TikToks, with ${esc(d.views)} views.` + acts(link(`https://www.tiktok.com/@ahbangkun/video/${d.id}`, 'Watch on TikTok ↗'), go('tiktok'));
+    if (e.type === 'webtoon') return `<b>${esc(d.title)}</b> is a ${esc((d.genre || '').toLowerCase())} WEBTOON Canvas series by Ahbangkun: ${esc(d.summary || '')} (${(d.eps || []).length} episode${(d.eps || []).length === 1 ? '' : 's'}).` + acts(link(d.url, 'Read on WEBTOON ↗'), go('webtoon'));
+    if (e.type === 'video') return `<b>${esc(d.title)}</b> is on Ahbangkun's ${d.src === 'yt' ? 'YouTube' : 'Instagram'} (${esc(d.cat)}).` + acts(go('videos'));
+  };
+
+  /* ---------- intents ---------- */
+  const ms = (en, my) => lang => lang === 'ms' && my ? my : en;
+  const K = [
+    { id: 'private', label: 'Privacy', w: 3, k: ['real name', 'full name', 'nama sebenar', 'nama penuh', 'how old', 'your age', 'umur', 'birthday', 'birth date', 'born', 'address', 'alamat', 'where exactly', 'which city', 'which town', 'what city', 'live where', 'tinggal', 'school', 'sekolah', 'university', 'college', 'phone', 'number', 'whatsapp', 'nombor', 'face', 'muka', 'reveal', 'girlfriend', 'boyfriend', 'married', 'single', 'wife', 'husband', 'family', 'parents', 'siblings', 'salary', 'income', 'earn', 'gaji', 'bank', 'ic number', 'ic', 'passport', 'ip address', 'password', 'religion', 'agama', 'race', 'bangsa', 'ethnic', 'ethnicity', 'malay or', 'chinese or', 'is he malay', 'is he chinese', 'are you malay', 'are you chinese', 'iban', 'bidayuh', 'melanau', 'kadazan', 'muslim', 'christian', 'gay', 'straight', 'height', 'weight', 'tall', 'look like', 'photo of you', 'selfie', 'job', 'kerja', 'workplace', 'where do you work'],
+      a: ms(`That one's private, so I can't share it 🙈 Ahbangkun keeps personal details (real name, age, exact location, school or work, family, contact numbers) offline. Happy to help with the art, 3D models or commissions though!`,
+            `Yang tu peribadi, jadi saya tak boleh kongsi 🙈 Ahbangkun simpan maklumat peribadi (nama sebenar, umur, lokasi tepat, sekolah/kerja, keluarga, nombor telefon) secara offline. Tapi saya boleh bantu pasal art, model 3D atau komisen!`) },
+    { id: 'hi', label: 'Hi', k: ['hi', 'hello', 'hey', 'helo', 'hai', 'halo', 'yo', 'sup', 'konnichiwa', 'こんにちは', 'good morning', 'good evening', 'selamat', 'assalamualaikum', 'salam'],
+      a: lang => { const h = hourSarawak(), part = h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening';
+        return lang === 'ms' ? `Hai! 👋 Saya Neko, pembantu Ahbangkun. Tanya saya pasal model 3D, TikTok, komik, art atau komisen.`
+          : pick([`Hi! 👋 I'm Neko, Ahbangkun's little helper. Ask me about 3D models, TikTok, comics, art or commissions.`, `Hey there! 🐱 It's ${part} in Sarawak. What would you like to know about Ahbangkun's work?`]); } },
+    { id: 'bot', label: 'About Neko', k: ['who are you', 'are you ai', 'are you a bot', 'are you real', 'robot', 'neko', 'what are you', 'chatgpt', 'smart'],
+      a: () => `I'm Neko 🐱, a helper bot on Ahbangkun's site. I'm not a person and not a big AI: I only know the public info on this website, I remember our chat only until you close this tab, and I never store or send your messages.` },
+    { id: 'who', label: 'Who is Ahbangkun', k: ['who is', 'who are', 'about', 'ahbangkun', 'introduce', 'siapa', 'tell me about', 'what do you do', 'what does he do', 'creator', 'artist'],
+      a: ms(`Ahbangkun is a Blender 3D artist and digital creator from Sarawak, Malaysia 🇲🇾 Mostly tokusatsu (transformation belts, devices, weapons and heroes from Kamen Rider, Ultraman and Super Sentai), plus anime fan art, WEBTOON comics and gaming videos.` + acts(go('profile'), go('models')),
+            `Ahbangkun ialah artis 3D Blender dan pencipta digital dari Sarawak, Malaysia 🇲🇾 Kebanyakannya tokusatsu (tali pinggang transformasi, senjata dan hero Kamen Rider, Ultraman, Super Sentai), fan art anime, komik WEBTOON dan video gaming.` + acts(go('profile'), go('models'))),
+      more: () => `More about Ahbangkun: the most-watched TikTok passes 1.1M views, there are ${liveModels()} models on Sketchfab (most free), three WEBTOON Canvas series, and gaming videos with friends. Also learning Japanese! よろしく` },
+    { id: 'where', label: 'Location', k: ['where', 'from', 'country', 'malaysia', 'sarawak', 'borneo', 'location', 'negeri', 'dari mana', 'mana'],
+      a: () => `Ahbangkun is based in Sarawak, Malaysia 🇲🇾 (that's as specific as it gets, for privacy). It's ${sarawakTime()} there right now.` },
+    { id: 'time', label: 'Time there', k: ['what time', 'time there', 'time now', 'timezone', 'time zone', 'pukul', 'jam', 'awake', 'sleep', 'online'],
+      a: () => { const h = hourSarawak(); return `It's ${sarawakTime()} in Sarawak (UTC+8).` + (h >= 1 && h < 8 ? ` Probably a sleepy hour there 😴 so replies may take a bit.` : ''); } },
+    { id: 'status', label: 'Are commissions open?', k: ['open', 'closed', 'available', 'slot', 'slots', 'accept', 'taking', 'status', 'still open'],
+      a: lang => commOpen === null ? `Checking… ask again in a second, or look at the badge on the Home page.` : commOpen
+        ? (lang === 'ms' ? `Berita baik: komisen sedang <b>dibuka</b> ✅` : `Good news: commissions are <b>open</b> right now ✅`) + acts(go('commissions'))
+        : (lang === 'ms' ? `Komisen <b>ditutup</b> buat masa ini ⛔ Status dikemas kini secara automatik dari bio TikTok Ahbangkun.` : `Commissions are <b>closed</b> for now ⛔ This updates automatically from Ahbangkun's TikTok bio, so follow ${link(L.tiktok, 'TikTok')} to catch the next opening.`) + acts(go('commissions')) },
+    { id: 'price', label: 'Prices', w: 1.4, k: ['price', 'how_much', 'rm', 'usd', 'cheap', 'expensive', 'budget', 'quote', 'charge', 'chibi', 'standard', 'prop', 'estimate', 'total'],
+      a: (lang, ctx) => { const cur = ctx.cur;
+        return (lang === 'ms' ? `Harga permulaan komisen model 3D low-poly:` : `Low-poly 3D model commissions start at:`) +
+          `<br>• <b>Simple / Chibi</b> from RM50${money(50, cur)}<br>• <b>Standard</b> character from RM100${money(100, cur)}<br>• <b>Props</b> from RM10${money(10, cur)}<br>` +
+          (lang === 'ms' ? `Harga akhir bergantung pada kerumitan model.` : `These are starting prices; the final quote depends on complexity.` + (cur && cur !== 'MYR' && !rates ? ' (Exchange rates are still loading, ask again in a moment.)' : '')) + acts(go('commissions')); },
+      more: () => `Tip: ask me things like "price in USD" or "2 props and a chibi" and I'll work it out. Rush orders and major revisions may cost extra.` },
+    { id: 'howto', label: 'How to order', k: ['how to commission', 'how do i commission', 'order', 'request', 'process', 'steps', 'how to order', 'how to buy', 'commission', 'hire', 'want', 'get one', 'buy'],
+      a: ms(`How it works: 1) send your reference 2) describe what you need 3) get a price estimate 4) pay a 50% deposit 5) modeling begins 6) get progress previews 7) pay the remaining 50% 8) receive your 3D files. Use the request form on the Commissions page and send it by TikTok DM.` + acts(go('commissions')),
+            `Caranya: 1) hantar rujukan 2) terangkan apa yang anda mahu 3) dapat anggaran harga 4) bayar deposit 50% 5) model mula dibuat 6) dapat preview 7) bayar baki 50% 8) terima fail 3D. Guna borang di halaman Commissions dan hantar melalui DM TikTok.` + acts(go('commissions'))),
+      more: () => `Clear references help most: front, side and back views if you have them. Rigging isn't included, and files come as .BLEND, .FBX or .OBJ.` },
+    { id: 'pay', label: 'How do I pay?', w: 1.3, k: ['pay', 'paypal', 'sociabuzz', 'deposit', 'card', 'credit card', 'duitnow', 'tng', 'touch n go', 'bank transfer', 'currency'],
+      a: ms(`Payment is 50% deposit before work starts and 50% before the final files. Pay with <b>PayPal</b> (overseas buyers pay in USD, Malaysians in RM) or <b>Sociabuzz</b>. The Commissions page has ready-made PayPal buttons once you have a quote.` + acts(go('commissions')),
+            `Bayaran: deposit 50% sebelum kerja bermula, baki 50% sebelum fail akhir. Boleh bayar melalui <b>PayPal</b> atau <b>Sociabuzz</b>. Halaman Commissions ada butang PayPal selepas anda dapat sebut harga.` + acts(go('commissions'))) },
+    { id: 'duration', label: 'How long?', k: ['how long', 'how many days', 'duration', 'deadline', 'turnaround', 'rush', 'urgent', 'berapa lama', 'fast', 'when ready', 'week'],
+      a: ms(`A commission takes about 2 days to a month, depending on complexity and workload. Rush orders may have an extra fee.`, `Komisen ambil masa lebih kurang 2 hari hingga sebulan, bergantung pada kerumitan dan beban kerja. Tempahan segera mungkin ada caj tambahan.`) },
+    { id: 'policy', label: 'Refunds & policy', k: ['refund', 'cancel', 'revision', 'change', 'policy', 'terms', 'rules', 'tos', 'guarantee'],
+      a: () => `Policy in short: no refunds once modeling has started; if Ahbangkun has to cancel on his side, 30% of the deposit is refunded; files are delivered after full payment; major revisions or design changes may cost extra.` + acts(go('commissions')) },
+    { id: 'files', label: 'File formats', k: ['format', 'file', 'fbx', 'obj', 'blend', 'rig', 'rigging', 'rigged', 'vrchat', 'game ready', 'unity', 'unreal', '3d print', 'print', 'stl', 'texture'],
+      a: () => `Models come as <b>.BLEND, .FBX or .OBJ</b>. Rigging is <b>not</b> included. Clear references (front / side / back) help a lot.` },
+    { id: 'refuse', label: "What won't he make?", k: ['nsfw', '18+', 'gore', 'politic', 'political', 'hate', "won't", 'dont do', "don't do", 'refuse', 'not allowed', 'lewd'],
+      a: () => `Ahbangkun may refuse commissions involving hate speech, gore or extreme violence, political content, sensitive or controversial subjects, offensive imagery, or anything he's uncomfortable making.` },
+    { id: 'tools', label: 'Software', k: ['software', 'blender', 'tool', 'program', 'app', 'use', 'zbrush', 'maya', 'substance', 'pc', 'computer'],
+      a: () => `The main tool is <b>Blender</b> for 3D modeling and animation (it's free!). Models go on Sketchfab, videos on TikTok and YouTube.` },
+    { id: 'models', label: 'Free 3D models', k: ['model', 'sketchfab', '3d', 'download', 'free', 'belt', 'weapon', 'device', 'best model', 'popular model'],
+      a: () => `There are ${liveModels()} 3D models on ${link(L.sketchfab, 'Sketchfab')}, most free to download. Popular ones: ${(C.models || []).slice(0, 4).map(m => esc(m.title)).join(', ')}. Ask me about any of them by name!` + acts(go('models')),
+      more: () => `Some more: ${(C.models || []).slice(4, 10).map(m => esc(m.title)).join(', ')}.` + acts(link(L.sketchfab, 'All models on Sketchfab ↗')) },
+    { id: 'tiktok', label: 'TikTok', k: ['tiktok', 'followers', 'viral', 'most viewed', 'popular video', 'famous', 'views', 'likes', 'best video'],
+      a: () => `On ${link(L.tiktok, 'TikTok')}: 65.8K followers and 1.7M likes. Top videos: ${(C.clips || []).slice(0, 3).map(c => `<b>${esc(c.title)}</b> (${esc(c.views)})`).join(', ')}.` + acts(go('tiktok')),
+      more: () => `More popular TikToks: ${(C.clips || []).slice(3, 9).map(c => `${esc(c.title)} (${esc(c.views)})`).join(', ')}.` },
+    { id: 'videos', label: 'Videos', k: ['youtube', 'video', 'gaming', 'game', 'pubg', 'gta', 'valheim', 'zomboid', 'montage', 'edit', 'editing', 'stream', 'live', 'play'],
+      a: () => `On ${link(L.youtube, 'YouTube')} and ${link(L.instagram, 'Instagram')}: 3D animations, art and gaming videos, from PUBG montages to Valheim and Project Zomboid with friends.` + acts(go('videos')) },
+    { id: 'webtoon', label: 'Comics', k: ['webtoon', 'comic', 'series', 'story', 'canvas', 'read', 'manga', 'episode'],
+      a: () => `Three WEBTOON Canvas series: ${(C.webtoons || []).map(w => `<b>${esc(w.title)}</b> (${esc((w.genre || '').toLowerCase())})`).join(', ')}. You can read them right here. Ask me about one by name!` + acts(go('webtoon')) },
+    { id: 'art', label: 'Art', k: ['art', 'drawing', 'draw', 'fan art', 'fanart', 'illustration', 'sketch', 'paint', 'vtuber', 'oc', 'original character'],
+      a: () => `Fan art of anime, VTubers and tokusatsu, posted on ${link(L.twitter, 'X')} and ${link(L.instagram, 'Instagram')}. (No original characters, it's all fan art.) The Art page collects them.` + acts(go('art')) },
+    { id: 'fandom', label: 'Favourites', k: ['favorite', 'favourite', 'fav', 'like', 'fandom', 'kamen rider', 'ultraman', 'sentai', 'tokusatsu', 'anime', 'gundam', 'one piece', 'kaiju', 'kagurabachi', 'ryukendo', 'ichi the witch', 'suka', 'love'],
+      a: () => `Favourite fandoms: Kamen Rider, Ultraman, Super Sentai, Gundam, One Piece, Kaiju No. 8, Kagurabachi, Ryukendo and Ichi the Witch. Tokusatsu is the big one! 🦗` },
+    { id: 'skills', label: 'Skills', k: ['skill', 'can he', 'animation', 'animate', '2d', 'coding', 'code', 'storyboard', 'good at', 'talent'],
+      a: () => `Skills: ${(C.skills || []).map(s => esc(s.name)).join(', ')}.` + acts(go('skills')) },
+    { id: 'lang', label: 'Languages', k: ['japanese', 'nihongo', 'language', 'speak', 'english', 'bahasa', 'chinese language', 'translate'],
+      a: () => `The site is in English, and Ahbangkun is learning Japanese as a beginner (よろしく!). You can ask me in English or Malay.` },
+    { id: 'contact', label: 'Contact', k: ['contact', 'discord', 'dm', 'message', 'reach', 'email', 'talk', 'hubungi', 'inbox', 'social', 'instagram', 'twitter', 'collab', 'collaboration', 'sponsor', 'business'],
+      a: () => `Best way to reach Ahbangkun: a DM on ${link(L.tiktok, 'TikTok')} or Discord (@${esc(C.discord || 'ahbangkun')}). Socials: ${link(L.youtube, 'YouTube')}, ${link(L.instagram, 'Instagram')}, ${link(L.twitter, 'X')}, ${link(L.sketchfab, 'Sketchfab')}.` + acts(go('contact')) },
+    { id: 'learn', label: 'Learning Blender', k: ['learn', 'tutorial', 'tips', 'teach', 'beginner', 'start', 'belajar', 'advice', 'how to make'],
+      a: () => `Ahbangkun doesn't run classes, but a great start is: get Blender (free), download some of the free models on ${link(L.sketchfab, 'Sketchfab')} to study how they're built, and watch the 3D work on ${link(L.tiktok, 'TikTok')}.` },
+    { id: 'support', label: 'Support Ahbangkun', w: 1.3, k: ['support', 'donate', 'donation', 'tip', 'help him', 'ko-fi', 'kofi', 'gift'],
+      a: () => `Thanks for wanting to support! 💜 You can send a tip on ${link('https://sociabuzz.com/ahbangkun/tribe', 'Sociabuzz')}, follow on ${link(L.tiktok, 'TikTok')}, or tap the ♥ button at the bottom of the site.` },
+    { id: 'site', label: 'What can you do?', k: ['help', 'what can you', 'menu', 'options', 'website', 'site', 'features', 'cat', 'pet', 'secret', 'easter egg'],
+      a: () => `I can answer questions about Ahbangkun's work, socials, comics and commissions, convert prices to your currency, and add up an order (try "2 props and a chibi in USD"). Secret: tap the calico cat on the Home page to pet it 🐾` },
+    { id: 'thanks', label: 'Thanks', k: ['thanks', 'thank you', 'terima kasih', 'arigato', 'ありがとう', 'nice', 'cool', 'awesome', 'great', 'good bot', 'mantap', 'best'],
+      a: lang => lang === 'ms' ? `Sama-sama! 💜` : pick([`You're welcome! 💜 A follow on ${link(L.tiktok, 'TikTok')} or a tap on the ♥ button means a lot.`, `Anytime! 🐾`, `Happy to help! 💜`]) },
+    { id: 'bye', label: 'Bye', k: ['bye', 'goodbye', 'see you', 'cya', 'jumpa lagi', 'sayonara', 'gtg'], a: () => pick([`Bye bye! 👋 Come back anytime.`, `See you! 🐱`]) }
+  ];
+  // IDF-style weight: keywords shared by many intents count less
+  const kwCount = {}; K.forEach(it => it.k.forEach(k => { kwCount[k] = (kwCount[k] || 0) + 1; }));
+  const scoreIntents = (text, words) => {
+    const t = ' ' + words.join(' ') + ' ', raw = ' ' + text.toLowerCase() + ' ';
+    return K.map(it => {
+      let s = 0;
+      for (const k of it.k) {
+        const kn = ' ' + norm(k).join(' ') + ' ', idf = 1 / Math.sqrt(kwCount[k]);
+        if (t.includes(kn) || raw.includes(' ' + k + ' ')) s += (k.includes(' ') ? 2 : 1) * idf;
+        else if (!k.includes(' ') && k.length >= 5 && words.some(w => w.length >= 4 && (near(w, k) || stem(w) === stem(k)))) s += .7 * idf;
+      }
+      return { it, s: s * (it.w || 1) };
+    }).sort((a, b) => b.s - a.s);
+  };
+
+  /* ---------- conversation memory ---------- */
+  const ctx = { last: null, lastEnt: null, cur: null, n: 0 };
+  const FOLLOW = /^(and|what about|how about|in|also|then|so|more|tell me more|more info|more please|explain|elaborate|details|yes|yeah|yep|ok|okay|sure|lagi|lagi info|cerita lagi)\b/;
+
+  const answer = q => {
+    const lang = isMalay(q) ? 'ms' : 'en', words = norm(q), cur = curIn(words);
+    if (cur) ctx.cur = cur;
+    const scored = scoreIntents(q, words), best = scored[0], second = scored[1];
+    ctx.n++;
+    // privacy always wins
+    if (best.it.id === 'private' && best.s >= .7) { ctx.last = 'private'; return best.it.a(lang); }
+    // order estimate ("2 props and a chibi")
+    const est = orderEstimate(words);
+    if (est) { ctx.last = 'price';
+      return `Rough starting estimate:<br>${est.items.map(([n, c, p]) => `• ${c} × ${esc(n)} from RM${p}`).join('<br>')}<br><b>Total from RM${est.total}${money(est.total, ctx.cur)}</b><br>The real quote depends on complexity. A 50% deposit would be from RM${est.total / 2}${money(est.total / 2, ctx.cur)}.` + acts(go('commissions')); }
+    // specific item by name
+    const ents = findEntities(words);
+    if (ents.length && ents[0].s >= .9 && !(best.s >= 2 && ['price', 'pay', 'status', 'howto'].includes(best.it.id))) {
+      ctx.lastEnt = ents[0].e; ctx.last = 'entity';
+      const extra = ents.filter(x => x.e.type !== ents[0].e.type && x.s >= .9).slice(0, 1).map(x => describe(x.e)).join('<br><br>');
+      return describe(ents[0].e) + (extra ? '<br><br>' + extra : '');
+    }
+    // follow-ups: "in USD", "tell me more", "and props?"
+    const short = words.length <= 4;
+    if ((short && (best.s < 1 || FOLLOW.test(q.toLowerCase().trim()))) && ctx.last) {
+      const lastIt = K.find(k => k.id === ctx.last);
+      if (cur && (ctx.last === 'price' || ctx.last === 'pay')) return K.find(k => k.id === 'price').a(lang, ctx);
+      if (best.s >= 1 && best.it.id !== ctx.last) { /* fall through to new topic */ }
+      else if (/more|explain|detail|elaborate|lagi|yes|yeah|sure|ok/.test(q.toLowerCase()) && lastIt && lastIt.more) return lastIt.more(lang, ctx);
+      else if (ctx.last === 'entity' && ctx.lastEnt && /link|where|watch|read|download/.test(q.toLowerCase())) return describe(ctx.lastEnt);
+    }
+    if (best.s >= .7) {
+      ctx.last = best.it.id;
+      let out = best.it.a(lang, ctx);
+      // two questions in one message ("prices and how to pay")
+      if (second && second.s >= Math.max(.9, best.s * .4) && second.it.id !== 'private' && !['hi', 'thanks', 'who'].includes(second.it.id) && /\b(and|also|dan|&|,)\b|\?.+\?/.test(q))
+        out += '<hr style="border:0;border-top:1px dashed var(--line);margin:8px 0">' + second.it.a(lang, ctx);
+      return out;
+    }
+    // did you mean…
+    const sug = scored.filter(x => x.s > 0 && x.it.id !== 'private').slice(0, 3);
+    return (lang === 'ms' ? `Hmm, saya kurang pasti 🤔 Saya cuma tahu info awam di laman ini.` : `Hmm, I'm not sure about that one 🤔 I only know the public stuff on this site.`) +
+      (sug.length ? ` Did you mean:` + acts(...sug.map(x => `<button data-ask="${esc(x.it.label)}">${esc(x.it.label)}</button>`)) : ` You can also ask Ahbangkun on ${link(L.tiktok, 'TikTok')}.`);
+  };
+
+  /* ---------- UI ---------- */
   const add = (html, who) => { const d = document.createElement('div'); d.className = 'bm ' + who; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
   const ask = q => {
     q = q.trim().slice(0, 200); if (!q) return;
     add(esc(q), 'me'); input.value = '';
     const ty = add('<i></i><i></i><i></i>', 'bot typing');
-    setTimeout(() => { ty.remove(); add(answer(q), 'bot'); try { window.__ahbSfx && window.__ahbSfx('pop'); } catch (e) {} }, 380 + Math.random() * 420);
+    const delay = 350 + Math.min(900, q.length * 12) + Math.random() * 250;
+    setTimeout(() => { ty.remove(); add(answer(q), 'bot'); try { window.__ahbSfx && window.__ahbSfx('pop'); } catch (e) {} }, delay);
   };
-  const CHIPS = ['Are commissions open?', 'Prices', 'How do I pay?', 'Who is Ahbangkun?', 'Free 3D models', 'Comics', 'Contact'];
+  const CHIPS = ['Are commissions open?', 'Prices in USD', 'How do I pay?', 'Who is Ahbangkun?', 'Free 3D models', 'Comics', 'Contact'];
   chipsBox.innerHTML = CHIPS.map(c => `<button type="button">${c}</button>`).join('');
   chipsBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
   form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
-  log.addEventListener('click', e => { const b = e.target.closest('[data-go-page]'); if (!b) return; const t = document.querySelector(`a.tab[href="#${b.dataset.goPage}"]`); if (t) t.click(); else location.hash = '#' + b.dataset.goPage; });
+  log.addEventListener('click', e => {
+    const a = e.target.closest('[data-ask]'); if (a) { ask(a.dataset.ask); return; }
+    const b = e.target.closest('[data-go-page]'); if (!b) return; const t = document.querySelector(`a.tab[href="#${b.dataset.goPage}"]`); if (t) t.click(); else location.hash = '#' + b.dataset.goPage;
+  });
   let greeted = false;
   const set = open => {
     panel.hidden = !open; btn.setAttribute('aria-expanded', open);
-    if (open) { const lp = $('#livePanel'); if (lp && !lp.hidden) $('#liveX').click(); loadStatus();
-      if (!greeted) { greeted = true; add(`Hi! 👋 I'm <b>Neko</b>, Ahbangkun's assistant. Ask me about the 3D models, comics, art or commissions. (I don't know or share anything personal 🙈)`, 'bot'); }
+    if (open) { const lp = $('#livePanel'); if (lp && !lp.hidden) $('#liveX').click(); loadStatus(); loadRates();
+      if (!greeted) { greeted = true; add(`Hi! 👋 I'm <b>Neko</b>, Ahbangkun's assistant. Ask about 3D models, comics, art or commissions. I can convert prices and add up an order too. (I don't know or share anything personal 🙈)`, 'bot'); }
       setTimeout(() => input.focus(), 50); }
   };
   btn.addEventListener('click', () => set(panel.hidden));
   $('#botX').addEventListener('click', () => set(false));
   addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) set(false); });
   $('#livePill').addEventListener('click', () => { if (!panel.hidden) set(false); });
-  window.__nekoAnswer = answer; // for testing
+  window.__nekoAnswer = answer; window.__nekoCtx = ctx; window.__nekoScore = q => scoreIntents(q, norm(q)).slice(0, 4).map(x => [x.it.id, +x.s.toFixed(2)]); // for testing
 })();
 </script>
 <script>
