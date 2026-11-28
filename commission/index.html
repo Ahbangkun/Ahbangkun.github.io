@@ -90,7 +90,7 @@ textarea{min-height:96px;resize:vertical}
 .pol ul{padding-left:18px;color:var(--ink-2);font-size:14.5px}
 .pol li{margin:6px 0}
 .pol em{font-style:normal;color:var(--pink-d);font-weight:600}
-.methods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+.methods{display:grid;grid-template-columns:minmax(0,420px);gap:12px;margin-top:6px}
 .meth{background:var(--paper);border-radius:16px;padding:16px;box-shadow:var(--shadow);font-size:13.5px;color:var(--ink-2);display:flex;flex-direction:column;gap:6px;text-decoration:none;transition:transform .2s}
 a.meth:hover{transform:translateY(-3px)}
 .meth .bd{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-weight:700;color:var(--ink);font-size:15px}
@@ -122,7 +122,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
   <header class="hero">
     <div class="kick">Low-Poly 3D Model · Blender</div>
     <h1>Commissions</h1>
-    <p>Assets, characters and props, made in Blender and delivered as .BLEND, .FBX or .OBJ files. Worldwide clients welcome: pay with PayPal, Sociabuzz or DuitNow.</p>
+    <p>Assets, characters and props, made in Blender and delivered as .BLEND, .FBX or .OBJ files. Worldwide clients welcome: pay with PayPal or Sociabuzz.</p>
     <div class="status" id="status"><i></i><span>Checking status…</span></div>
   </header>
 
@@ -225,10 +225,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
   </section>
 
   <section class="reveal">
-    <h2>Other ways to pay</h2>
-    <p class="sub">Prefer not to use PayPal? These work too. The same 50% deposit / 50% balance applies.</p>
+    <h2>Other way to pay</h2>
+    <p class="sub">Prefer not to use PayPal? Sociabuzz works too. The same 50% deposit / 50% balance applies.</p>
     <div class="methods">
-      <div class="meth"><span class="bd"><i style="background:#e5306f"></i>DuitNow</span><small>Malaysia</small>DM me after I've quoted you and I'll send my DuitNow details privately.</div>
       <a class="meth" id="sbz" href="https://sociabuzz.com/ahbangkun/tribe" target="_blank" rel="noopener"><span class="bd"><i style="background:#7ac142"></i>Sociabuzz ↗</span><small>Online</small>Send it as a Sociabuzz support (donation). Write which commission it.s for in the message.</a>
     </div>
   </section>
