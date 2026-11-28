@@ -766,6 +766,10 @@ h1{letter-spacing:-.035em}
 #jbBtn .eqmini i{width:3px;border-radius:2px;background:currentColor;height:40%;animation:jbeq .8s ease-in-out infinite}
 #jbBtn .eqmini i:nth-child(2){animation-delay:-.25s}#jbBtn .eqmini i:nth-child(3){animation-delay:-.5s}
 #jbBtn.playing .eqmini{display:flex}#jbBtn.playing svg{display:none}
+.jb.loading .jb-disc{animation:jbpulse 1s ease-in-out infinite}
+@keyframes jbpulse{50%{transform:scale(.94);opacity:.8}}
+.jb.loading .jb-li.cur .jb-eq i{animation:jbeq .45s ease-in-out infinite;animation-play-state:running}
+.jb.loading .jb-play{opacity:.6}
 @media (max-width:720px){
   .jb{align-items:flex-end;padding:0}
   .jb-card{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);border-radius:26px 26px 0 0;height:auto;max-height:92dvh;transform:translateY(100%)}
@@ -1610,17 +1614,66 @@ h1{letter-spacing:-.035em}
     shuffle = localStorage.getItem('ahb-shuf') === '1';
   } catch (e) {}
   audio.volume = vol;
-  const KEY = new TextEncoder().encode('ahbangkun-pastel');
-  const urls = {};
-  const loadTrack = async i => {
-    if (!urls[i]) {
-      const r = await fetch(TRACKS[i].file); if (!r.ok) throw 0;
-      const b = new Uint8Array(await r.arrayBuffer()); for (let j = 0; j < b.length; j++) b[j] ^= KEY[j % KEY.length];
-      urls[i] = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' }));
+  const KEY = new TextEncoder().encode('ahbangkun-pastel'), K32 = new Uint32Array(KEY.buffer);
+  const urls = {}, pend = {};
+  // unscramble 4 bytes at a time (same result as byte-by-byte, ~4x faster)
+  const unscramble = buf => {
+    const n = buf.byteLength >> 2, w = new Uint32Array(buf, 0, n);
+    for (let j = 0; j < n; j++) w[j] ^= K32[j & 3];
+    const b = new Uint8Array(buf); for (let j = n << 2; j < b.length; j++) b[j] ^= KEY[j & 15];
+    return b;
+  };
+  const ctl = {};
+  const fetchTrack = i => urls[i] ? Promise.resolve(urls[i]) : (pend[i] = pend[i] || (() => {
+    const ac = ctl[i] = new AbortController();
+    return fetch(TRACKS[i].file, { signal: ac.signal })
+      .then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(buf => (urls[i] = URL.createObjectURL(new Blob([unscramble(buf)], { type: 'audio/mpeg' }))))
+      .catch(e => { delete pend[i]; throw e; })
+      .finally(() => { delete ctl[i]; });
+  })());
+  // stop downloads for songs nobody is waiting for any more
+  const cancelOthers = keep => Object.keys(ctl).forEach(k => { if (!keep.includes(+k)) { ctl[k].abort(); delete ctl[k]; delete pend[k]; } });
+  // Start playing while the song is still downloading (MediaSource), so a tap feels instant.
+  // Falls back to download-then-play where streaming isn't supported (e.g. older iPhones).
+  const canStream = !!(window.MediaSource && MediaSource.isTypeSupported && MediaSource.isTypeSupported('audio/mpeg'));
+  let streamAc = null;
+  const streamTrack = i => new Promise((resolve, reject) => {
+    const ac = streamAc = new AbortController(), ms = new MediaSource(), parts = [];
+    let off = 0, sb, done = false, started = false, total = 0;
+    const msUrl = URL.createObjectURL(ms);
+    ms.addEventListener('sourceopen', async () => {
+      try {
+        sb = ms.addSourceBuffer('audio/mpeg'); sb.mode = 'sequence';
+        const r = await fetch(TRACKS[i].file, { signal: ac.signal }); if (!r.ok || !r.body) throw 0;
+        const rd = r.body.getReader(), q = []; let carry = new Uint8Array(0);
+        const pump = () => { if (!sb.updating && q.length && ms.readyState === 'open') sb.appendBuffer(q.shift()); else if (!sb.updating && !q.length && done && ms.readyState === 'open') ms.endOfStream(); };
+        sb.addEventListener('updateend', () => { if (!started) { started = true; resolve(msUrl); } pump(); });
+        for (;;) {
+          const { value, done: d } = await rd.read(); if (d) break;
+          // unscramble in step with the file position
+          const c = new Uint8Array(carry.length + value.length); c.set(carry); c.set(value, carry.length);
+          for (let j = 0; j < c.length; j++) c[j] ^= KEY[(off + j) & 15];
+          off += c.length; carry = new Uint8Array(0); total += c.length;
+          parts.push(c); q.push(c); pump();
+        }
+        done = true; pump();
+        // keep a normal copy so replays and seeking are instant later
+        if (!urls[i]) urls[i] = URL.createObjectURL(new Blob(parts, { type: 'audio/mpeg' }));
+      } catch (e) { if (!started) { URL.revokeObjectURL(msUrl); reject(e); } }
+    }, { once: true });
+    audio.src = msUrl; loadedTrack = -1;
+  });
+  const loadTrack = async (i, streamOk) => {
+    if (urls[i]) { if (loadedTrack !== i) { audio.src = urls[i]; loadedTrack = i; } return; }
+    if (streamOk && canStream) {
+      if (streamAc) streamAc.abort();
+      try { await streamTrack(i); loadedTrack = i; return; } catch (e) { if (e && e.name === 'AbortError') throw e; }
     }
+    await fetchTrack(i);
     if (loadedTrack !== i) { audio.src = urls[i]; loadedTrack = i; }
   };
-  const jb = $('#jb'), jbBtn = $('#jbBtn');
+  const jb = $('#jb'), jbBtn = $('#jbBtn'); let vizCol = '#ffd6a5';
   const mmss = s => !isFinite(s) ? '0:00' : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const showMusic = () => {
     $('#musicLbl').textContent = musicOn ? 'Music on' : 'Music off';
@@ -1633,7 +1686,7 @@ h1{letter-spacing:-.035em}
   };
   const paintNow = () => {
     const t = TRACKS[track];
-    $('#jbCard').style.setProperty('--tc', t.c || '#ffd6a5');
+    $('#jbCard').style.setProperty('--tc', t.c || '#ffd6a5'); vizCol = t.c || '#ffd6a5';
     $('#jbTitle').textContent = t.title;
     $('#jbSub').textContent = (t.en && t.en !== t.title ? t.en + ' · ' : '') + 'by ' + t.by;
     $('#jbMood').textContent = t.mood || 'BGM';
@@ -1641,16 +1694,32 @@ h1{letter-spacing:-.035em}
     $('#jbDur').textContent = t.dur || '0:00';
     $$('.jb-li', jb).forEach(li => { const on = +li.dataset.i === track; li.classList.toggle('cur', on); li.setAttribute('aria-current', on ? 'true' : 'false'); });
   };
+  let queued = null; // the song that will play next (picked ahead so it can be preloaded)
   const pickNext = dir => {
+    if (dir > 0 && queued !== null) { const q = queued; queued = null; return q; }
     if (shuffle && TRACKS.length > 1) { let n; do n = Math.floor(Math.random() * TRACKS.length); while (n === track); return n; }
     return track + dir;
   };
+  const prefetchNext = () => {
+    if (queued === null) queued = (shuffle && TRACKS.length > 1) ? pickNext(1) : (track + 1) % TRACKS.length;
+    const nx = (queued + TRACKS.length) % TRACKS.length, me = track;
+    const go = () => { if (urls[me] || me !== track) fetchTrack(nx).catch(() => {}); else setTimeout(go, 1500); };
+    (window.requestIdleCallback || setTimeout)(go, { timeout: 4000 });
+  };
+  let req = 0;
   const playTrack = async (i, announce) => {
-    track = (i + TRACKS.length) % TRACKS.length;
+    const my = ++req;
+    track = (i + TRACKS.length) % TRACKS.length; queued = null;
     try { localStorage.setItem('ahb-song', TRACKS[track].file); } catch (e) {}
     paintNow();
-    await loadTrack(track); if (!musicOn) return;
+    cancelOthers([track]);
+    if (streamAc && loadedTrack !== track) { streamAc.abort(); streamAc = null; }
+    const loading = !urls[track];
+    if (loading) { audio.pause(); jb.classList.add('loading'); $('#jbCur').textContent = 'Loading…'; seek.value = 0; fill(seek); }
+    try { await loadTrack(track, musicOn); } finally { if (my === req) jb.classList.remove('loading'); }
+    if (my !== req || !musicOn) return; // a newer tap won, or music was turned off meanwhile
     vizInit(); await audio.play();
+    prefetchNext();
     if (announce && !jb.classList.contains('open')) toast(`♪ ${TRACKS[track].title} · ${TRACKS[track].by}`, 3000);
   };
   const setMusic = async (on, announce = true) => {
@@ -1693,16 +1762,18 @@ h1{letter-spacing:-.035em}
   $('#jbNext').addEventListener('click', () => { musicOn = true; showMusic(); playTrack(pickNext(1)).catch(() => {}); });
   $('#jbPrev').addEventListener('click', () => { if (audio.currentTime > 4) { audio.currentTime = 0; return; } musicOn = true; showMusic(); playTrack(shuffle ? pickNext(-1) : track - 1).catch(() => {}); });
   const paintToggles = () => { $('#jbShuf').classList.toggle('on', shuffle); $('#jbShuf').setAttribute('aria-pressed', shuffle); $('#jbRep').classList.toggle('on', repeatOne); $('#jbRep').setAttribute('aria-pressed', repeatOne); };
-  $('#jbShuf').addEventListener('click', () => { shuffle = !shuffle; try { localStorage.setItem('ahb-shuf', shuffle ? '1' : '0'); } catch (e) {} paintToggles(); toast(shuffle ? 'Shuffle on' : 'Shuffle off'); });
+  $('#jbShuf').addEventListener('click', () => { shuffle = !shuffle; queued = null; if (musicOn) prefetchNext(); try { localStorage.setItem('ahb-shuf', shuffle ? '1' : '0'); } catch (e) {} paintToggles(); toast(shuffle ? 'Shuffle on' : 'Shuffle off'); });
   $('#jbRep').addEventListener('click', () => { repeatOne = !repeatOne; paintToggles(); toast(repeatOne ? 'Repeating this song' : 'Repeat off'); });
   paintToggles();
   const seek = $('#jbSeek'), volR = $('#jbVol');
   const fill = r => r.style.setProperty('--p', (r.value / r.max * 100) + '%');
   let dragging = false;
-  seek.addEventListener('input', () => { dragging = true; fill(seek); if (isFinite(audio.duration)) $('#jbCur').textContent = mmss(seek.value / 1000 * audio.duration); });
-  seek.addEventListener('change', () => { if (isFinite(audio.duration)) audio.currentTime = seek.value / 1000 * audio.duration; dragging = false; });
-  audio.addEventListener('timeupdate', () => { if (dragging || !isFinite(audio.duration)) return; seek.value = audio.currentTime / audio.duration * 1000; fill(seek); $('#jbCur').textContent = mmss(audio.currentTime); });
-  audio.addEventListener('loadedmetadata', () => { $('#jbDur').textContent = mmss(audio.duration); });
+  // song length: the listed length (stable while a song is still streaming in), else what the browser reports
+  const lenOf = () => { const d = (TRACKS[track].dur || '').split(':'); const L = d.length === 2 ? +d[0] * 60 + +d[1] : NaN; return isFinite(L) && L > 0 ? L : audio.duration; };
+  const bufEnd = () => { const b = audio.buffered; return b.length ? b.end(b.length - 1) : 0; };
+  seek.addEventListener('input', () => { dragging = true; fill(seek); const L = lenOf(); if (isFinite(L)) $('#jbCur').textContent = mmss(seek.value / 1000 * L); });
+  seek.addEventListener('change', () => { const L = lenOf(); if (isFinite(L)) { let t = seek.value / 1000 * L; if (!urls[track]) t = Math.min(t, Math.max(0, bufEnd() - 1)); audio.currentTime = t; } dragging = false; });
+  audio.addEventListener('timeupdate', () => { const L = lenOf(); if (dragging || !isFinite(L)) return; seek.value = Math.min(1000, audio.currentTime / L * 1000); fill(seek); $('#jbCur').textContent = mmss(audio.currentTime); });
   volR.value = Math.round(vol * 100); fill(volR);
   volR.addEventListener('input', () => { vol = volR.value / 100; audio.volume = vol; fill(volR); try { localStorage.setItem('ahb-vol', vol); } catch (e) {} });
 
@@ -1740,7 +1811,7 @@ h1{letter-spacing:-.035em}
       g2.clearRect(0, 0, W, W);
       if (an && musicOn) an.getByteFrequencyData(fbuf);
       idle += .03;
-      const col = getComputedStyle($('#jbCard')).getPropertyValue('--tc').trim() || '#ffd6a5';
+      const col = vizCol;
       g2.lineCap = 'round'; g2.lineWidth = 7;
       for (let k = 0; k < N; k++) {
         const m = k < N / 2 ? k : N - 1 - k; // mirror so it looks symmetrical
