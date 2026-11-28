@@ -526,6 +526,13 @@ body.is-comm-closed .cm-closed{display:block}
 @keyframes iraFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
 .still .ira{animation:none}
 @media (max-width:720px){.ira{width:70px;top:0}.ira-home{left:-10px;bottom:-24px;width:96px}}
+
+/* ---------- card tilt glare ---------- */
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform-style:preserve-3d;will-change:transform}
+.card:not(.idcard)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),rgba(255,255,255,0) 55%)}
+.card:not(.idcard):hover::after{opacity:1}
+.ira{transition:transform .3s}
 /* ================= PROFESSIONAL POLISH ================= */
 h2.title{font-weight:700!important;letter-spacing:-.025em}
 h1{letter-spacing:-.035em}
@@ -1382,6 +1389,7 @@ h1{letter-spacing:-.035em}
       SFX[name](actx.currentTime + 0.005);
     } catch (e) {}
   };
+  window.__ahbSfx = name => { if (window.__ahbSoundOK !== false) play(name); };
   document.addEventListener('click', ev => {
     const el = ev.target.closest('a, button, [role="button"]');
     if (!el || el.disabled) return;
@@ -1546,6 +1554,54 @@ addEventListener('ahb-page', e => { page = e.detail; start(); });
 addEventListener('pointermove', e => target.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)), { passive: true });
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); renderer.render(scene, camera); });
 
+
+/* Floating pastel 3D shapes (Blender-style primitives): hover pushes them, tap to spin + pop */
+scene.add(new THREE.HemisphereLight(0xffffff, 0xe8def5, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-8, 14, 20); scene.add(sun);
+const cursorLight = new THREE.PointLight(0xfff1f8, 0, 26, 1.6); cursorLight.position.set(0, 0, 8); scene.add(cursorLight);
+const SHAPE_COLS = ['#cfc3f7', '#f8c6d6', '#bfe6d6', '#ffd9bf', '#c7def3', '#f3e7a6'];
+const GEOS = [new THREE.IcosahedronGeometry(1, 0), new THREE.OctahedronGeometry(1.1, 0), new THREE.BoxGeometry(1.4, 1.4, 1.4),
+  new THREE.TorusGeometry(.9, .36, 10, 22), new THREE.TetrahedronGeometry(1.2, 0), new THREE.DodecahedronGeometry(1, 0),
+  new THREE.ConeGeometry(.9, 1.6, 6), new THREE.CylinderGeometry(.7, .7, 1.3, 8)];
+const SHAPES = [], NSH = isMobile ? 12 : 26, SPAN = 9 * 8 + 40;
+for (let i = 0; i < NSH; i++) {
+  const m = new THREE.Mesh(GEOS[i % GEOS.length], new THREE.MeshStandardMaterial({ color: SHAPE_COLS[i % SHAPE_COLS.length], roughness: .55, metalness: .05, flatShading: true, transparent: true, opacity: .92 }));
+  const side = i % 2 ? 1 : -1;
+  const home = new THREE.Vector3(-22 + (i / NSH) * SPAN + (Math.random() - .5) * 6, side * (7 + Math.random() * 6.5), -4 - Math.random() * 8);
+  m.position.copy(home); m.rotation.set(Math.random() * 6, Math.random() * 6, 0);
+  const sc = (isMobile ? .7 : .85) + Math.random() * .9; m.scale.setScalar(sc);
+  m.userData = { home, vel: new THREE.Vector3(), spin: new THREE.Vector3((Math.random() - .5) * .4, (Math.random() - .5) * .5, 0), boost: 0, pop: 0, base: sc, ph: Math.random() * 6.28, hover: 0 };
+  scene.add(m); SHAPES.push(m);
+}
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let hovered = null;
+const pick = (cx, cy) => { ndc.set(cx / innerWidth * 2 - 1, -(cy / innerHeight * 2 - 1)); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(SHAPES, false)[0]; return h ? h.object : null; };
+function updateShapes(dt, t) {
+  const mw = ptr ? toWorld(ptr.x, ptr.y) : null;
+  if (ptr) { cursorLight.position.set(mw.x, mw.y, 6); cursorLight.intensity += (60 - cursorLight.intensity) * .08; } else cursorLight.intensity *= .95;
+  for (const m of SHAPES) {
+    const u = m.userData;
+    if (mw) { const dx = m.position.x - mw.x, dy = m.position.y - mw.y, d2 = dx * dx + dy * dy, r = 7;
+      if (d2 < r * r) { const f = (1 - Math.sqrt(d2) / r) * 26 * dt; u.vel.x += dx * f * .35; u.vel.y += dy * f * .35; u.boost = Math.min(3, u.boost + dt * 2); } }
+    u.vel.x += (u.home.x - m.position.x) * 1.6 * dt; u.vel.y += (u.home.y + Math.sin(t * .6 + u.ph) * .6 - m.position.y) * 1.6 * dt;
+    u.vel.multiplyScalar(Math.pow(.12, dt)); m.position.addScaledVector(u.vel, dt);
+    u.boost *= Math.pow(.3, dt); u.pop *= Math.pow(.05, dt);
+    u.hover += ((hovered === m ? 1 : 0) - u.hover) * .15;
+    const k = 1 + u.boost * 2.2;
+    m.rotation.x += u.spin.x * dt * k; m.rotation.y += u.spin.y * dt * k + u.pop * dt * 14;
+    m.scale.setScalar(u.base * (1 + u.hover * .18 + Math.sin(u.pop * 9) * u.pop * .35));
+  }
+}
+addEventListener('pointermove', e => {
+  if (!motionOn() || e.target.closest('.card, a, button, .tabs, .controls')) { if (hovered) { hovered = null; document.body.style.cursor = ''; } return; }
+  const h = pick(e.clientX, e.clientY); if (h !== hovered) { hovered = h; document.body.style.cursor = h ? 'pointer' : ''; }
+}, { passive: true });
+addEventListener('pointerdown', e => {
+  if (!motionOn() || e.button > 0 || e.target.closest('.card, a, button, input, textarea, select, .tabs, .controls, iframe, video')) return;
+  const h = pick(e.clientX, e.clientY);
+  if (h) { h.userData.pop = 1; h.userData.boost = 3; h.userData.vel.add(new THREE.Vector3((Math.random() - .5) * 8, 6, 0)); try { window.__ahbSfx && window.__ahbSfx('pop'); } catch (_) {} }
+}, { passive: true });
+
 const clock = new THREE.Clock();
 let visible = true, looping = false;
 const motionOn = () => (window.__ahbMotion ? window.__ahbMotion() : true);
@@ -1563,6 +1619,7 @@ function loop() {
     uniforms.uMouse.value.lerp(w, .2); push += (Math.min(1, .25 + speed / 40) - push) * .08; lastPtr = { ...ptr };
   } else push *= .95;
   uniforms.uPush.value = push;
+  updateShapes(dt, uniforms.uTime.value * 2);
   mouse.lerp(target, .02);
   camX += (page * 8 - camX) * .03;
   camera.position.x = camX + mouse.x * .8;
@@ -1573,6 +1630,26 @@ function loop() {
 }
 renderer.render(scene, camera);
 start();
+</script>
+<script>
+/* Gentle 3D tilt on cards with a soft light glare that follows the cursor */
+(() => {
+  if (matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches) return;
+  const on = () => (window.__ahbMotion ? window.__ahbMotion() : true);
+  const sel = '.card:not(.cm-tier):not(.reader):not(.clip)';
+  let cur = null;
+  document.addEventListener('pointermove', e => {
+    const c = e.target.closest && e.target.closest(sel);
+    if (cur && cur !== c) { cur.style.transform = ''; cur.style.removeProperty('--gx'); cur = null; }
+    if (!c || !on() || e.target.closest('iframe, input, textarea, select')) return;
+    const r = c.getBoundingClientRect(); if (r.width > 760) return;
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-2px)`;
+    c.style.setProperty('--gx', ((x + .5) * 100).toFixed(1) + '%'); c.style.setProperty('--gy', ((y + .5) * 100).toFixed(1) + '%');
+    cur = c;
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { if (cur) { cur.style.transform = ''; cur = null; } });
+})();
 </script>
 <script>
 /* Commissions page: live currency, PayPal links, request form */
