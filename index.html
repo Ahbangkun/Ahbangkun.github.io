@@ -585,6 +585,18 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;back
 .cat-bubble{position:absolute;left:58%;top:-8px;padding:5px 10px;border-radius:12px 12px 12px 2px;background:#fff;box-shadow:var(--shadow);font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
 .ira-home-btn:hover .cat-bubble,.ira-home-btn.petted .cat-bubble{opacity:1;transform:none}
 @media (max-width:720px){.ira-home-btn{left:-10px;bottom:-24px;width:96px}}
+
+/* ---------- guest chat panel ---------- */
+.chat-panel{position:fixed;left:18px;bottom:68px;z-index:40;width:min(380px,calc(100vw - 24px));height:min(540px,calc(100vh - 150px));display:flex;flex-direction:column;border-radius:22px;background:rgba(255,252,249,.97);border:1px solid var(--line);box-shadow:0 24px 60px rgba(59,53,72,.2);overflow:hidden;animation:livePop .28s cubic-bezier(.2,.9,.3,1.2)}
+.chat-panel[hidden]{display:none}
+.chat-head{display:flex;align-items:center;gap:8px;padding:12px 14px 6px}
+.chat-head b{font-size:14.5px}
+.chat-head span{flex:1;font-size:11.5px;color:var(--muted)}
+.chat-rules{margin:0 12px 8px;padding:7px 10px;border-radius:10px;background:var(--lav);font-size:11.5px;color:var(--ink-2)}
+.chat-frame{flex:1;margin:0 8px 8px;border-radius:14px;overflow:hidden;background:#f3f0fa;position:relative}
+.chat-frame iframe{width:100%;height:100%;border:0;display:block}
+.chat-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px}
+@media (max-width:720px){.chat-panel{left:12px;bottom:120px;height:min(480px,calc(100vh - 190px))}}
 /* ================= PROFESSIONAL POLISH ================= */
 h2.title{font-weight:700!important;letter-spacing:-.025em}
 h1{letter-spacing:-.035em}
@@ -967,9 +979,17 @@ h1{letter-spacing:-.035em}
 </main>
 
 
+<!-- ============================ GUEST CHAT ============================ -->
+<div class="chat-panel" id="chatPanel" hidden role="dialog" aria-label="Chatroom">
+  <div class="chat-head"><b>💬 Chatroom</b><span>Pick any nickname, no account needed</span><button class="live-x" id="chatX" aria-label="Close chat">×</button></div>
+  <div class="chat-rules">Be kind · no spam · never share personal info (real name, school, address, phone)</div>
+  <div class="chat-frame" id="chatFrame"><div class="chat-loading">Loading chat…</div></div>
+</div>
+
 <!-- ============================ LIVE WIDGET ============================ -->
 <aside class="live" id="live" aria-label="Live updates">
   <button class="live-pill" id="livePill" aria-expanded="false" aria-controls="livePanel"><i class="live-dot"></i>LIVE<span class="live-mini" id="liveMini"></span></button>
+  <button class="heart-pill chat-pill" id="chatBtn" aria-expanded="false" aria-controls="chatPanel"><span class="hp-ic" style="color:var(--lav-d)">💬</span>Chat</button>
   <button class="heart-pill" id="heartBtn" aria-label="Send a heart"><span class="hp-ic">♥</span><span id="heartN">–</span></button>
   <div class="live-panel" id="livePanel" hidden>
     <div class="live-head"><b><i class="live-dot"></i>Live</b><span id="liveAgo">just now</span><button class="live-x" id="liveX" aria-label="Close live panel">×</button></div>
@@ -1017,7 +1037,7 @@ h1{letter-spacing:-.035em}
 <!-- ================================================================
      CONTENT CONFIG: edit everything here
 ================================================================ -->
-<script src="data.js?v=ad1a74fa"></script>
+<script src="data.js?v=4cab5031"></script>
 
 <!-- ================================================================
      UI SCRIPT
@@ -1954,6 +1974,25 @@ start();
   });
 
   try { if (localStorage.getItem('ahb-live') === '1') { setOpen(true); loadFlags(); } } catch (e) {}
+})();
+</script>
+<script>
+/* Guest chatroom: HybridIRC (Kiwi IRC) iframe, loaded only when opened */
+(() => {
+  const C = window.CONFIG || {}, btn = document.getElementById('chatBtn'), panel = document.getElementById('chatPanel');
+  if (!C.guestChat || !btn) { if (btn) btn.hidden = true; return; }
+  let loaded = false;
+  const set = open => {
+    panel.hidden = !open; btn.setAttribute('aria-expanded', open);
+    if (open) { const lp = document.getElementById('livePanel'); if (lp && !lp.hidden) document.getElementById('liveX').click(); }
+    if (open && !loaded) { loaded = true; const f = document.createElement('iframe'); f.src = C.guestChat; f.title = 'Chatroom';
+      f.allow = 'clipboard-write'; f.referrerPolicy = 'no-referrer'; f.onload = () => { const l = panel.querySelector('.chat-loading'); l && l.remove(); };
+      document.getElementById('chatFrame').appendChild(f); }
+  };
+  btn.addEventListener('click', () => set(panel.hidden));
+  document.getElementById('chatX').addEventListener('click', () => set(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) set(false); });
+  document.getElementById('livePill').addEventListener('click', () => { if (!panel.hidden) set(false); });
 })();
 </script>
 <script>
