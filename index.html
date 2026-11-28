@@ -518,6 +518,14 @@ body.is-comm-closed .cm-closed{display:block}
 .cm-lb img{max-height:92vh;max-width:min(520px,92vw);border-radius:14px}
 @media (max-width:980px){.cm-grid,.cm-grid.two{grid-template-columns:1fr}}
 @media (max-width:720px){.cm-tiers{grid-template-columns:1fr}.cm-steps{columns:1}}
+
+/* ---------- いらすとや stickers ---------- */
+.page-inner{position:relative}
+.ira{position:absolute;right:1%;top:-4px;width:clamp(84px,9vw,124px);height:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(59,53,72,.10));animation:iraFloat 6s ease-in-out infinite}
+.ira-home{right:auto;left:-70px;top:auto;bottom:-34px;width:clamp(110px,12vw,160px);z-index:5;animation-delay:-2s}
+@keyframes iraFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.still .ira{animation:none}
+@media (max-width:720px){.ira{width:70px;top:0}.ira-home{left:-10px;bottom:-24px;width:96px}}
 /* ================= PROFESSIONAL POLISH ================= */
 h2.title{font-weight:700!important;letter-spacing:-.025em}
 h1{letter-spacing:-.035em}
@@ -602,6 +610,7 @@ h1{letter-spacing:-.035em}
         <svg class="strings" viewBox="0 0 120 34" aria-hidden="true"><path d="M60 5 L14 33 M60 5 L106 33" /><circle cx="60" cy="5" r="4.5" /></svg>
         <span class="board"><small>Commissions</small><b class="js-shopword">OPEN</b><em class="js-shopjp">営業中</em></span>
       </a>
+    <img class="ira ira-home" src="ira/home.webp" alt="" />
     <div class="card idcard">
       <span class="pill mint loc"><i data-lucide="map-pin"></i>Sarawak · MY</span>
       <div class="ring"><img class="js-avatar" alt="Ahbangkun logo" /></div>
@@ -618,6 +627,7 @@ h1{letter-spacing:-.035em}
   <div class="page-inner">
     <div class="eyebrow reveal">02 · About</div>
     <h2 class="title reveal">About</h2>
+    <img class="ira reveal" src="ira/about.webp" alt="" loading="lazy" />
     <div class="profile">
       <article class="card about reveal">
         <p><b>Ahbangkun</b> is a 3D Blender artist from <b>Sarawak, Malaysia</b>. Most of the work is tokusatsu: transformation belts, devices, weapons and heroes from <b>Kamen Rider</b>, <b>Ultraman</b> and <b>Super Sentai</b>, plus anime and manga characters from series like <b>Gundam</b>, <b>One Piece</b>, <b>Kaiju No. 8</b>, <b>Kagurabachi</b> and <b>Ichi the Witch</b>.</p>
@@ -663,6 +673,7 @@ h1{letter-spacing:-.035em}
   <div class="page-inner">
     <div class="eyebrow reveal">03 · Sketchfab</div>
     <h2 class="title reveal">3D Models</h2>
+    <img class="ira reveal" src="ira/models.webp" alt="" loading="lazy" />
     <div class="models-wrap reveal">
       <article class="card viewer">
         <div class="stage" id="stage">
@@ -709,6 +720,7 @@ h1{letter-spacing:-.035em}
   <div class="page-inner">
     <div class="eyebrow reveal">05 · Comics</div>
     <h2 class="title reveal">WEBTOON Series</h2>
+    <img class="ira reveal" src="ira/webtoon.webp" alt="" loading="lazy" />
     <div class="series reveal" id="series"></div>
     <div class="under reveal">
       <span class="fine">Tap an episode to read it right here.</span>
@@ -742,6 +754,7 @@ h1{letter-spacing:-.035em}
   <div class="page-inner">
     <div class="eyebrow reveal">07 · YouTube &amp; Instagram</div>
     <h2 class="title reveal">Videos</h2>
+    <img class="ira reveal" src="ira/videos.webp" alt="" loading="lazy" />
     <div class="vtabs reveal" id="vtabs" role="tablist">
       <button class="vt on" data-cat="gaming" role="tab"><i data-lucide="gamepad-2"></i>Gaming</button>
       <button class="vt" data-cat="3d" role="tab"><i data-lucide="box"></i>3D &amp; Making-of</button>
@@ -761,6 +774,7 @@ h1{letter-spacing:-.035em}
   <div class="page-inner">
     <div class="eyebrow reveal">08 · Skills</div>
     <h2 class="title reveal">Skills &amp; Tools</h2>
+    <img class="ira reveal" src="ira/skills.webp" alt="" loading="lazy" />
     <div class="skills reveal" id="skillGrid"></div>
     <div class="pills tools reveal" id="tools"></div>
   </div>
@@ -771,6 +785,7 @@ h1{letter-spacing:-.035em}
   <div class="page-inner cm">
     <div class="eyebrow reveal">09 · Commissions</div>
     <h2 class="title reveal">Commissions</h2>
+    <img class="ira reveal" src="ira/commissions.webp" alt="" loading="lazy" />
     <div class="cm-top reveal">
       <p class="cm-lead">Low-poly 3D models made in Blender: assets, characters and props, delivered as .BLEND, .FBX or .OBJ. Worldwide clients welcome.</p>
       <div class="cm-status" id="cmStatus"><i></i><span class="js-shopline">Commissions are open</span></div>
@@ -860,6 +875,7 @@ h1{letter-spacing:-.035em}
   <div class="page-inner">
     <div class="eyebrow reveal">10 · Contact</div>
     <h2 class="title reveal">Get in touch</h2>
+    <img class="ira reveal" src="ira/contact.webp" alt="" loading="lazy" />
     <div class="contact">
       <div class="socials reveal" id="socials"></div>
       <div class="reveal">
@@ -886,7 +902,7 @@ h1{letter-spacing:-.035em}
         </form>
       </div>
     </div>
-    <footer class="fine">© <span id="year"></span> Ahbangkun · Fan-made models of characters and props belong to their respective franchises. Music: “パステルハウス” by かずち, “昼下がり気分” and “日曜の午後” by KK, “10℃” and “2:23 AM” by しゃろう (<a href="https://opentracks.com/" target="_blank" rel="noopener">DOVA-SYNDROME / OpenTracks</a>).</footer>
+    <footer class="fine">© <span id="year"></span> Ahbangkun · Illustrations: <a href="https://www.irasutoya.com/" target="_blank" rel="noopener">いらすとや</a> · Fan-made models of characters and props belong to their respective franchises. Music: “パステルハウス” by かずち, “昼下がり気分” and “日曜の午後” by KK, “10℃” and “2:23 AM” by しゃろう (<a href="https://opentracks.com/" target="_blank" rel="noopener">DOVA-SYNDROME / OpenTracks</a>).</footer>
   </div>
 </section>
 </main>
