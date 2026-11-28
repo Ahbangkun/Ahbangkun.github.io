@@ -1029,7 +1029,8 @@ h1{letter-spacing:-.035em}
     pager.scrollTo({ left: i * pager.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
   };
   const update = () => {
-    const i = Math.round(pager.scrollLeft / pager.clientWidth);
+    if (!pager.clientWidth) return;
+    const i = Math.max(0, Math.min(N - 1, Math.round(pager.scrollLeft / pager.clientWidth)));
     if (i === idx && pages[i].classList.contains('seen')) return;
     idx = i;
     tabs.forEach((t, k) => t.classList.toggle('active', k === i));
@@ -1041,6 +1042,7 @@ h1{letter-spacing:-.035em}
     window.dispatchEvent(new CustomEvent('ahb-page', { detail: i }));
   };
   pager.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  addEventListener('resize', () => { if (pager.clientWidth && idx < 0) { pager.scrollTo({ left: start * pager.clientWidth, behavior: 'auto' }); } requestAnimationFrame(update); });
   $$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(+a.dataset.go); }));
   $('#prev').addEventListener('click', () => go(idx - 1));
   $('#next').addEventListener('click', () => go(idx + 1));
