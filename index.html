@@ -466,6 +466,58 @@ h2.title{font-weight:300;letter-spacing:-.01em}
 .clock{font-size:15px;font-weight:300;letter-spacing:.04em;color:var(--ink);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:720px){.clock{display:none}}
 
+
+/* ================= COMMISSIONS PAGE ================= */
+.cm-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:-8px 0 22px}
+.cm-lead{flex:1 1 100%;color:var(--ink-2);max-width:720px}
+.cm-status{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:#fff;font-weight:600;font-size:13.5px;box-shadow:var(--shadow)}
+.cm-status i{width:8px;height:8px;border-radius:50%;background:#3fbf82;box-shadow:0 0 0 4px rgba(63,191,130,.16)}
+body.is-comm-closed .cm-status i{background:#e0708f;box-shadow:0 0 0 4px rgba(224,112,143,.16)}
+.cm-cur{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2)}
+.cm select,.cm input,.cm textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.cm-cur select{width:auto;padding:6px 10px;font-weight:600}
+.cm select:focus,.cm input:focus,.cm textarea:focus{outline:0;border-color:var(--lav-d);box-shadow:0 0 0 4px rgba(127,111,201,.14)}
+.cm textarea{min-height:84px;resize:vertical}
+.cm-rate{flex-basis:100%;color:var(--muted);font-size:12px}
+.cm-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cm-tier{padding:0;overflow:hidden;text-align:left;border:0;cursor:pointer;font:inherit;color:inherit;transition:transform .25s,box-shadow .25s}
+.cm-tier:hover{transform:translateY(-4px)}
+.cm-tier .im{aspect-ratio:16/10;background:#111 center 42%/cover no-repeat}
+.cm-tier .tx{padding:14px 16px 16px}
+.cm-tier h3{font-size:18px}
+.cm-tier p{font-size:13px;color:var(--ink-2);margin:2px 0 8px}
+.cm-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cm-price .from{font-size:12px;color:var(--muted)} .cm-price b{font-size:22px} .cm-price .loc{font-size:14px;color:var(--lav-d);font-weight:600}
+.cm-note{font-size:13px;color:var(--muted);margin:10px 2px 24px}
+.cm-grid{display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:16px;align-items:start;margin-bottom:16px}
+.cm-grid.two{grid-template-columns:1.3fr 1fr}
+.cm-box{padding:20px 22px}
+.cm-box h3{font-size:17px;margin-bottom:8px}
+.cm-box label{display:block;font-size:12.5px;font-weight:600;margin:10px 0 5px}
+.cm-list{list-style:none;padding:0;font-size:13.5px;color:var(--ink-2)}
+.cm-list li{position:relative;padding-left:18px;margin:6px 0}
+.cm-list li::before{content:"";position:absolute;left:3px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--lav)}
+.cm-list em{font-style:normal;color:var(--pink-d);font-weight:600}
+.cm-steps{padding-left:20px;font-size:13.5px;color:var(--ink-2);columns:2;column-gap:18px}
+.cm-steps li{margin:4px 0;break-inside:avoid}
+.cm .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cm-fine{font-size:12px;color:var(--muted);margin-top:10px}
+.cm-calc{margin:12px 0 2px;padding:12px 14px;border-radius:14px;background:#f7f4fd;font-size:13px}
+.cm-calc div{display:flex;justify-content:space-between;gap:10px}
+.cm-calc .loc{justify-content:flex-end;color:var(--lav-d);font-weight:600;font-size:12.5px;min-height:4px;margin-bottom:4px}
+.btn.cm-pp{background:#ffc439;color:#14213d;flex:1;justify-content:center}
+.btn.cm-pp.alt{background:#fff;box-shadow:inset 0 0 0 1.5px #ffc439}
+.btn.off{opacity:.45;pointer-events:none}
+.cm-sbz{display:block;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(205,235,223,.55);font-size:13px;color:var(--ink-2);text-decoration:none}
+.cm-sbz:hover{background:rgba(205,235,223,.85)}
+.cm-sbz b{color:var(--ink)}
+.cm-closed{display:none;margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--pink);font-size:12.5px}
+body.is-comm-closed .cm-closed{display:block}
+.cm-lb{position:fixed;inset:0;z-index:80;background:rgba(40,36,54,.72);backdrop-filter:blur(6px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s;padding:20px}
+.cm-lb.on{opacity:1;pointer-events:auto}
+.cm-lb img{max-height:92vh;max-width:min(520px,92vw);border-radius:14px}
+@media (max-width:980px){.cm-grid,.cm-grid.two{grid-template-columns:1fr}}
+@media (max-width:720px){.cm-tiers{grid-template-columns:1fr}.cm-steps{columns:1}}
 /* ================= PROFESSIONAL POLISH ================= */
 h2.title{font-weight:700!important;letter-spacing:-.025em}
 h1{letter-spacing:-.035em}
@@ -508,7 +560,8 @@ h1{letter-spacing:-.035em}
     <a class="tab" href="#art" data-go="5"><i data-lucide="palette"></i><span class="lbl">Art</span></a>
     <a class="tab" href="#videos" data-go="6"><i data-lucide="clapperboard"></i><span class="lbl">Videos</span></a>
     <a class="tab" href="#skills" data-go="7"><i data-lucide="sparkles"></i><span class="lbl">Skills</span></a>
-    <a class="tab" href="#contact" data-go="8"><i data-lucide="send"></i><span class="lbl">Contact</span></a>
+    <a class="tab" href="#commissions" data-go="8"><i data-lucide="briefcase"></i><span class="lbl">Commissions</span></a>
+    <a class="tab" href="#contact" data-go="9"><i data-lucide="send"></i><span class="lbl">Contact</span></a>
   </nav>
   <div class="hdr-btns">
     <span class="clock" id="clock" aria-hidden="true"></span>
@@ -713,10 +766,99 @@ h1{letter-spacing:-.035em}
   </div>
 </section>
 
+<!-- ============================ COMMISSIONS ============================ -->
+<section class="page" id="commissions" aria-label="Commissions">
+  <div class="page-inner cm">
+    <div class="eyebrow reveal">09 · Commissions</div>
+    <h2 class="title reveal">Commissions</h2>
+    <div class="cm-top reveal">
+      <p class="cm-lead">Low-poly 3D models made in Blender: assets, characters and props, delivered as .BLEND, .FBX or .OBJ. Worldwide clients welcome.</p>
+      <div class="cm-status" id="cmStatus"><i></i><span class="js-shopline">Commissions are open</span></div>
+      <label class="cm-cur">Show prices in <select id="cmCur" aria-label="Your currency"></select></label>
+      <small class="cm-rate" id="cmRate">Loading today's exchange rates…</small>
+    </div>
+
+    <div class="cm-tiers reveal">
+      <button class="card cm-tier" data-img="comm/sheet-chibi.jpg"><div class="im" style="background-image:url('comm/sheet-chibi.jpg')"></div>
+        <div class="tx"><h3>Simple / Chibi</h3><p>Cute, simple-shaped characters.</p><div class="cm-price" data-myr="50"></div></div></button>
+      <button class="card cm-tier" data-img="comm/sheet-standard.jpg"><div class="im" style="background-image:url('comm/sheet-standard.jpg')"></div>
+        <div class="tx"><h3>Standard</h3><p>Full characters with normal proportions.</p><div class="cm-price" data-myr="100"></div></div></button>
+      <button class="card cm-tier" data-img="comm/sheet-props.jpg"><div class="im" style="background-image:url('comm/sheet-props.jpg')"></div>
+        <div class="tx"><h3>Props</h3><p>Weapons, gadgets, accessories and items.</p><div class="cm-price" data-myr="10"></div></div></button>
+    </div>
+    <p class="cm-note reveal">Starting prices. The final price depends on how complex the model is. Tap a card to see examples.</p>
+
+    <div class="cm-grid reveal">
+      <article class="card cm-box">
+        <h3>Good to know</h3>
+        <ul class="cm-list">
+          <li>Clear references are required; front / side / back are recommended.</li>
+          <li>Major revisions may cost extra.</li>
+          <li>Rush orders may have an additional fee.</li>
+          <li>No rigging is included.</li>
+          <li>File formats: .BLEND, .FBX, .OBJ</li>
+        </ul>
+        <h3 style="margin-top:18px">How it works</h3>
+        <ol class="cm-steps">
+          <li>Send your reference</li><li>Describe what you need</li><li>Receive a price estimate</li><li>Pay the 50% deposit</li>
+          <li>Modeling begins</li><li>Receive preview / progress updates</li><li>Complete the remaining payment</li><li>Receive your final 3D files</li>
+        </ol>
+      </article>
+
+      <article class="card cm-box">
+        <h3>1 · Send your request</h3>
+        <label for="cmType">What do you need?</label>
+        <select id="cmType"><option>Simple / Chibi character</option><option>Standard character</option><option>Prop</option><option>Other / not sure</option></select>
+        <label for="cmDesc">Describe it</label>
+        <textarea id="cmDesc" placeholder="What is it, what is it for (game, VTuber, 3D print…), any details I should know"></textarea>
+        <label for="cmRef">Reference links</label>
+        <input id="cmRef" placeholder="Links to your reference images" />
+        <label for="cmName">Your name / handle</label>
+        <input id="cmName" placeholder="So I know who you are" />
+        <div class="btns"><button class="btn dark" data-cmsend="tiktok">Copy &amp; open TikTok</button><button class="btn lav" data-cmsend="discord">Copy &amp; open Discord</button></div>
+        <p class="cm-fine">Your request is copied so you can paste it in a message to @ahbangkun. Nothing is sent or stored by this page.</p>
+      </article>
+
+      <article class="card cm-box" id="pay">
+        <h3>2 · Pay</h3>
+        <p class="cm-fine" style="margin:0 0 6px">Only pay after I've confirmed your quote.</p>
+        <label for="cmQuote">The total I quoted you (in RM)</label>
+        <input id="cmQuote" type="number" min="1" step="1" inputmode="decimal" placeholder="e.g. 120" />
+        <div class="cm-calc">
+          <div><span>50% deposit (before I start)</span><b id="cmDep">–</b></div><div class="loc" id="cmDepL"></div>
+          <div><span>Remaining 50% (before files are delivered)</span><b id="cmRem">–</b></div><div class="loc" id="cmRemL"></div>
+        </div>
+        <div class="btns"><a class="btn cm-pp off" id="cmPayDep" target="_blank" rel="noopener">Pay deposit</a><a class="btn cm-pp alt off" id="cmPayRem" target="_blank" rel="noopener">Pay remaining</a></div>
+        <p class="cm-fine"><span id="cmPayNote"></span> Opens paypal.me/Ahbangkun. Please add your name in the PayPal note.</p>
+        <a class="cm-sbz" href="https://sociabuzz.com/ahbangkun/tribe" target="_blank" rel="noopener"><b>Prefer Sociabuzz?</b> Send it as a Sociabuzz support (donation) and write which commission it's for. ↗</a>
+        <p class="cm-closed">Commissions are closed, so new deposits are paused. If you already have a quote from me, you can still pay the remaining 50%.</p>
+      </article>
+    </div>
+
+    <div class="cm-grid two reveal">
+      <article class="card cm-box"><h3>Payment &amp; commission policy</h3><ul class="cm-list">
+        <li>Completion may take 2 days to a month depending on the complexity and workload.</li>
+        <li>A 50% deposit is required before work begins, and confirms your commission slot.</li>
+        <li>The remaining 50% is required after the model is completed and before the final files are delivered.</li>
+        <li><em>No refunds</em> once modeling has started.</li>
+        <li>If I am unable to complete the commission due to circumstances on my side, I may cancel the commission and refund 30% of the original deposit amount.</li>
+        <li>Final model files are only delivered after full payment has been received.</li>
+        <li>Major revisions or changes to the original reference/design may result in additional charges.</li>
+      </ul></article>
+      <article class="card cm-box"><h3>I may refuse commissions involving</h3><ul class="cm-list">
+        <li>Hate speech, hateful or discriminatory content</li><li>Gore or extreme graphic violence</li>
+        <li>Political propaganda or political-related commissions</li><li>Sensitive or controversial subjects</li>
+        <li>Offensive or discriminatory imagery</li><li>Other content that I am uncomfortable creating</li>
+      </ul></article>
+    </div>
+  </div>
+  <div class="cm-lb" id="cmLb"><img alt="Commission examples" /></div>
+</section>
+
 <!-- ============================ 06 CONTACT ============================ -->
 <section class="page" id="contact" aria-label="Contact">
   <div class="page-inner">
-    <div class="eyebrow reveal">09 · Contact</div>
+    <div class="eyebrow reveal">10 · Contact</div>
     <h2 class="title reveal">Get in touch</h2>
     <div class="contact">
       <div class="socials reveal" id="socials"></div>
@@ -782,7 +924,7 @@ h1{letter-spacing:-.035em}
 <!-- ================================================================
      CONTENT CONFIG: edit everything here
 ================================================================ -->
-<script src="data.js?v=54e3ebdc"></script>
+<script src="data.js?v=006131f4"></script>
 
 <!-- ================================================================
      UI SCRIPT
@@ -1042,8 +1184,9 @@ h1{letter-spacing:-.035em}
     window.dispatchEvent(new CustomEvent('ahb-page', { detail: i }));
   };
   pager.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-  addEventListener('resize', () => { if (pager.clientWidth && idx < 0) { pager.scrollTo({ left: start * pager.clientWidth, behavior: 'auto' }); } requestAnimationFrame(update); });
+  addEventListener('resize', () => { if (pager.clientWidth && idx < 0) { pager.scrollTo({ left: start * pager.clientWidth, behavior: 'instant' }); } requestAnimationFrame(update); });
   $$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(+a.dataset.go); }));
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href="#commissions"]'); if (!a) return; e.preventDefault(); e.stopPropagation(); go(pages.findIndex(p => p.id === 'commissions')); }, true);
   $('#prev').addEventListener('click', () => go(idx - 1));
   $('#next').addEventListener('click', () => go(idx + 1));
   addEventListener('resize', () => pager.scrollTo({ left: idx * pager.clientWidth, behavior: 'auto' }));
@@ -1082,7 +1225,7 @@ h1{letter-spacing:-.035em}
 
   // open the page named in the URL hash
   const start = Math.max(0, pages.findIndex(p => '#' + p.id === location.hash));
-  requestAnimationFrame(() => { pager.scrollTo({ left: start * pager.clientWidth, behavior: 'auto' }); idx = -1; update(); });
+  requestAnimationFrame(() => { pager.scrollTo({ left: start * pager.clientWidth, behavior: 'instant' }); idx = -1; requestAnimationFrame(update); });
 
   /* ---------- motion toggle ---------- */
   let motionOn = !reduced;
@@ -1106,6 +1249,7 @@ h1{letter-spacing:-.035em}
     $$('.js-shopword').forEach(e => e.textContent = open ? 'OPEN' : 'CLOSED');
     $$('.js-shopjp').forEach(e => e.textContent = open ? '営業中' : '準備中');
     $$('.js-shopline').forEach(e => e.textContent = open ? 'Commissions are open' : 'Commissions are closed for now');
+    document.body.classList.toggle('is-comm-closed', !open); try { window.__cmUpdate && window.__cmUpdate(); } catch (e) {}
     $$('.js-shopfact').forEach(e => { e.textContent = open ? 'Open' : 'Closed for now'; e.style.color = open ? 'var(--mint-d)' : 'var(--pink-d)'; });
     try { addTips(); } catch (e) {}
   };
@@ -1413,6 +1557,73 @@ function loop() {
 }
 renderer.render(scene, camera);
 start();
+</script>
+<script>
+/* Commissions page: live currency, PayPal links, request form */
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  if (!$('#commissions')) return;
+  const C = window.CONFIG || {}, L = C.links || {};
+  const PAYPAL = 'https://www.paypal.me/Ahbangkun';
+  const TIKTOK = L.tiktok || 'https://www.tiktok.com/@ahbangkun';
+  const DISCORD = C.discordId ? 'https://discord.com/users/' + C.discordId : 'https://discord.com/';
+  const CURS = ['USD','EUR','GBP','JPY','KRW','CNY','TWD','HKD','SGD','IDR','PHP','THB','VND','INR','AUD','NZD','CAD','BRL','MXN','SAR','AED','MYR'];
+  const REGION = { US:'USD', GB:'GBP', JP:'JPY', KR:'KRW', CN:'CNY', TW:'TWD', HK:'HKD', SG:'SGD', ID:'IDR', PH:'PHP', TH:'THB', VN:'VND', IN:'INR', AU:'AUD', NZ:'NZD', CA:'CAD', BR:'BRL', MX:'MXN', SA:'SAR', AE:'AED', MY:'MYR', BN:'USD', DE:'EUR', FR:'EUR', ES:'EUR', IT:'EUR', NL:'EUR', BE:'EUR', AT:'EUR', IE:'EUR', PT:'EUR', FI:'EUR', GR:'EUR' };
+  const TZ = { 'Asia/Kuala_Lumpur':'MYR','Asia/Kuching':'MYR','Asia/Singapore':'SGD','Asia/Jakarta':'IDR','Asia/Manila':'PHP','Asia/Bangkok':'THB','Asia/Tokyo':'JPY','Asia/Seoul':'KRW','Asia/Shanghai':'CNY','Asia/Taipei':'TWD','Asia/Hong_Kong':'HKD','Asia/Ho_Chi_Minh':'VND','Asia/Kolkata':'INR','Europe/London':'GBP','Australia/Sydney':'AUD','Australia/Melbourne':'AUD' };
+  const guess = () => {
+    try { const v = localStorage.getItem('ahb-cur'); if (v) return v; } catch (e) {}
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone; if (TZ[tz]) return TZ[tz];
+    for (const l of navigator.languages || [navigator.language]) { const m = /-([A-Z]{2})\b/.exec(l || ''); if (m && REGION[m[1]]) return REGION[m[1]]; }
+    return tz && tz.startsWith('Europe/') ? 'EUR' : 'USD';
+  };
+  let cur = guess(), rates = null, rateDate = '';
+  if (!CURS.includes(cur)) cur = 'USD';
+  const sel = $('#cmCur');
+  sel.innerHTML = CURS.map(c => { let n = c; try { n = c + ' · ' + new Intl.DisplayNames([navigator.language || 'en'], { type: 'currency' }).of(c); } catch (e) {} return `<option value="${c}">${n}</option>`; }).join('');
+  sel.value = cur;
+  sel.addEventListener('change', () => { cur = sel.value; try { localStorage.setItem('ahb-cur', cur); } catch (e) {} render(); });
+  const fmt = (v, c) => { try { return new Intl.NumberFormat(navigator.language || 'en', { style: 'currency', currency: c, minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(Math.round(v)); } catch (e) { return c + ' ' + Math.round(v); } };
+  const rm = v => 'RM' + (Math.round(v * 100) / 100).toLocaleString('en-MY', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const approx = myr => { if (cur === 'MYR' || !rates || !rates[cur]) return ''; return '≈ ' + fmt(myr * rates[cur], cur); };
+  function updatePay() {
+    const q = parseFloat($('#cmQuote').value), ok = q > 0, closed = document.body.classList.contains('is-comm-closed');
+    const d = ok ? Math.round(q * 50) / 100 : 0, r = ok ? Math.round((q - d) * 100) / 100 : 0;
+    $('#cmDep').textContent = ok ? rm(d) : '–'; $('#cmRem').textContent = ok ? rm(r) : '–';
+    $('#cmDepL').textContent = ok ? approx(d) : ''; $('#cmRemL').textContent = ok ? approx(r) : '';
+    // PayPal only allows MYR between Malaysian accounts, so overseas buyers pay in USD (rounded up).
+    const local = cur === 'MYR', usd = rates && rates.USD;
+    const amt = myr => local ? { v: myr, c: 'MYR', t: rm(myr) } : usd ? (v => ({ v, c: 'USD', t: 'US$' + v }))(Math.max(1, Math.ceil(myr * usd))) : null;
+    const set = (a, myr, on, label) => { const pa = ok ? amt(myr) : null, live = on && pa; a.classList.toggle('off', !live);
+      if (live) a.href = `${PAYPAL}/${pa.v.toFixed(2)}${pa.c}`; else a.removeAttribute('href'); a.textContent = pa ? `${label} · ${pa.t}` : label; };
+    set($('#cmPayDep'), d, ok && !closed, 'Pay deposit'); set($('#cmPayRem'), r, ok, 'Pay remaining');
+    $('#cmPayNote').textContent = local ? 'Paying from Malaysia: you pay in RM.' : usd ? "Paying from outside Malaysia: PayPal charges in US dollars, converted from the RM quote at today's rate." : "Exchange rates didn't load, so ask me for the USD amount.";
+  }
+  window.__cmUpdate = updatePay;
+  const render = () => {
+    $$('.cm-price').forEach(p => { const m = +p.dataset.myr; p.innerHTML = `<span class="from">from</span><b>${rm(m)}+</b><span class="loc">${approx(m)}</span>`; });
+    $('#cmRate').textContent = rates ? (cur === 'MYR' ? 'Prices are in Malaysian Ringgit (RM).' : `Prices are set in RM and converted at today's rate (updated ${rateDate}); it's an estimate.`) : "Couldn't load exchange rates, so prices are shown in RM.";
+    updatePay();
+  };
+  $('#cmQuote').addEventListener('input', updatePay);
+  (async () => {
+    try { const c = JSON.parse(localStorage.getItem('ahb-rates') || 'null'); if (c && Date.now() - c.t < 6 * 36e5) { rates = c.r; rateDate = c.d; return render(); } } catch (e) {}
+    try { const j = await fetch('https://open.er-api.com/v6/latest/MYR').then(r => r.json());
+      if (j && j.rates) { rates = j.rates; rateDate = new Date(j.time_last_update_unix * 1000).toLocaleDateString(navigator.language || 'en', { day: 'numeric', month: 'short', year: 'numeric' });
+        try { localStorage.setItem('ahb-rates', JSON.stringify({ t: Date.now(), r: rates, d: rateDate })); } catch (e) {} } } catch (e) {}
+    render();
+  })();
+  render();
+  $$('[data-cmsend]').forEach(b => b.addEventListener('click', async () => {
+    const desc = $('#cmDesc').value.trim(); if (!desc) { $('#cmDesc').focus(); $('#cmDesc').placeholder = 'Please describe what you need first'; return; }
+    const txt = `Hi Ahbangkun! Commission request\n• Type: ${$('#cmType').value}\n• Details: ${desc}\n• References: ${$('#cmRef').value.trim() || '(will send)'}\n• Name: ${$('#cmName').value.trim() || '-'}\n• My currency: ${cur}`;
+    try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied! Opening…'; setTimeout(() => b.textContent = b.dataset.cmsend === 'tiktok' ? 'Copy & open TikTok' : 'Copy & open Discord', 2500); } catch (e) { prompt('Copy your request:', txt); }
+    setTimeout(() => window.open(b.dataset.cmsend === 'tiktok' ? TIKTOK : DISCORD, '_blank', 'noopener'), 400);
+  }));
+  const lb = $('#cmLb');
+  $$('.cm-tier').forEach(t => t.addEventListener('click', () => { lb.querySelector('img').src = t.dataset.img; lb.classList.add('on'); }));
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+})();
 </script>
 </body>
 </html>

@@ -9,7 +9,7 @@ window.CONFIG = {
     twitter:    "https://x.com/Ahbangkun",
     webtoonProfile: "https://www.webtoons.com/p/community/en/u/r87o2",
     sketchfab:  "https://sketchfab.com/Ahbangkun",
-    commission: "https://ahbangkun.github.io/commission/",
+    commission: "#commissions",
     webtoon:    "https://www.webtoons.com/en/canvas/im-a-good-guy/list?title_no=580963",
     artstation: ""    // ← paste your ArtStation URL (card hidden while empty)
   },
