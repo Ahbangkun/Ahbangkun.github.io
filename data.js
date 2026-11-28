@@ -9,7 +9,7 @@ window.CONFIG = {
     twitter:    "https://x.com/Ahbangkun",
     webtoonProfile: "https://www.webtoons.com/p/community/en/u/r87o2",
     sketchfab:  "https://sketchfab.com/Ahbangkun",
-    commission: "https://sociabuzz.com/ahbangkun",
+    commission: "https://ahbangkun.github.io/commission/",
     webtoon:    "https://www.webtoons.com/en/canvas/im-a-good-guy/list?title_no=580963",
     artstation: ""    // ← paste your ArtStation URL (card hidden while empty)
   },
@@ -133,7 +133,7 @@ window.CONFIG = {
     { key:"twitter",    name:"X (Twitter)", sub:"@Ahbangkun",                            icon:"twitter",        c:"var(--sky)" },
     { key:"discord",    name:"Discord",    sub:"ahbangkun · open profile",               icon:"message-circle", c:"var(--sky)" },
     { key:"sketchfab",  name:"Sketchfab",  sub:"82 3D models · most free to download",  icon:"box",            c:"var(--mint)" },
-    { key:"commission", name:"Commissions",sub:"sociabuzz.com/ahbangkun",               icon:"sparkles",       c:"var(--peach)" },
+    { key:"commission", name:"Commissions",sub:"Prices · PayPal · worldwide",         icon:"sparkles",       c:"var(--peach)" },
     { key:"webtoonProfile", name:"WEBTOON", sub:"3 Canvas series",                         icon:"book-open",      c:"var(--mint)" },
     { key:"artstation", name:"ArtStation", sub:"Portfolio",                             icon:"palette",        c:"var(--lav)" }
   ],

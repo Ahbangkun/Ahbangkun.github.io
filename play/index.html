@@ -551,8 +551,8 @@ body.has-stage #title .t-name{filter:drop-shadow(0 4px 18px rgba(255,255,255,.95
     <div class="shopcard cut">
       <div class="kicker">Commission status</div>
       <div class="stamp js-stamp">OPEN</div>
-      <p class="js-shopline">Commissions are open, including low poly 3D models. The quickest way to reach me is a DM on TikTok or Discord, or through Sociabuzz.</p>
-      <div class="btns"><a class="btn volt" id="cTt" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>DM on TikTok</a><a class="btn" id="cDc" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Discord</a><a class="btn pink" id="cSb" target="_blank" rel="noopener"><i data-lucide="sparkles"></i>Sociabuzz</a></div>
+      <p class="js-shopline">Commissions are open, including low poly 3D models. The quickest way to reach me is a DM on TikTok or Discord, or see prices and pay with PayPal on my commission page.</p>
+      <div class="btns"><a class="btn volt" id="cTt" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>DM on TikTok</a><a class="btn" id="cDc" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Discord</a><a class="btn pink" id="cSb" target="_blank" rel="noopener"><i data-lucide="sparkles"></i>Prices &amp; PayPal</a></div>
       <div class="credits" id="credits"></div>
     </div>
   </div>
@@ -594,7 +594,7 @@ body.has-stage #title .t-name{filter:drop-shadow(0 4px 18px rgba(255,255,255,.95
 <div class="toast" id="toast"></div>
 
 <script type="module" src="stage.js?v=7"></script>
-<script src="../data.js?v=de8f506a"></script>
+<script src="../data.js?v=1aadec9f"></script>
 <script>
 (() => {
   const C = window.CONFIG, B = '../';
@@ -690,7 +690,7 @@ body.has-stage #title .t-name{filter:drop-shadow(0 4px 18px rgba(255,255,255,.95
     const open = st !== 'closed';
     $$('.js-shop').forEach(e => e.classList.toggle('closed', !open)); $$('.js-shoptxt').forEach(e => e.textContent = open ? 'COMM OPEN' : 'COMM CLOSED');
     $$('.js-stamp').forEach(e => { e.textContent = open ? 'OPEN' : 'CLOSED'; e.classList.toggle('closed', !open); });
-    $$('.js-shopline').forEach(e => e.textContent = (open ? 'Commissions are open' : 'Commissions are closed for now') + ', including low poly 3D models. The quickest way to reach me is a DM on TikTok or Discord, or through Sociabuzz.');
+    $$('.js-shopline').forEach(e => e.textContent = (open ? 'Commissions are open' : 'Commissions are closed for now') + ', including low poly 3D models. The quickest way to reach me is a DM on TikTok or Discord, or see prices and pay with PayPal on my commission page.');
   };
   setShop(C.commissions);
   fetch(B + 'status.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => d && d.commissions && setShop(d.commissions)).catch(() => {});
