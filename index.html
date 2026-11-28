@@ -1158,7 +1158,7 @@ h1{letter-spacing:-.035em}
           <div><span>Remaining 50% (before files are delivered)</span><b id="cmRem">–</b></div><div class="loc" id="cmRemL"></div>
         </div>
         <div class="btns"><a class="btn cm-pp off" id="cmPayDep" target="_blank" rel="noopener">Pay deposit</a><a class="btn cm-pp alt off" id="cmPayRem" target="_blank" rel="noopener">Pay remaining</a></div>
-        <p class="cm-fine"><span id="cmPayNote"></span> Opens paypal.me/Ahbangkun. Please add your name in the PayPal note.</p>
+        <p class="cm-fine"><span id="cmPayNote"></span></p>
         <a class="cm-sbz" href="https://sociabuzz.com/ahbangkun/tribe" target="_blank" rel="noopener"><b>Prefer Sociabuzz?</b> Send it as a Sociabuzz support (donation) and write which commission it's for. ↗</a>
         <p class="cm-closed">Commissions are closed, so new deposits are paused. If you already have a quote from me, you can still pay the remaining 50%.</p>
       </article>
@@ -1198,7 +1198,7 @@ h1{letter-spacing:-.035em}
         <svg class="strings" viewBox="0 0 120 34" aria-hidden="true"><path d="M60 5 L14 33 M60 5 L106 33" /><circle cx="60" cy="5" r="4.5" /></svg>
         <span class="board"><small>Commissions</small><b class="js-shopword">OPEN</b><em class="js-shopjp">営業中</em></span>
       </a></div>
-          <p><span class="js-shopline">Commissions are open</span>. Low-poly 3D models: see prices and pay with PayPal or Sociabuzz on the commission page. For questions, DM me on TikTok or Discord.</p>
+          <p><span class="js-shopline">Commissions are open</span>. Low-poly 3D models: see prices and pay with Sociabuzz on the commission page. For questions, DM me on TikTok or Discord.</p>
           <div class="btns">
             <a class="btn dark js-link" data-link="tiktok" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>DM on TikTok</a>
             <a class="btn sky" id="dmDiscord" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Discord</a>
@@ -1281,7 +1281,7 @@ h1{letter-spacing:-.035em}
 <!-- ================================================================
      CONTENT CONFIG: edit everything here
 ================================================================ -->
-<script src="data.js?v=0de4f5f8"></script>
+<script src="data.js?v=fdc93688"></script>
 
 <!-- ================================================================
      UI SCRIPT
@@ -2229,6 +2229,9 @@ start();
   if (!$('#commissions')) return;
   const C = window.CONFIG || {}, L = C.links || {};
   const PAYPAL = 'https://www.paypal.me/Ahbangkun';
+  const SOCIABUZZ = 'https://sociabuzz.com/ahbangkun/tribe';
+  const PP_ON = C.paypal === true; // set paypal:true in data.js to bring the PayPal buttons back
+  if (!PP_ON) { const x = document.querySelector('#pay .cm-sbz'); if (x) x.hidden = true; }
   const TIKTOK = L.tiktok || 'https://www.tiktok.com/@ahbangkun';
   const DISCORD = C.discordId ? 'https://discord.com/users/' + C.discordId : 'https://discord.com/';
   const CURS = ['USD','EUR','GBP','JPY','KRW','CNY','TWD','HKD','SGD','IDR','PHP','THB','VND','INR','AUD','NZD','CAD','BRL','MXN','SAR','AED','MYR'];
@@ -2257,10 +2260,18 @@ start();
     // PayPal only allows MYR between Malaysian accounts, so overseas buyers pay in USD (rounded up).
     const local = cur === 'MYR', usd = rates && rates.USD;
     const amt = myr => local ? { v: myr, c: 'MYR', t: rm(myr) } : usd ? (v => ({ v, c: 'USD', t: 'US$' + v }))(Math.max(1, Math.ceil(myr * usd))) : null;
+    if (!PP_ON) { // PayPal is switched off: both buttons go to Sociabuzz, with the amount to send
+      const sb = (a, myr, on, label) => { const live = on && ok; a.classList.toggle('off', !live);
+        if (live) a.href = SOCIABUZZ; else a.removeAttribute('href');
+        a.textContent = live ? `${label} · ${rm(myr)}${approx(myr) ? ' (' + approx(myr) + ')' : ''}` : label; };
+      sb($('#cmPayDep'), d, ok && !closed, 'Pay deposit on Sociabuzz'); sb($('#cmPayRem'), r, ok, 'Pay remaining on Sociabuzz');
+      $('#cmPayNote').textContent = 'Opens my Sociabuzz page. Send the amount shown as a support and write your name and which commission it\u2019s for.';
+      return;
+    }
     const set = (a, myr, on, label) => { const pa = ok ? amt(myr) : null, live = on && pa; a.classList.toggle('off', !live);
       if (live) a.href = `${PAYPAL}/${pa.v.toFixed(2)}${pa.c}`; else a.removeAttribute('href'); a.textContent = pa ? `${label} · ${pa.t}` : label; };
     set($('#cmPayDep'), d, ok && !closed, 'Pay deposit'); set($('#cmPayRem'), r, ok, 'Pay remaining');
-    $('#cmPayNote').textContent = local ? 'Paying from Malaysia: you pay in RM.' : usd ? "Paying from outside Malaysia: PayPal charges in US dollars, converted from the RM quote at today's rate." : "Exchange rates didn't load, so ask me for the USD amount.";
+    $('#cmPayNote').textContent = (local ? 'Paying from Malaysia: you pay in RM.' : usd ? "Paying from outside Malaysia: PayPal charges in US dollars, converted from the RM quote at today's rate." : "Exchange rates didn't load, so ask me for the USD amount.") + ' Opens paypal.me/Ahbangkun. Please add your name in the PayPal note.';
   }
   window.__cmUpdate = updatePay;
   const render = () => {
@@ -2532,8 +2543,8 @@ start();
             `Caranya: 1) hantar rujukan 2) terangkan apa yang anda mahu 3) dapat anggaran harga 4) bayar deposit 50% 5) model mula dibuat 6) dapat preview 7) bayar baki 50% 8) terima fail 3D. Guna borang di halaman Commissions dan hantar melalui DM TikTok.` + acts(go('commissions'))),
       more: () => `Clear references help most: front, side and back views if you have them. Rigging isn't included, and files come as .BLEND, .FBX or .OBJ.` },
     { id: 'pay', label: 'How do I pay?', w: 1.3, k: ['pay', 'paypal', 'sociabuzz', 'deposit', 'card', 'credit card', 'duitnow', 'tng', 'touch n go', 'bank transfer', 'currency'],
-      a: ms(`Payment is 50% deposit before work starts and 50% before the final files. Pay with <b>PayPal</b> (overseas buyers pay in USD, Malaysians in RM) or <b>Sociabuzz</b>. The Commissions page has ready-made PayPal buttons once you have a quote.` + acts(go('commissions')),
-            `Bayaran: deposit 50% sebelum kerja bermula, baki 50% sebelum fail akhir. Boleh bayar melalui <b>PayPal</b> atau <b>Sociabuzz</b>. Halaman Commissions ada butang PayPal selepas anda dapat sebut harga.` + acts(go('commissions'))) },
+      a: ms(`Payment is 50% deposit before work starts and 50% before the final files. Pay through <b>Sociabuzz</b>: send it as a support and write which commission it\u2019s for. The Commissions page shows the exact amounts once you have a quote.` + acts(go('commissions')),
+            `Bayaran: deposit 50% sebelum kerja bermula, baki 50% sebelum fail akhir. Bayar melalui <b>Sociabuzz</b> dan tulis untuk commission yang mana. Halaman Commissions tunjuk jumlah tepat selepas anda dapat sebut harga.` + acts(go('commissions'))) },
     { id: 'duration', label: 'How long?', k: ['how long', 'how many days', 'duration', 'deadline', 'turnaround', 'rush', 'urgent', 'berapa lama', 'fast', 'when ready', 'week'],
       a: ms(`A commission takes about 2 days to a month, depending on complexity and workload. Rush orders may have an extra fee.`, `Komisen ambil masa lebih kurang 2 hari hingga sebulan, bergantung pada kerumitan dan beban kerja. Tempahan segera mungkin ada caj tambahan.`) },
     { id: 'policy', label: 'Refunds & policy', k: ['refund', 'cancel', 'revision', 'change', 'policy', 'terms', 'rules', 'tos', 'guarantee'],
