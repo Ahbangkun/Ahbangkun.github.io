@@ -560,6 +560,31 @@ body.is-comm-closed .cm-closed{display:block}
 .flash-num{animation:numFlash 1.2s}
 @keyframes numFlash{0%{color:var(--mint-d);transform:scale(1.15)}100%{color:inherit;transform:none}}
 @media (max-width:720px){.live{left:10px;bottom:74px}.live-mini{display:none}.live-panel{width:min(300px,calc(100vw - 20px))}}
+
+/* ---------- weather-reactive sky ---------- */
+body{transition:background 2s}
+body.sky-night{background:linear-gradient(165deg,#e4e0f7 0%,#d9d6ef 50%,#d2d9ee 100%)!important}
+body.sky-rain:not(.sky-night){background:linear-gradient(165deg,#f1f0f6 0%,#e7e6ef 55%,#e3e7f1 100%)!important}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:#fff;opacity:calc(var(--flash,0) * .55)}
+
+/* ---------- heart, flags, pet the cat ---------- */
+.heart-pill{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,252,249,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow);font:inherit;font-weight:700;font-size:12.5px;color:var(--ink);cursor:pointer;transition:transform .15s}
+.heart-pill:hover{transform:translateY(-2px)} .heart-pill:active{transform:scale(.92)}
+.hp-ic{color:#e8729a;font-size:15px;line-height:1;display:inline-block}
+.heart-pill.beat .hp-ic{animation:beat .45s}
+@keyframes beat{30%{transform:scale(1.5)}60%{transform:scale(.9)}}
+.fly-heart{position:fixed;z-index:90;pointer-events:none;font-size:18px;color:#e8729a;animation:flyHeart 1.1s ease-out forwards}
+@keyframes flyHeart{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),-120px) scale(1.4) rotate(var(--rot))}}
+.lv-flags{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px;font-size:12.5px;color:var(--ink-2)}
+.lv-flags span{white-space:nowrap}
+.ira-home-btn{position:absolute;left:-70px;bottom:-34px;z-index:5;border:0;background:transparent;padding:0;cursor:pointer;width:clamp(110px,12vw,160px)}
+.ira-home-btn .ira-home{position:static;width:100%;pointer-events:none}
+.ira-home-btn:hover .ira-home{animation:none;transform:rotate(-4deg) scale(1.04)}
+.ira-home-btn.petted .ira-home{animation:catBounce .5s}
+@keyframes catBounce{30%{transform:translateY(-14px) scaleY(1.06)}60%{transform:translateY(0) scaleY(.94)}}
+.cat-bubble{position:absolute;left:58%;top:-8px;padding:5px 10px;border-radius:12px 12px 12px 2px;background:#fff;box-shadow:var(--shadow);font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.ira-home-btn:hover .cat-bubble,.ira-home-btn.petted .cat-bubble{opacity:1;transform:none}
+@media (max-width:720px){.ira-home-btn{left:-10px;bottom:-24px;width:96px}}
 /* ================= PROFESSIONAL POLISH ================= */
 h2.title{font-weight:700!important;letter-spacing:-.025em}
 h1{letter-spacing:-.035em}
@@ -644,7 +669,7 @@ h1{letter-spacing:-.035em}
         <svg class="strings" viewBox="0 0 120 34" aria-hidden="true"><path d="M60 5 L14 33 M60 5 L106 33" /><circle cx="60" cy="5" r="4.5" /></svg>
         <span class="board"><small>Commissions</small><b class="js-shopword">OPEN</b><em class="js-shopjp">営業中</em></span>
       </a>
-    <img class="ira ira-home" src="ira/home.webp?v=2" alt="" />
+    <button class="ira-home-btn" id="petCat" aria-label="Pet the cat"><img class="ira ira-home" src="ira/home.webp?v=2" alt="" /><span class="cat-bubble" id="catBubble">nya~</span></button>
     <div class="card idcard">
       <span class="pill mint loc"><i data-lucide="map-pin"></i>Sarawak · MY</span>
       <div class="ring"><img class="js-avatar" alt="Ahbangkun logo" /></div>
@@ -945,6 +970,7 @@ h1{letter-spacing:-.035em}
 <!-- ============================ LIVE WIDGET ============================ -->
 <aside class="live" id="live" aria-label="Live updates">
   <button class="live-pill" id="livePill" aria-expanded="false" aria-controls="livePanel"><i class="live-dot"></i>LIVE<span class="live-mini" id="liveMini"></span></button>
+  <button class="heart-pill" id="heartBtn" aria-label="Send a heart"><span class="hp-ic">♥</span><span id="heartN">–</span></button>
   <div class="live-panel" id="livePanel" hidden>
     <div class="live-head"><b><i class="live-dot"></i>Live</b><span id="liveAgo">just now</span><button class="live-x" id="liveX" aria-label="Close live panel">×</button></div>
     <div class="live-row" id="lvTime"><span class="lv-ic">🕒</span><div><b id="lvClock">--:--</b><small>Local time in Sarawak</small></div><span class="lv-wx" id="lvWx"></span></div>
@@ -952,6 +978,8 @@ h1{letter-spacing:-.035em}
     <div class="live-row"><span class="lv-ic">🧊</span><div><b><span id="lvModels">–</span> models · <span id="lvFollow">–</span> followers</b><small>Sketchfab, live</small></div></div>
     <a class="live-row live-new" id="lvLatest" target="_blank" rel="noopener" hidden><img id="lvThumb" alt="" /><div><b id="lvLatestName"></b><small id="lvLatestMeta">Newest on Sketchfab</small></div><span class="lv-go">↗</span></a>
     <div class="live-row" id="lvVisits"><span class="lv-ic">👀</span><div><b><span id="lvVisitors">–</span> visitors · <span id="lvToday">–</span> today</b><small><span id="lvViews">–</span> total visits</small></div></div>
+    <div class="live-row lv-flags-row"><span class="lv-ic">🌏</span><div><b>Visitors from</b><div class="lv-flags" id="lvFlags"><small>Loading…</small></div></div></div>
+    <div class="live-row" id="lvSky"><span class="lv-ic">🎨</span><div><b id="lvSkyTxt">Background follows Sarawak's sky</b><small>Rain, stars and storms appear when they happen here</small></div></div>
     <div class="live-row" id="lvDiscord" hidden><span class="lv-ic">🎮</span><div><b id="lvDiscordTxt"></b><small>Discord, right now</small></div></div>
   </div>
 </aside>
@@ -1644,6 +1672,46 @@ addEventListener('pointerdown', e => {
   if (h) { h.userData.pop = 1; h.userData.boost = 3; h.userData.vel.add(new THREE.Vector3((Math.random() - .5) * 8, 6, 0)); try { window.__ahbSfx && window.__ahbSfx('pop'); } catch (_) {} }
 }, { passive: true });
 
+/* Weather-reactive sky: follows real Sarawak weather + day/night (preview with ?sky=rain|storm|night|clear) */
+const STARN = isMobile ? 90 : 200, starPos = new Float32Array(STARN * 3), starSeed = new Float32Array(STARN);
+for (let i = 0; i < STARN; i++) { starPos.set([-30 + Math.random() * (9 * 8 + 60), -16 + Math.random() * 32, -20 - Math.random() * 10], i * 3); starSeed[i] = Math.random() * 6.28; }
+const starGeo = new THREE.BufferGeometry(); starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3)); starGeo.setAttribute('aSeed', new THREE.BufferAttribute(starSeed, 1));
+const starUni = { uTime: { value: 0 }, uAlpha: { value: 0 }, uPixel: { value: renderer.getPixelRatio() } };
+const stars = new THREE.Points(starGeo, new THREE.ShaderMaterial({ uniforms: starUni, transparent: true, depthWrite: false,
+  vertexShader: `attribute float aSeed; uniform float uTime, uPixel; varying float vT; void main(){ vT = .55 + .45 * sin(uTime * 1.7 + aSeed * 7.); vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = (5. + 5. * fract(aSeed * 3.1)) * uPixel * (30. / -mv.z); }`,
+  fragmentShader: `uniform float uAlpha; varying float vT; void main(){ vec2 p = gl_PointCoord - .5; float star = max(0., 1. - abs(p.x * p.y) * 120. - length(p) * 2.2); float core = smoothstep(.18, 0., length(p)); float a = max(star, core) * vT * uAlpha; if (a < .02) discard; gl_FragColor = vec4(mix(vec3(.75,.7,1.), vec3(1.), core), a); }` }));
+stars.frustumCulled = false; scene.add(stars);
+const RAINN = isMobile ? 220 : 520, rainPos = new Float32Array(RAINN * 6), rainSpd = new Float32Array(RAINN);
+const resetDrop = (i, top) => { const x = camX - 30 + Math.random() * 60, y = top ? 18 + Math.random() * 6 : -18 + Math.random() * 36, z = -6 + Math.random() * 14; rainPos.set([x, y, z, x - .25, y - 1.1, z], i * 6); rainSpd[i] = 22 + Math.random() * 14; };
+const rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+const rainMat = new THREE.LineBasicMaterial({ color: 0x8fa6e8, transparent: true, opacity: 0, depthWrite: false });
+const rain = new THREE.LineSegments(rainGeo, rainMat); rain.frustumCulled = false; scene.add(rain);
+let rainOn = 0, rainWant = 0, nightWant = 0, stormOn = false, flash = 0, rainInit = false;
+const skyFrom = c => {
+  const code = c.weather_code;
+  rainWant = (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95 ? (code >= 63 && code <= 67) || code >= 81 ? 1 : .55 : 0;
+  stormOn = code >= 95; nightWant = c.is_day ? 0 : 1;
+  document.body.classList.toggle('sky-night', !!nightWant); document.body.classList.toggle('sky-rain', rainWant > 0);
+  if (rainWant && !rainInit) { for (let i = 0; i < RAINN; i++) resetDrop(i, false); rainInit = true; }
+  start();
+};
+const skyQ = (location.search.match(/[?&]sky=(\w+)/) || [])[1];
+setTimeout(() => { if (skyQ) skyFrom({ weather_code: skyQ === 'rain' ? 63 : skyQ === 'storm' ? 95 : skyQ === 'cloudy' ? 3 : 0, is_day: skyQ === 'night' || skyQ === 'storm' ? 0 : 1 });
+else { addEventListener('ahb-weather', e => skyFrom(e.detail)); if (window.__ahbWx) skyFrom(window.__ahbWx); } }, 0);
+function updateSky(dt, t) {
+  starUni.uTime.value = t; starUni.uAlpha.value += (nightWant - starUni.uAlpha.value) * .02;
+  rainOn += (rainWant - rainOn) * .02; rainMat.opacity = rainOn * .55; rain.visible = rainOn > .01;
+  if (rain.visible) {
+    const n = Math.floor(RAINN * Math.max(.2, rainOn));
+    for (let i = 0; i < RAINN; i++) { const o = i * 6; if (i >= n) { rainPos[o + 1] = rainPos[o + 4] = 99; continue; }
+      const d = rainSpd[i] * dt; rainPos[o] -= d * .22; rainPos[o + 3] -= d * .22; rainPos[o + 1] -= d; rainPos[o + 4] -= d;
+      if (rainPos[o + 1] < -18 || rainPos[o + 1] > 90) resetDrop(i, true); }
+    rainGeo.attributes.position.needsUpdate = true;
+  }
+  if (stormOn && Math.random() < dt * .12) { flash = 1; }
+  flash *= Math.pow(.02, dt); document.body.style.setProperty('--flash', flash.toFixed(3));
+}
+
 const clock = new THREE.Clock();
 let visible = true, looping = false;
 const motionOn = () => (window.__ahbMotion ? window.__ahbMotion() : true);
@@ -1662,6 +1730,7 @@ function loop() {
   } else push *= .95;
   uniforms.uPush.value = push;
   updateShapes(dt, uniforms.uTime.value * 2);
+  updateSky(dt, uniforms.uTime.value * 2);
   mouse.lerp(target, .02);
   camX += (page * 8 - camX) * .03;
   camera.position.x = camX + mouse.x * .8;
@@ -1781,7 +1850,7 @@ start();
   // 2) Weather (Open-Meteo, no key), every 15 min
   const WX = c => c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 77 ? '🌨️' : c <= 82 ? '🌦️' : '⛈️';
   const weather = () => fetch('https://api.open-meteo.com/v1/forecast?latitude=1.55&longitude=110.35&current=temperature_2m,weather_code,is_day&timezone=Asia%2FKuching')
-    .then(r => r.json()).then(j => { const c = j.current; let ic = WX(c.weather_code); if (!c.is_day && ic === '☀️') ic = '🌙'; $('#lvWx').textContent = `${ic} ${Math.round(c.temperature_2m)}°C`; stamp(); }).catch(() => {});
+    .then(r => r.json()).then(j => { const c = j.current; let ic = WX(c.weather_code); if (!c.is_day && ic === '☀️') ic = '🌙'; $('#lvWx').textContent = `${ic} ${Math.round(c.temperature_2m)}°C`; stamp(); window.__ahbWx = c; dispatchEvent(new CustomEvent('ahb-weather', { detail: c })); }).catch(() => {});
   weather(); setInterval(weather, 15 * 60e3);
 
   // 3) Commission status (same file as the shop sign), every 2 min
@@ -1837,7 +1906,54 @@ start();
   };
   visits(); setInterval(async () => { show('#lvVisitors', await get('visitors')); show('#lvToday', await get('d' + day)); show('#lvViews', await get('views')); stamp(); }, 60e3);
 
-  try { if (localStorage.getItem('ahb-live') === '1') setOpen(true); } catch (e) {}
+  // 7) Live heart button: everyone shares one counter
+  const heartBtn = $('#heartBtn'); let hb = 0, hbLast = 0;
+  const getHearts = () => get('hearts').then(v => show('#heartN', v || 0));
+  getHearts(); setInterval(getHearts, 30e3);
+  heartBtn.addEventListener('click', e => {
+    const now = Date.now(); heartBtn.classList.remove('beat'); void heartBtn.offsetWidth; heartBtn.classList.add('beat');
+    for (let i = 0; i < 5; i++) { const h = document.createElement('span'); h.className = 'fly-heart'; h.textContent = '♥';
+      const r = heartBtn.getBoundingClientRect(); h.style.left = (r.left + 18) + 'px'; h.style.top = (r.top) + 'px';
+      h.style.setProperty('--dx', ((Math.random() - .5) * 90).toFixed(0) + 'px'); h.style.setProperty('--rot', ((Math.random() - .5) * 60).toFixed(0) + 'deg');
+      h.style.animationDelay = (i * 60) + 'ms'; h.style.color = ['#e8729a', '#b9a5ff', '#f2a77a', '#6cc3a3'][i % 4];
+      document.body.appendChild(h); setTimeout(() => h.remove(), 1400); }
+    if (now - hbLast < 350 || hb >= 30) return; hbLast = now; hb++;
+    const cur = parseInt(($('#heartN').textContent || '0').replace(/,/g, '')) || 0; $('#heartN').textContent = (cur + 1).toLocaleString('en');
+    hit('hearts').then(v => show('#heartN', v));
+  });
+
+  // 8) Visitor flags: country only (from api.country.is), counted once per browser
+  const CC = ['MY','ID','SG','PH','TH','VN','BN','JP','KR','CN','TW','HK','IN','US','CA','MX','BR','GB','DE','FR','ES','IT','AU','SA'];
+  const flag = c => c.replace(/./g, ch => String.fromCodePoint(127397 + ch.charCodeAt(0)));
+  if (!owner && !ls('ahb-cc')) fetch('https://api.country.is/').then(r => r.json()).then(j => { const c = (j.country || '').toUpperCase(); if (!/^[A-Z]{2}$/.test(c)) return;
+    ls('ahb-cc', c); return hit('c-' + (CC.includes(c) ? c : 'XX')); }).catch(() => {});
+  let flagsAt = 0;
+  const loadFlags = async () => {
+    if (Date.now() - flagsAt < 5 * 60e3) return; flagsAt = Date.now();
+    const vals = await Promise.all(CC.concat('XX').map(c => get('c-' + c).then(v => [c, v || 0])));
+    const list = vals.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+    $('#lvFlags').innerHTML = list.length ? list.slice(0, 12).map(([c, n]) => `<span title="${c}">${c === 'XX' ? '🌐' : flag(c)} ${n.toLocaleString('en')}</span>`).join('') : '<small>No data yet, you could be the first!</small>';
+  };
+  pill.addEventListener('click', () => { if (!panel.hidden) loadFlags(); });
+  if (!panel.hidden) loadFlags();
+
+  // 9) Sky label follows the weather
+  addEventListener('ahb-weather', e => { const c = e.detail, code = c.weather_code; const rainy = (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95;
+    $('#lvSkyTxt').textContent = code >= 95 ? 'Storm in Sarawak, watch for lightning' : rainy ? "It's raining in Sarawak right now" : !c.is_day ? 'Night in Sarawak, stars are out' : code >= 3 ? 'Cloudy in Sarawak' : 'Clear skies in Sarawak'; });
+
+  // 10) Pet the cat: shared pet counter
+  const cat = $('#petCat'), bubble = $('#catBubble'); let pets = null, petLast = 0;
+  get('cat-pets').then(v => { pets = v || 0; bubble.textContent = `nya~ petted ${pets.toLocaleString('en')} times`; });
+  if (cat) cat.addEventListener('click', () => {
+    cat.classList.remove('petted'); void cat.offsetWidth; cat.classList.add('petted');
+    const lines = ['nya~ ♪', 'purrr…', 'nya nya!', '(=^･ω･^=)', 'more pets pls', 'nyaaa~'];
+    pets = (pets || 0) + 1; bubble.textContent = `${lines[(Math.random() * lines.length) | 0]} · ${pets.toLocaleString('en')} pets`;
+    try { window.__ahbSfx && window.__ahbSfx('on'); } catch (_) {}
+    clearTimeout(cat._t); cat._t = setTimeout(() => cat.classList.remove('petted'), 1800);
+    if (Date.now() - petLast > 300) { petLast = Date.now(); hit('cat-pets').then(v => { if (v != null) pets = v; }); }
+  });
+
+  try { if (localStorage.getItem('ahb-live') === '1') { setOpen(true); loadFlags(); } } catch (e) {}
 })();
 </script>
 </body>
