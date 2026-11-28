@@ -94,7 +94,7 @@ const frameMat = new THREE.MeshBasicMaterial({ color: LIME });
 const frame = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), frameMat);
 const cardMat = new THREE.MeshBasicMaterial({ map: avatarTex, side: THREE.DoubleSide });
 const card = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), cardMat); card.position.z = .02;
-const back = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x15161d })); back.position.z = -.01; back.rotation.y = Math.PI;
+const back = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xe7e0fb })); back.position.z = -.01; back.rotation.y = Math.PI;
 hero.add(frame, card, back);
 const setCardSize = (w, h) => { const H = 3.6, W = Math.min(3.4, H * w / h); card.scale.set(W, W * h / w > H ? H : W * h / w, 1); frame.scale.set(card.scale.x + .22, card.scale.y + .22, 1); back.scale.copy(frame.scale); };
 setCardSize(1, 1);
@@ -153,7 +153,7 @@ let mode = 'off', t0 = performance.now(), cine = null, shakeAmt = 0, mx = 0, my 
 let yaw = 0, yawV = 0, drag = null, dragged = false, spinV = 0;
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 addEventListener('pointerdown', e => { if (mode !== 'title' || cine) return; drag = { x: e.clientX, y: e.clientY }; dragged = false; }, { passive: true });
-addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) dragged = true; yawV = -dx * .006; yaw += yawV; drag.x = e.clientX; }, { passive: true });
+addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) dragged = true; yawV = -dx * .006; yaw = Math.max(-1.1, Math.min(1.1, yaw + yawV)); drag.x = e.clientX; }, { passive: true });
 addEventListener('pointerup', e => {
   if (!drag) return; drag = null;
   if (!dragged && mode === 'title') { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); ray.setFromCamera(ndc, camera); if (ray.intersectObject(card).length) { spinV = 14; sparks.visible = true; } }
@@ -190,7 +190,7 @@ const frameLoop = now => {
     if (cine.landed && now - cine.start > cine.dur + cine.hold) { const cb = cine.cb; cine = null; canvas.classList.remove('top'); hero.rotation.y = 0; hero.rotation.x = 0; if (cb) cb(); applyMode(); }
   } else {
     const sway = reduced ? 0 : Math.sin(t * .22) * .55;
-    if (!drag) { yawV *= .94; yaw += yawV; if (Math.abs(yawV) < .0005) yaw *= .985; }
+    if (!drag) { yawV *= .94; yaw = Math.max(-1.1, Math.min(1.1, yaw + yawV)); if (Math.abs(yawV) < .0005) yaw *= .985; }
     camAt(sway + yaw + mx * .12, (mode === 'title' ? 12.5 : 14) * zoomK, 3.4 - my * .4 + Math.sin(t * .3) * .15);
     spinV *= .96; hero.userData.spin = (hero.userData.spin || 0) + spinV * dt;
     hero.rotation.y = Math.sin(t * .5) * .2 + mx * .35 + hero.userData.spin; hero.rotation.x = my * .15; hero.scale.setScalar(1);

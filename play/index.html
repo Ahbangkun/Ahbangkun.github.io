@@ -416,6 +416,7 @@ body{background:var(--bg)}
 #stage3d.dim{opacity:.28;filter:blur(3px) saturate(.8)}
 #stage3d.top{z-index:56;opacity:1;filter:none;pointer-events:auto;cursor:pointer;transition:none}
 body.has-stage #title .t-logo{visibility:hidden;height:0;margin:0;border:0}
+#title{-webkit-user-select:none;user-select:none;touch-action:pan-y}
 body.has-stage #title{justify-content:flex-end;padding-bottom:9vh}
 body.has-stage #title .t-name{filter:drop-shadow(0 4px 18px rgba(255,255,255,.95))}
 #pull.cine{background:transparent!important;backdrop-filter:none}
@@ -592,7 +593,7 @@ body.has-stage #title .t-name{filter:drop-shadow(0 4px 18px rgba(255,255,255,.95
 <div class="scan"></div>
 <div class="toast" id="toast"></div>
 
-<script type="module" src="stage.js?v=6"></script>
+<script type="module" src="stage.js?v=7"></script>
 <script src="../data.js?v=de8f506a"></script>
 <script>
 (() => {
