@@ -261,7 +261,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
 <div class="lb" id="lb"><img alt="Commission examples" /></div>
 <div class="toast" id="toast"></div>
 
-<script src="../data.js?v=1aadec9f"></script>
+<script src="../data.js?v=54e3ebdc"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -298,7 +298,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
   if (!CURS.includes(cur)) cur = 'USD';
   sel.value = cur;
   sel.addEventListener('change', () => { cur = sel.value; try { localStorage.setItem('ahb-cur', cur); } catch (e) {} render(); });
-  const fmt = (v, c) => { try { return new Intl.NumberFormat(navigator.language || 'en', { style: 'currency', currency: c, maximumFractionDigits: v < 100 && !['JPY','KRW','IDR','VND'].includes(c) ? 2 : 0 }).format(v); } catch (e) { return c + ' ' + v.toFixed(2); } };
+  const fmt = (v, c) => { try { return new Intl.NumberFormat(navigator.language || 'en', { style: 'currency', currency: c, minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(Math.round(v)); } catch (e) { return c + ' ' + v.toFixed(2); } };
   const rm = v => 'RM' + (Math.round(v * 100) / 100).toLocaleString('en-MY', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const conv = myr => rates && rates[cur] ? myr * rates[cur] : null;
   const approx = myr => { if (cur === 'MYR') return ''; const v = conv(myr); return v == null ? '' : '≈ ' + fmt(v, cur); };
@@ -325,7 +325,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:50px}
     $('#depL').textContent = ok ? approx(d) : ''; $('#remL').textContent = ok ? approx(r) : '';
     // PayPal only allows MYR between Malaysian accounts, so overseas buyers pay in USD at today's rate.
     const local = cur === 'MYR', usdRate = rates && rates.USD;
-    const payAmt = myr => local ? { v: myr, c: 'MYR', t: rm(myr) } : usdRate ? (v => ({ v, c: 'USD', t: 'US$' + v.toFixed(2) }))(Math.ceil(myr * usdRate * 100) / 100) : null;
+    const payAmt = myr => local ? { v: myr, c: 'MYR', t: rm(myr) } : usdRate ? (v => ({ v, c: 'USD', t: 'US$' + v }))(Math.max(1, Math.ceil(myr * usdRate))) : null;
     const set = (a, myr, on, label) => { const pa = ok ? payAmt(myr) : null; const live = on && pa; a.classList.toggle('off', !live);
       if (live) a.href = `${PAYPAL}/${pa.v.toFixed(2)}${pa.c}`; else a.removeAttribute('href'); a.textContent = pa ? `${label} · ${pa.t}` : label; };
     set($('#payDep'), d, ok && !closed, 'Pay deposit'); set($('#payRem'), r, ok, 'Pay remaining');
