@@ -465,6 +465,30 @@ h2.title{font-weight:300;letter-spacing:-.01em}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(127,111,201,.2)}
 .clock{font-size:15px;font-weight:300;letter-spacing:.04em;color:var(--ink);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:720px){.clock{display:none}}
+
+/* ================= PROFESSIONAL POLISH ================= */
+h2.title{font-weight:700!important;letter-spacing:-.025em}
+h1{letter-spacing:-.035em}
+.eyebrow{color:var(--ink-2,#6c667c);letter-spacing:.16em;font-weight:600}
+.eyebrow::after,.eyebrow .jp,.eyebrow .jpw{border:0!important}
+.clock{display:none!important}
+.hint{display:none}
+.bio{max-width:560px}
+.cta{margin-top:26px}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(59,53,72,.18);color:var(--ink)}
+.btn.ghost:hover{background:rgba(255,255,255,.7)}
+.social-mini{display:flex;gap:8px;margin-top:18px}
+.social-mini a{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--ink-2,#6c667c);background:rgba(255,255,255,.6);transition:background .2s,color .2s,transform .2s}
+.social-mini a:hover{background:#fff;color:var(--ink);transform:translateY(-2px)}
+.social-mini svg{width:18px;height:18px}
+.idcard .quote{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--muted,#a29cb1);background:transparent}
+/* commission status: clean badge instead of a swinging sign */
+.shop-sign{animation:none!important;transform:none!important}
+.shop-sign .strings,.shop-sign em{display:none!important}
+.shop-sign .board{box-shadow:none}
+.idwrap .shop-sign{top:38px;right:18px;width:auto;z-index:4}
+.dm-head .shop-sign{position:static;width:auto;margin:0}
+.dm-head{align-items:center}
 </style>
 </head>
 <body>
@@ -477,7 +501,7 @@ h2.title{font-weight:300;letter-spacing:-.01em}
   <a href="#home" class="brand" data-go="0"><img class="js-avatar" alt="" /><span>Ahbangkun</span></a>
   <nav class="tabs" aria-label="Pages" id="tabs">
     <a class="tab" href="#home" data-go="0"><i data-lucide="house"></i><span class="lbl">Home</span></a>
-    <a class="tab" href="#profile" data-go="1"><i data-lucide="user-round"></i><span class="lbl">Profile</span></a>
+    <a class="tab" href="#profile" data-go="1"><i data-lucide="user-round"></i><span class="lbl">About</span></a>
     <a class="tab" href="#models" data-go="2"><i data-lucide="box"></i><span class="lbl">3D</span></a>
     <a class="tab" href="#tiktok" data-go="3"><i data-lucide="clapperboard"></i><span class="lbl">TikTok</span></a>
     <a class="tab" href="#webtoon" data-go="4"><i data-lucide="book-open"></i><span class="lbl">WEBTOON</span></a>
@@ -500,22 +524,25 @@ h2.title{font-weight:300;letter-spacing:-.01em}
 <section class="page" id="home" aria-label="Home">
   <div class="page-inner home">
     <div>
-      <div class="eyebrow reveal"><span class="jpw">デジタルクリエイター</span> <span class="jp">· Sarawak, Malaysia</span></div>
-      <h1 class="reveal">Ahbangkun<span class="sub">Digital Creator &amp; <em>Anime Artist</em></span></h1>
-      <p class="bio reveal"><b>I do 3D Blender stuff~ 🇲🇾</b><br>Kamen Rider, Ultraman and Super Sentai, built in Blender and shared on TikTok, YouTube and Sketchfab. DM me for commissions.</p>
+      <div class="eyebrow reveal">3D Artist · Sarawak, Malaysia</div>
+      <h1 class="reveal">Ahbangkun<span class="sub">Blender 3D Artist &amp; <em>Digital Creator</em></span></h1>
+      <p class="bio reveal">Tokusatsu and anime 3D models made in Blender: transformation belts, devices, weapons and characters from Kamen Rider, Ultraman and Super Sentai. Shared on TikTok, YouTube and Sketchfab, with low-poly 3D commissions by request.</p>
       <div class="stats reveal">
         <div class="stat"><b>65.8K</b><span>TikTok followers</span></div>
         <div class="stat"><b>1.7M</b><span>TikTok likes</span></div>
         <div class="stat"><b class="js-modelcount">82</b><span>3D models</span></div>
       </div>
       <div class="cta reveal">
-        <a class="btn dark js-link" data-link="tiktok" target="_blank" rel="noopener"><i data-lucide="music-2"></i>TikTok</a>
-        <a class="btn pink js-link" data-link="youtube" target="_blank" rel="noopener"><i data-lucide="youtube"></i>YouTube</a>
-        <a class="btn lav js-link" data-link="instagram" target="_blank" rel="noopener"><i data-lucide="instagram"></i>Instagram</a>
-        <a class="btn sky js-link" data-link="twitter" target="_blank" rel="noopener"><i data-lucide="twitter"></i>X</a>
-        <a class="btn peach js-link" data-link="commission" target="_blank" rel="noopener"><i data-lucide="sparkles"></i>Commissions</a>
+        <a class="btn dark" href="#models" data-go="2"><i data-lucide="box"></i>View 3D work</a>
+        <a class="btn ghost js-link" data-link="commission" target="_blank" rel="noopener"><i data-lucide="briefcase"></i>Commissions</a>
       </div>
-      <div class="hint reveal"><i data-lucide="move-horizontal"></i>Use the arrows, swipe, or scroll to move between pages</div>
+      <div class="social-mini reveal" aria-label="Social links">
+        <a class="js-link" data-link="tiktok" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><i data-lucide="music-2"></i></a>
+        <a class="js-link" data-link="youtube" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i data-lucide="youtube"></i></a>
+        <a class="js-link" data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i data-lucide="instagram"></i></a>
+        <a class="js-link" data-link="twitter" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><i data-lucide="twitter"></i></a>
+        <a class="js-link" data-link="sketchfab" target="_blank" rel="noopener" aria-label="Sketchfab" title="Sketchfab"><i data-lucide="box"></i></a>
+      </div>
     </div>
     <div class="idwrap reveal">
       <a class="shop-sign js-link" data-link="commission" target="_blank" rel="noopener" data-status="open" aria-label="Commissions: open">
@@ -524,11 +551,10 @@ h2.title{font-weight:300;letter-spacing:-.01em}
       </a>
     <div class="card idcard">
       <span class="pill mint loc"><i data-lucide="map-pin"></i>Sarawak · MY</span>
-      <span class="kanji" aria-hidden="true">造形師</span>
       <div class="ring"><img class="js-avatar" alt="Ahbangkun logo" /></div>
       <h3>Ahbangkun</h3>
       <div class="handle">@ahbangkun</div>
-      <div class="quote">“I do 3D Blender stuff~ 🇲🇾”</div>
+      <div class="quote">Blender · Sketchfab · TikTok</div>
     </div>
     </div>
   </div>
@@ -537,13 +563,13 @@ h2.title{font-weight:300;letter-spacing:-.01em}
 <!-- ============================ 02 PROFILE ============================ -->
 <section class="page" id="profile" aria-label="Profile">
   <div class="page-inner">
-    <div class="eyebrow reveal">02 <span class="jp">プロフィール</span></div>
-    <h2 class="title reveal">Character Profile</h2>
+    <div class="eyebrow reveal">02 · About</div>
+    <h2 class="title reveal">About</h2>
     <div class="profile">
       <article class="card about reveal">
         <p><b>Ahbangkun</b> is a 3D Blender artist from <b>Sarawak, Malaysia</b>. Most of the work is tokusatsu: transformation belts, devices, weapons and heroes from <b>Kamen Rider</b>, <b>Ultraman</b> and <b>Super Sentai</b>, plus anime and manga characters from series like <b>Gundam</b>, <b>One Piece</b>, <b>Kaiju No. 8</b>, <b>Kagurabachi</b> and <b>Ichi the Witch</b>.</p>
-        <p>On <b>TikTok</b> (65.8K followers, 1.7M likes) the most-watched video passes <b>1.1M views</b>. The 3D models live on <b>Sketchfab</b>, most of them free to download. Commissions are open, including low poly 3D models. Ahbangkun also makes comics, with three WEBTOON Canvas series: <b>“I'm a good guy.”</b>, <b>“Isekai Is Amazing!!”</b> and <b>“I Was Reincarnated As a Demon”</b>.</p>
-        <p>Loves 3D modeling, drawing, and 2D and 3D animation. On YouTube and Instagram you'll also find art and gaming videos, from PUBG montages to Valheim and Project Zomboid with friends. Also codes a little (basic), and is learning Japanese as a beginner. 頑張ります!</p>
+        <p>On <b>TikTok</b> (65.8K followers, 1.7M likes) the most-watched video passes <b>1.1M views</b>. The 3D models live on <b>Sketchfab</b>, most of them free to download. Low-poly 3D commissions are taken through the commission page. Ahbangkun also makes comics, with three WEBTOON Canvas series: <b>“I'm a good guy.”</b>, <b>“Isekai Is Amazing!!”</b> and <b>“I Was Reincarnated As a Demon”</b>.</p>
+        <p>Loves 3D modeling, drawing, and 2D and 3D animation. On YouTube and Instagram you'll also find art and gaming videos, from PUBG montages to Valheim and Project Zomboid with friends. Also codes a little and is learning Japanese.</p>
         <h4><i data-lucide="heart"></i>Fandoms</h4>
         <div class="pills">
           <span class="pill">Kamen Rider</span><span class="pill pink">Ultraman</span><span class="pill peach">Super Sentai</span>
@@ -562,7 +588,7 @@ h2.title{font-weight:300;letter-spacing:-.01em}
             <li><span>Main tool</span><span>Blender</span></li>
             <li><span>TikTok</span><span>65.8K followers · 1.7M likes</span></li>
             <li><span>Sketchfab</span><span><span class="js-modelcount">82</span> models</span></li>
-            <li><span>Commissions</span><span style="color:var(--mint-d)">Open · DM me</span></li>
+            <li><span>Commissions</span><span class="js-shopfact" style="color:var(--mint-d)">Open · DM me</span></li>
             <li><span>WEBTOON Canvas</span><span>3 series</span></li>
             <li><span>Learning</span><span>日本語 (beginner)</span></li>
           </ul>
@@ -582,8 +608,8 @@ h2.title{font-weight:300;letter-spacing:-.01em}
 <!-- ============================ 03 3D MODELS ============================ -->
 <section class="page" id="models" aria-label="3D models">
   <div class="page-inner">
-    <div class="eyebrow reveal">03 <span class="jp">3Dモデル · Sketchfab</span></div>
-    <h2 class="title reveal">3D Model Showcase</h2>
+    <div class="eyebrow reveal">03 · Sketchfab</div>
+    <h2 class="title reveal">3D Models</h2>
     <div class="models-wrap reveal">
       <article class="card viewer">
         <div class="stage" id="stage">
@@ -614,7 +640,7 @@ h2.title{font-weight:300;letter-spacing:-.01em}
 <!-- ============================ 04 TIKTOK ============================ -->
 <section class="page" id="tiktok" aria-label="TikTok">
   <div class="page-inner">
-    <div class="eyebrow reveal">04 <span class="jp">人気動画 · TikTok</span></div>
+    <div class="eyebrow reveal">04 · TikTok</div>
     <h2 class="title reveal">Most-watched on TikTok</h2>
     <div class="clips reveal" id="clips"></div>
     <div class="under reveal">
@@ -628,7 +654,7 @@ h2.title{font-weight:300;letter-spacing:-.01em}
 <!-- ============================ 05 WORKS ============================ -->
 <section class="page" id="webtoon" aria-label="WEBTOON series">
   <div class="page-inner">
-    <div class="eyebrow reveal">05 <span class="jp">ウェブトゥーン</span></div>
+    <div class="eyebrow reveal">05 · Comics</div>
     <h2 class="title reveal">WEBTOON Series</h2>
     <div class="series reveal" id="series"></div>
     <div class="under reveal">
@@ -641,7 +667,7 @@ h2.title{font-weight:300;letter-spacing:-.01em}
 <!-- ============================ 06 ART ============================ -->
 <section class="page" id="art" aria-label="Drawings and animation">
   <div class="page-inner">
-    <div class="eyebrow reveal">06 <span class="jp">イラスト · アニメ</span></div>
+    <div class="eyebrow reveal">06 · Illustration</div>
     <h2 class="title reveal">Drawings &amp; Animation</h2>
     <div class="art-wrap reveal">
       <div class="art-grid" id="artGrid"></div>
@@ -661,7 +687,7 @@ h2.title{font-weight:300;letter-spacing:-.01em}
 <!-- ============================ 07 VIDEOS ============================ -->
 <section class="page" id="videos" aria-label="Videos">
   <div class="page-inner">
-    <div class="eyebrow reveal">07 <span class="jp">動画</span></div>
+    <div class="eyebrow reveal">07 · YouTube &amp; Instagram</div>
     <h2 class="title reveal">Videos</h2>
     <div class="vtabs reveal" id="vtabs" role="tablist">
       <button class="vt on" data-cat="gaming" role="tab"><i data-lucide="gamepad-2"></i>Gaming</button>
@@ -680,7 +706,7 @@ h2.title{font-weight:300;letter-spacing:-.01em}
 <!-- ============================ 08 SKILLS ============================ -->
 <section class="page" id="skills" aria-label="Skills">
   <div class="page-inner">
-    <div class="eyebrow reveal">08 <span class="jp">スキル</span></div>
+    <div class="eyebrow reveal">08 · Skills</div>
     <h2 class="title reveal">Skills &amp; Tools</h2>
     <div class="skills reveal" id="skillGrid"></div>
     <div class="pills tools reveal" id="tools"></div>
@@ -690,25 +716,25 @@ h2.title{font-weight:300;letter-spacing:-.01em}
 <!-- ============================ 06 CONTACT ============================ -->
 <section class="page" id="contact" aria-label="Contact">
   <div class="page-inner">
-    <div class="eyebrow reveal">09 <span class="jp">連絡</span></div>
-    <h2 class="title reveal">Say hi &amp; find me</h2>
+    <div class="eyebrow reveal">09 · Contact</div>
+    <h2 class="title reveal">Get in touch</h2>
     <div class="contact">
       <div class="socials reveal" id="socials"></div>
       <div class="reveal">
         <article class="card dm" id="dmBox">
-          <div class="dm-head"><h3>DM me for Commission ✦</h3><a class="shop-sign small js-link" data-link="commission" target="_blank" rel="noopener" data-status="open" aria-label="Commissions: open">
+          <div class="dm-head"><h3>Commissions</h3><a class="shop-sign small js-link" data-link="commission" target="_blank" rel="noopener" data-status="open" aria-label="Commissions: open">
         <svg class="strings" viewBox="0 0 120 34" aria-hidden="true"><path d="M60 5 L14 33 M60 5 L106 33" /><circle cx="60" cy="5" r="4.5" /></svg>
         <span class="board"><small>Commissions</small><b class="js-shopword">OPEN</b><em class="js-shopjp">営業中</em></span>
       </a></div>
-          <p><span class="js-shopline">Commissions are open</span>, including low poly 3D models. The quickest way to reach me is a DM on TikTok or Discord, or see prices and pay with PayPal on my commission page.</p>
+          <p><span class="js-shopline">Commissions are open</span>. Low-poly 3D models: see prices and pay with PayPal or Sociabuzz on the commission page. For questions, DM me on TikTok or Discord.</p>
           <div class="btns">
             <a class="btn dark js-link" data-link="tiktok" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>DM on TikTok</a>
             <a class="btn sky" id="dmDiscord" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Discord</a>
-            <a class="btn peach js-link" data-link="commission" target="_blank" rel="noopener"><i data-lucide="sparkles"></i>Prices &amp; PayPal</a>
+            <a class="btn peach js-link" data-link="commission" target="_blank" rel="noopener"><i data-lucide="briefcase"></i>Prices &amp; payment</a>
           </div>
         </article>
         <form class="card dm form" id="contactForm" novalidate hidden>
-          <h3>Send a message ✦</h3>
+          <h3>Send a message</h3>
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
           <div class="field"><label for="f-type">Topic</label><select id="f-type" name="type"><option>Commission</option><option>Collaboration</option><option>3D model</option><option>Just saying hi</option></select></div>
@@ -756,7 +782,7 @@ h2.title{font-weight:300;letter-spacing:-.01em}
 <!-- ================================================================
      CONTENT CONFIG: edit everything here
 ================================================================ -->
-<script src="data.js?v=b4779e93"></script>
+<script src="data.js?v=54e3ebdc"></script>
 
 <!-- ================================================================
      UI SCRIPT
@@ -1078,6 +1104,7 @@ h2.title{font-weight:300;letter-spacing:-.01em}
     $$('.js-shopword').forEach(e => e.textContent = open ? 'OPEN' : 'CLOSED');
     $$('.js-shopjp').forEach(e => e.textContent = open ? '営業中' : '準備中');
     $$('.js-shopline').forEach(e => e.textContent = open ? 'Commissions are open' : 'Commissions are closed for now');
+    $$('.js-shopfact').forEach(e => { e.textContent = open ? 'Open' : 'Closed for now'; e.style.color = open ? 'var(--mint-d)' : 'var(--pink-d)'; });
     try { addTips(); } catch (e) {}
   };
   setShop(C.commissions);
@@ -1273,7 +1300,7 @@ scene.add(bokeh);
 const shape = new THREE.Shape();
 shape.moveTo(0, 0); shape.bezierCurveTo(.35, .25, .4, .75, .12, 1); shape.lineTo(0, .88); shape.lineTo(-.12, 1); shape.bezierCurveTo(-.4, .75, -.35, .25, 0, 0);
 const pGeo = new THREE.ShapeGeometry(shape, 6); pGeo.translate(0, -.5, 0);
-const PETALS = isMobile ? 14 : 28;
+const PETALS = isMobile ? 8 : 14;
 const off = new Float32Array(PETALS * 3), rot = new Float32Array(PETALS * 4), sc = new Float32Array(PETALS);
 for (let i = 0; i < PETALS; i++) {
   off.set([(Math.random() - .5) * 130, (Math.random() - .5) * 50, (Math.random() - .5) * 20], i * 3);
