@@ -586,6 +586,31 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;back
 .ira-home-btn:hover .cat-bubble,.ira-home-btn.petted .cat-bubble{opacity:1;transform:none}
 @media (max-width:720px){.ira-home-btn{left:-10px;bottom:-24px;width:96px}}
 
+
+/* ---------- assistant bot ---------- */
+.bot-panel .chat-head{padding:12px 12px 8px;border-bottom:1px solid var(--line)}
+.bot-panel .chat-head > div{flex:1;min-width:0}
+.bot-panel .chat-head b{display:block;font-size:15px}
+.bot-panel .chat-head span{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+.bot-av{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:contain;box-shadow:var(--shadow)}
+.bot-log{flex:1;overflow-y:auto;padding:12px 12px 4px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
+.bm{max-width:86%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.5;animation:livePop .25s}
+.bm.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.bm.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.bm a{color:var(--lav-d);font-weight:600}
+.bm .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bm .acts a,.bm .acts button{font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--lav);color:var(--ink);text-decoration:none;border:0;cursor:pointer}
+.bm.typing{color:var(--muted)}
+.bm.typing i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--muted);animation:tdot 1s infinite}
+.bm.typing i:nth-child(2){animation-delay:.15s}.bm.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.bot-chips{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;scrollbar-width:none}
+.bot-chips button{flex:0 0 auto;font:inherit;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer}
+.bot-chips button:hover{background:var(--lav);color:var(--ink)}
+.bot-form{display:flex;gap:6px;padding:8px 10px 10px;border-top:1px solid var(--line)}
+.bot-form input{flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:13.5px;background:#fff;color:var(--ink)}
+.bot-form input:focus{outline:0;border-color:var(--lav-d);box-shadow:0 0 0 3px rgba(127,111,201,.15)}
+.bot-form button{width:42px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-size:15px;cursor:pointer}
 /* ---------- guest chat panel ---------- */
 .chat-panel{position:fixed;left:18px;bottom:68px;z-index:40;width:min(380px,calc(100vw - 24px));height:min(540px,calc(100vh - 150px));display:flex;flex-direction:column;border-radius:22px;background:rgba(255,252,249,.97);border:1px solid var(--line);box-shadow:0 24px 60px rgba(59,53,72,.2);overflow:hidden;animation:livePop .28s cubic-bezier(.2,.9,.3,1.2)}
 .chat-panel[hidden]{display:none}
@@ -979,17 +1004,18 @@ h1{letter-spacing:-.035em}
 </main>
 
 
-<!-- ============================ GUEST CHAT ============================ -->
-<div class="chat-panel" id="chatPanel" hidden role="dialog" aria-label="Chatroom">
-  <div class="chat-head"><b>💬 Chatroom</b><span>Pick any nickname, no account needed</span><button class="live-x" id="chatX" aria-label="Close chat">×</button></div>
-  <div class="chat-rules">Be kind · no spam · never share personal info (real name, school, address, phone)</div>
-  <div class="chat-frame" id="chatFrame"><div class="chat-loading">Loading chat…</div></div>
+<!-- ============================ ASSISTANT BOT ============================ -->
+<div class="chat-panel bot-panel" id="botPanel" hidden role="dialog" aria-label="Ask Ahbangkun's assistant">
+  <div class="chat-head"><img class="bot-av" src="ira/home.webp?v=2" alt="" /><div><b>Neko</b><span>Ahbangkun's assistant · answers about the site, art & commissions</span></div><button class="live-x" id="botX" aria-label="Close assistant">×</button></div>
+  <div class="bot-log" id="botLog" aria-live="polite"></div>
+  <div class="bot-chips" id="botChips"></div>
+  <form class="bot-form" id="botForm" autocomplete="off"><input id="botIn" maxlength="200" placeholder="Ask anything about Ahbangkun…" aria-label="Your question" /><button aria-label="Send">➤</button></form>
 </div>
 
 <!-- ============================ LIVE WIDGET ============================ -->
 <aside class="live" id="live" aria-label="Live updates">
   <button class="live-pill" id="livePill" aria-expanded="false" aria-controls="livePanel"><i class="live-dot"></i>LIVE<span class="live-mini" id="liveMini"></span></button>
-  <button class="heart-pill chat-pill" id="chatBtn" aria-expanded="false" aria-controls="chatPanel"><span class="hp-ic" style="color:var(--lav-d)">💬</span>Chat</button>
+  <button class="heart-pill chat-pill" id="botBtn" aria-expanded="false" aria-controls="botPanel"><span class="hp-ic">🐱</span>Ask me</button>
   <button class="heart-pill" id="heartBtn" aria-label="Send a heart"><span class="hp-ic">♥</span><span id="heartN">–</span></button>
   <div class="live-panel" id="livePanel" hidden>
     <div class="live-head"><b><i class="live-dot"></i>Live</b><span id="liveAgo">just now</span><button class="live-x" id="liveX" aria-label="Close live panel">×</button></div>
@@ -1037,7 +1063,7 @@ h1{letter-spacing:-.035em}
 <!-- ================================================================
      CONTENT CONFIG: edit everything here
 ================================================================ -->
-<script src="data.js?v=4cab5031"></script>
+<script src="data.js?v=7bbafbaf"></script>
 
 <!-- ================================================================
      UI SCRIPT
@@ -1977,22 +2003,132 @@ start();
 })();
 </script>
 <script>
-/* Guest chatroom: HybridIRC (Kiwi IRC) iframe, loaded only when opened */
+/* Neko: Ahbangkun's assistant. Runs fully in the browser, no AI API, no data sent anywhere.
+   It only knows the public facts below + live site data, and refuses personal/private questions. */
 (() => {
-  const C = window.CONFIG || {}, btn = document.getElementById('chatBtn'), panel = document.getElementById('chatPanel');
-  if (!C.guestChat || !btn) { if (btn) btn.hidden = true; return; }
-  let loaded = false;
+  const $ = s => document.querySelector(s), C = window.CONFIG || {}, L = C.links || {};
+  const btn = $('#botBtn'), panel = $('#botPanel'), log = $('#botLog'), form = $('#botForm'), input = $('#botIn'), chipsBox = $('#botChips');
+  if (!btn || !panel) return;
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const link = (href, txt) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
+  const go = id => `<button data-go-page="${id}">Open ${id.charAt(0).toUpperCase() + id.slice(1)} page</button>`;
+  const fmtK = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K' : n;
+
+  // ---------- live data ----------
+  let commOpen = null;
+  const loadStatus = () => fetch('status.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { commOpen = j.commissions === 'open'; }).catch(() => {});
+  loadStatus();
+  const sarawakTime = () => new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuching', hour: 'numeric', minute: '2-digit', hour12: true, weekday: 'long' }).format(new Date());
+  const liveModels = () => { const t = ($('#lvModels') || {}).textContent; return t && t !== '–' ? t : C.modelCount; };
+  const clips = (C.clips || []).slice().sort((a, b) => (b.v || 0) - (a.v || 0));
+  const topClip = (C.clips || [])[0];
+
+  // ---------- knowledge (public info only) ----------
+  const K = [
+    { id: 'private', w: 3, k: ['real name', 'full name', 'nama sebenar', 'nama penuh', 'your name irl', 'how old', 'your age', 'umur', 'birthday', 'birth date', 'born', 'address', 'alamat', 'where exactly', 'which city', 'which town', 'what city', 'live where', 'tinggal', 'school', 'sekolah', 'university', 'college', 'phone', 'number', 'whatsapp', 'nombor', 'face', 'muka', 'reveal', 'girlfriend', 'boyfriend', 'married', 'single', 'wife', 'husband', 'family', 'parents', 'siblings', 'salary', 'income', 'how much do you earn', 'earn', 'gaji', 'bank', 'ic number', 'ic', 'passport', 'ip address', 'password', 'religion', 'agama', 'race', 'bangsa', 'ethnic', 'ethnicity', 'is he malay', 'are you malay', 'is he chinese', 'are you chinese', 'malay or chinese', 'chinese or malay', 'iban', 'bidayuh', 'melanau', 'kadazan', 'muslim', 'christian', 'is he muslim', 'gay', 'straight', 'height', 'weight', 'tall', 'look like', 'photo of you', 'selfie', 'job', 'kerja', 'workplace', 'where do you work'],
+      a: () => `That one's private, so I can't share it 🙈 Ahbangkun keeps personal details (like real name, age, exact location, school or work, family and contact numbers) offline. I'm happy to help with his art, 3D models or commissions though!` },
+    { id: 'hi', k: ['hi', 'hello', 'hey', 'helo', 'hai', 'halo', 'yo', 'sup', 'konnichiwa', 'こんにちは', 'good morning', 'good evening', 'selamat'],
+      a: () => `Hi! 👋 I'm Neko, Ahbangkun's little helper. Ask me about his 3D models, TikTok, comics, art, or commissions (prices, payment, how to order).` },
+    { id: 'bot', k: ['who are you', 'are you ai', 'are you a bot', 'are you real', 'robot', 'neko', 'what are you', 'chatgpt'],
+      a: () => `I'm Neko 🐱, a small helper bot on Ahbangkun's site. I'm not a person and not a big AI: I only know the public info on this website, so I can't see private stuff and I don't store your messages.` },
+    { id: 'who', k: ['who is', 'who are', 'about', 'ahbangkun', 'introduce', 'siapa', 'tell me about', 'what do you do', 'what does he do', 'creator', 'artist'],
+      a: () => `Ahbangkun is a Blender 3D artist and digital creator from Sarawak, Malaysia 🇲🇾 Most of the work is tokusatsu (transformation belts, devices, weapons and heroes from Kamen Rider, Ultraman and Super Sentai), plus anime fan art, comics and gaming videos.<div class="acts">${go('profile')}${go('models')}</div>` },
+    { id: 'where', k: ['where', 'from', 'country', 'malaysia', 'sarawak', 'borneo', 'location', 'negeri', 'dari mana'],
+      a: () => `Ahbangkun is based in Sarawak, Malaysia 🇲🇾 (that's as specific as it gets, for privacy). It's ${sarawakTime()} there right now.` },
+    { id: 'time', k: ['what time', 'time there', 'time now', 'timezone', 'time zone', 'pukul', 'jam'],
+      a: () => `It's ${sarawakTime()} in Sarawak (Malaysia time, UTC+8).` },
+    { id: 'commstatus', k: ['open', 'closed', 'close', 'available', 'slot', 'slots', 'accept', 'taking', 'buka', 'tutup', 'commission open', 'commissions open', 'status'],
+      a: () => commOpen === null ? `Let me check… try again in a second, or look at the badge on the Home page.` : commOpen
+        ? `Good news: commissions are <b>open</b> right now ✅<div class="acts">${go('commissions')}</div>`
+        : `Commissions are <b>closed</b> for now ⛔ The status updates automatically from Ahbangkun's TikTok bio, so follow ${link(L.tiktok, 'TikTok')} to catch the next opening.<div class="acts">${go('commissions')}</div>` },
+    { id: 'price', w: 1.4, k: ['price', 'prices', 'cost', 'how much', 'harga', 'berapa', 'rate', 'rates', 'charge', 'rm', 'usd', 'dollar', 'cheap', 'expensive', 'budget', 'quote'],
+      a: () => `Low-poly 3D model commissions start at:<br>• <b>Simple / Chibi</b> from RM50<br>• <b>Standard</b> character from RM100<br>• <b>Props</b> from RM10<br>These are starting prices; the final quote depends on complexity. The Commissions page shows them in your own currency.<div class="acts">${go('commissions')}</div>` },
+    { id: 'howto', k: ['how to commission', 'how do i commission', 'order', 'request', 'process', 'steps', 'how to order', 'how to buy', 'commission', 'commissions', 'tempah', 'nak commission', 'hire'],
+      a: () => `How it works: 1) send your reference 2) describe what you need 3) get a price estimate 4) pay a 50% deposit 5) modeling begins 6) get progress previews 7) pay the remaining 50% 8) receive your 3D files. You can fill the request form on the Commissions page and send it via TikTok DM.<div class="acts">${go('commissions')}</div>` },
+    { id: 'pay', w: 1.3, k: ['pay', 'payment', 'paypal', 'sociabuzz', 'bayar', 'pembayaran', 'deposit', 'card', 'credit card', 'duitnow', 'tng', 'touch n go', 'bank transfer', 'currency'],
+      a: () => `Payment is a 50% deposit before work starts and 50% before the final files are delivered. You can pay with <b>PayPal</b> (overseas buyers pay in USD, Malaysians in RM) or <b>Sociabuzz</b>. The Commissions page has ready-made PayPal buttons once you have a quote.<div class="acts">${go('commissions')}</div>` },
+    { id: 'time2', k: ['how long', 'how many days', 'duration', 'deadline', 'turnaround', 'rush', 'urgent', 'berapa lama', 'fast'],
+      a: () => `A commission can take from about 2 days to a month, depending on complexity and workload. Rush orders may have an extra fee.` },
+    { id: 'policy', k: ['refund', 'cancel', 'revision', 'revisions', 'change', 'policy', 'terms', 'rules', 'tos'],
+      a: () => `Policy in short: no refunds once modeling has started; if Ahbangkun has to cancel on his side, 30% of the deposit is refunded; final files are delivered after full payment; major revisions or design changes may cost extra.<div class="acts">${go('commissions')}</div>` },
+    { id: 'files', k: ['format', 'formats', 'file', 'files', 'fbx', 'obj', 'blend', 'rig', 'rigging', 'rigged', 'animation ready', 'vrchat', 'game ready', 'unity', '3d print', 'printing'],
+      a: () => `Models are delivered as <b>.BLEND, .FBX or .OBJ</b>. Rigging is <b>not</b> included. Clear references (front / side / back) help a lot.` },
+    { id: 'refuse', k: ['nsfw', '18+', 'gore', 'politic', 'political', 'hate', 'won\'t you', 'dont do', 'don\'t do', 'refuse', 'not allowed'],
+      a: () => `Ahbangkun may refuse commissions involving hate speech, gore or extreme violence, political content, sensitive or controversial subjects, offensive imagery, or anything he's uncomfortable making.` },
+    { id: 'tools', k: ['software', 'blender', 'tool', 'tools', 'program', 'app do you use', 'what do you use', 'zbrush', 'maya', 'substance'],
+      a: () => `The main tool is <b>Blender</b> for 3D modeling and animation. Models are shared on Sketchfab, and videos go on TikTok and YouTube.` },
+    { id: 'models', k: ['model', 'models', 'sketchfab', '3d', 'download', 'free model', 'belt', 'weapon', 'prop', 'stl'],
+      a: () => `There are ${liveModels()} 3D models on ${link(L.sketchfab, 'Sketchfab')}, most of them free to download. Popular ones include ${(C.models || []).slice(0, 3).map(m => esc(m.title)).join(', ')}.<div class="acts">${go('models')}</div>` },
+    { id: 'tiktok', k: ['tiktok', 'followers', 'viral', 'most viewed', 'popular video', 'famous', 'views', 'likes'],
+      a: () => `On ${link(L.tiktok, 'TikTok')} Ahbangkun has 65.8K followers and 1.7M likes. The most-watched video is <b>${esc(topClip ? topClip.title : 'Kamen Rider Wizard')}</b> with over 1.1M views.<div class="acts">${go('tiktok')}</div>` },
+    { id: 'videos', k: ['youtube', 'video', 'videos', 'gaming', 'game', 'games', 'pubg', 'gta', 'valheim', 'zomboid', 'montage', 'edit', 'editing', 'stream', 'live'],
+      a: () => `On ${link(L.youtube, 'YouTube')} and ${link(L.instagram, 'Instagram')} you'll find 3D animations, art and gaming videos, from PUBG montages to Valheim and Project Zomboid with friends.<div class="acts">${go('videos')}</div>` },
+    { id: 'webtoon', k: ['webtoon', 'comic', 'comics', 'manhwa', 'series', 'story', 'good guy', 'isekai', 'demon', 'canvas', 'read'],
+      a: () => `Ahbangkun makes comics too! Three WEBTOON Canvas series: <b>${(C.webtoons || []).map(w => esc(w.title)).join('</b>, <b>')}</b>. You can read them right on this site.<div class="acts">${go('webtoon')}</div>` },
+    { id: 'art', k: ['art', 'drawing', 'draw', 'fan art', 'fanart', 'illustration', 'sketch', 'paint', 'vtuber', 'lukisan'],
+      a: () => `Fan art of anime, VTubers and tokusatsu, posted on ${link(L.twitter, 'X')} and ${link(L.instagram, 'Instagram')}. The Art page collects them.<div class="acts">${go('art')}</div>` },
+    { id: 'fandom', k: ['favorite', 'favourite', 'fav', 'like', 'fandom', 'kamen rider', 'ultraman', 'sentai', 'tokusatsu', 'anime', 'gundam', 'one piece', 'kaiju', 'kagurabachi', 'ryukendo', 'ichi the witch', 'suka'],
+      a: () => `Favourite fandoms: Kamen Rider, Ultraman, Super Sentai, Gundam, One Piece, Kaiju No. 8, Kagurabachi, Ryukendo and Ichi the Witch. Tokusatsu is the big one! 🦗` },
+    { id: 'skills', k: ['skill', 'skills', 'can you', 'what can he', 'animation', 'animate', '2d', 'coding', 'code', 'storyboard'],
+      a: () => `Skills: ${(C.skills || []).map(s => esc(s.name)).join(', ')}.<div class="acts">${go('skills')}</div>` },
+    { id: 'lang', k: ['japanese', 'nihongo', 'language', 'languages', 'speak', 'english', 'malay', 'bahasa', 'chinese'],
+      a: () => `The site is in English, and Ahbangkun is learning Japanese as a beginner (よろしく!). Feel free to ask in English or Malay.` },
+    { id: 'contact', k: ['contact', 'discord', 'dm', 'message', 'reach', 'email', 'talk to', 'hubungi', 'inbox', 'social', 'socials', 'instagram', 'twitter', ' x '],
+      a: () => `Best way to reach Ahbangkun: a DM on ${link(L.tiktok, 'TikTok')} or Discord (@${esc(C.discord || 'ahbangkun')}). Socials: ${link(L.youtube, 'YouTube')}, ${link(L.instagram, 'Instagram')}, ${link(L.twitter, 'X')}, ${link(L.sketchfab, 'Sketchfab')}.<div class="acts">${go('contact')}</div>` },
+    { id: 'learn', k: ['learn blender', 'how to learn', 'tutorial', 'tips', 'teach', 'beginner', 'start 3d', 'belajar'],
+      a: () => `Ahbangkun doesn't run classes, but watching the 3D work on ${link(L.tiktok, 'TikTok')} and ${link(L.youtube, 'YouTube')} and downloading the free models on ${link(L.sketchfab, 'Sketchfab')} to study is a great start. Blender itself is free!` },
+    { id: 'site', k: ['help', 'what can you', 'menu', 'options', 'website', 'site', 'features', 'cat', 'pet'],
+      a: () => `I can answer questions about Ahbangkun's work, socials, comics and commissions. Tip: tap the calico cat on the Home page to pet it 🐾` },
+    { id: 'thanks', k: ['thanks', 'thank you', 'thx', 'ty', 'terima kasih', 'arigato', 'ありがとう', 'nice', 'cool', 'awesome', 'love', 'great'],
+      a: () => `You're welcome! 💜 If you like the work, a follow on ${link(L.tiktok, 'TikTok')} or a tap on the ♥ button means a lot.` },
+    { id: 'bye', k: ['bye', 'goodbye', 'see you', 'cya', 'jumpa lagi', 'sayonara'], a: () => `Bye bye! 👋 Come back anytime.` }
+  ];
+
+  // ---------- matching ----------
+  const norm = t => ' ' + t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9'+぀-ヿ一-鿿 ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  const near = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, d = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } } return d + (a.length - i) + (b.length - j) <= 1; };
+  const answer = q => {
+    const t = norm(q), words = t.trim().split(' ');
+    let best = null, bestS = 0;
+    for (const it of K) {
+      let s = 0;
+      for (const k of it.k) {
+        const kk = ' ' + k.trim() + ' ';
+        if (t.includes(kk)) s += k.includes(' ') ? 2 : 1;
+        else if (!k.includes(' ') && k.length >= 5 && words.some(w => w.length >= 4 && near(w, k))) s += .7;
+      }
+      s *= it.w || 1;
+      if (s > bestS) { bestS = s; best = it; }
+    }
+    if (best && bestS >= .7) return best.a();
+    return `Hmm, I'm not sure about that one 🤔 I only know the public stuff on this site. Try one of the buttons below, or ask Ahbangkun directly on ${link(L.tiktok, 'TikTok')}.`;
+  };
+
+  // ---------- UI ----------
+  const add = (html, who) => { const d = document.createElement('div'); d.className = 'bm ' + who; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
+  const ask = q => {
+    q = q.trim().slice(0, 200); if (!q) return;
+    add(esc(q), 'me'); input.value = '';
+    const ty = add('<i></i><i></i><i></i>', 'bot typing');
+    setTimeout(() => { ty.remove(); add(answer(q), 'bot'); try { window.__ahbSfx && window.__ahbSfx('pop'); } catch (e) {} }, 380 + Math.random() * 420);
+  };
+  const CHIPS = ['Are commissions open?', 'Prices', 'How do I pay?', 'Who is Ahbangkun?', 'Free 3D models', 'Comics', 'Contact'];
+  chipsBox.innerHTML = CHIPS.map(c => `<button type="button">${c}</button>`).join('');
+  chipsBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+  form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
+  log.addEventListener('click', e => { const b = e.target.closest('[data-go-page]'); if (!b) return; const t = document.querySelector(`a.tab[href="#${b.dataset.goPage}"]`); if (t) t.click(); else location.hash = '#' + b.dataset.goPage; });
+  let greeted = false;
   const set = open => {
     panel.hidden = !open; btn.setAttribute('aria-expanded', open);
-    if (open) { const lp = document.getElementById('livePanel'); if (lp && !lp.hidden) document.getElementById('liveX').click(); }
-    if (open && !loaded) { loaded = true; const f = document.createElement('iframe'); f.src = C.guestChat; f.title = 'Chatroom';
-      f.allow = 'clipboard-write'; f.referrerPolicy = 'no-referrer'; f.onload = () => { const l = panel.querySelector('.chat-loading'); l && l.remove(); };
-      document.getElementById('chatFrame').appendChild(f); }
+    if (open) { const lp = $('#livePanel'); if (lp && !lp.hidden) $('#liveX').click(); loadStatus();
+      if (!greeted) { greeted = true; add(`Hi! 👋 I'm <b>Neko</b>, Ahbangkun's assistant. Ask me about the 3D models, comics, art or commissions. (I don't know or share anything personal 🙈)`, 'bot'); }
+      setTimeout(() => input.focus(), 50); }
   };
   btn.addEventListener('click', () => set(panel.hidden));
-  document.getElementById('chatX').addEventListener('click', () => set(false));
+  $('#botX').addEventListener('click', () => set(false));
   addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) set(false); });
-  document.getElementById('livePill').addEventListener('click', () => { if (!panel.hidden) set(false); });
+  $('#livePill').addEventListener('click', () => { if (!panel.hidden) set(false); });
+  window.__nekoAnswer = answer; // for testing
 })();
 </script>
 <script>

@@ -18,8 +18,8 @@ window.CONFIG = {
   // Website chat (WidgetBot Crate): fill in after adding WidgetBot and running /crate in the channel
   // Discord chat embed (WidgetBot) turned off; IDs kept in case you want it back
   chat: { server: "", channel: "", _discordServer: "1572946367377309767", _discordChannel: "1576225857377407136" },
-  // Guest chatroom (no account needed): HybridIRC web chat, channel #ahbangkun
-  guestChat: "https://kiwiirc.hybridirc.com/#ahbangkun",
+  // Guest chatroom removed (Nov 2026)
+  guestChat: "",
   email: "",          // ← your email (shows the contact form)
   formEndpoint: "",   // ← optional Formspree endpoint
   // Drawings posted on X. img = the part after https://pbs.twimg.com/media/
