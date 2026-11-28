@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Ahbangkun — Blender 3D Artist & Digital Creator</title>
 <meta name="description" content="Official website of Ahbangkun (@ahbangkun on TikTok), a Blender 3D artist from Sarawak, Malaysia: tokusatsu 3D models, fan art, WEBTOON comics, videos and low-poly 3D commissions." />
 <link rel="canonical" href="https://ahbangkun.github.io/" />
@@ -755,8 +755,8 @@ h1{letter-spacing:-.035em}
 .jb:not(.playing) .jb-eq i{animation-play-state:paused}
 .jb-t{min-width:0}
 .jb-t b{display:block;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jb-t span{display:block;font-size:11.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jb-hot{font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;background:#ffe2a8;color:#8a5a12;margin-left:6px;vertical-align:2px}
+.jb-t > span{display:block;font-size:11.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jb-hot{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;background:#ffe2a8;color:#8a5a12;margin-left:6px;vertical-align:2px}
 .jb-r{text-align:right;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .jb-r em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink-2);background:rgba(255,255,255,.7);padding:1px 7px;border-radius:999px}
 .jb-empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
@@ -788,6 +788,54 @@ h1{letter-spacing:-.035em}
 .jb-meta{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
 @media (max-width:720px){.jb-meta{align-items:flex-start;gap:6px}.jb-sub{margin-top:-4px}}
 @media (prefers-reduced-motion:reduce){.jb-disc{animation:none}.jb-li{animation:none}.jb-eq i,#jbBtn .eqmini i{animation:none;height:70%}}
+/* ===== Phone-friendly layout ===== */
+:root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+@supports (height:100dvh){
+  #bg{height:100dvh}
+  .pager,.page{height:100dvh}
+}
+@media (max-width:720px){
+  :root{--bottom:62px}
+  /* top bar: bigger tap targets, current page shows its name */
+  .top{height:calc(var(--top) + var(--safe-t));padding-top:var(--safe-t)}
+  .tab{min-height:38px;min-width:38px;justify-content:center}
+  .tab.active .lbl{display:inline;font-size:12.5px}
+  .motion-btn{min-width:38px;min-height:38px;justify-content:center}
+  /* one tidy bottom bar: live / ask / heart on the left, page dots on the right */
+  .controls{height:calc(var(--bottom) + var(--safe-b));padding:0 10px var(--safe-b);justify-content:flex-end;gap:0;background:linear-gradient(rgba(246,241,236,0),rgba(246,241,236,.92) 40%)}
+  .controls .arrow,.controls .counter{display:none}
+  .dots{gap:5px;padding:9px 11px}
+  .dot{width:6px;height:6px}
+  .dot.active{width:18px}
+  .live{left:10px;bottom:calc(12px + var(--safe-b));display:flex;gap:6px;align-items:center}
+  .live-pill,.live .heart-pill{min-height:38px;padding:8px 11px}
+  .live-panel{bottom:calc(100% + 8px)}
+  .chat-panel{left:8px;right:8px;width:auto;bottom:calc(var(--bottom) + var(--safe-b) + 6px);height:min(520px,calc(100dvh - var(--top) - var(--bottom) - 30px))}
+  /* pages: room at the end so nothing hides behind the bottom bar */
+  .page{padding-bottom:calc(var(--bottom) + var(--safe-b) + 28px)}
+  /* stop iPhone from zooming in when tapping a text box */
+  input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}
+  /* comfortable reading */
+  .btn{min-height:42px}
+  .toast{bottom:calc(var(--bottom) + var(--safe-b) + 14px);max-width:calc(100vw - 32px);text-align:center}
+  /* song picker: room for the home bar + a grab handle */
+  .jb-card{padding-bottom:var(--safe-b)}
+  .jb-card::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:5px;background:rgba(59,53,72,.2);z-index:3}
+  .jb-ctrl button{width:44px;height:44px}
+  .jb-ctrl .jb-play{width:58px;height:58px}
+  .jb-li{padding:10px}
+  .jb-search{width:150px}
+}
+@media (max-width:380px){
+  .live .chat-pill{font-size:0;gap:0;padding:8px 10px}
+  .live .chat-pill .hp-ic{font-size:16px}
+  .tab.active .lbl{display:none}
+  .dots{padding:9px 8px;gap:4px}
+}
+/* touch screens: no sticky hover lifts */
+@media (hover:none){
+  .card:hover,.btn:hover,.arrow:hover,.live-pill:hover,.jb-li:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -1789,6 +1837,12 @@ h1{letter-spacing:-.035em}
     if (e.key === 'Escape') { e.preventDefault(); closeJb(); }
     else if (e.key === ' ' && !e.target.closest('input, .jb-li, button')) { e.preventDefault(); setMusic(!musicOn, false); }
   });
+  { // drag the picker down to close it (phones)
+    const card = $('#jbCard'); let y0 = null, dy = 0;
+    card.addEventListener('touchstart', e => { const inList = e.target.closest('.jb-ul'); y0 = (inList && $('#jbUl').scrollTop > 0) || e.target.closest('input') ? null : e.touches[0].clientY; dy = 0; }, { passive: true });
+    card.addEventListener('touchmove', e => { if (y0 === null || innerWidth > 720) return; dy = Math.max(0, e.touches[0].clientY - y0); card.style.transition = 'none'; card.style.transform = `translateY(${dy}px)`; }, { passive: true });
+    card.addEventListener('touchend', () => { if (y0 === null) return; card.style.transition = ''; card.style.transform = ''; if (dy > 110) closeJb(); y0 = null; });
+  }
   jb.addEventListener('wheel', e => e.stopPropagation(), { passive: true });
   jb.addEventListener('touchmove', e => e.stopPropagation(), { passive: true });
 
