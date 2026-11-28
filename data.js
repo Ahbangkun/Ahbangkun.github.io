@@ -187,12 +187,22 @@ window.CONFIG = {
   ],
   tools: ["Blender", "Sketchfab", "WEBTOON Canvas", "TikTok", "YouTube", "X"],
 
-  // Background music playlist (free BGM from DOVA-SYNDROME / OpenTracks, stored scrambled)
+  // Background music playlist (free BGM from DOVA-SYNDROME / OpenTracks, stored scrambled), most popular first
   music: [
-    { file:'music/bgm1.dat', title:'パステルハウス', by:'かずち' },
-    { file:'music/bgm2.dat', title:'昼下がり気分',   by:'KK' },
-    { file:'music/bgm3.dat', title:'日曜の午後',     by:'KK' },
-    { file:'music/bgm4.dat', title:'10℃',           by:'しゃろう' },
-    { file:'music/bgm5.dat', title:'2:23 AM',       by:'しゃろう' }
+    { file:'music/bgm6.dat',  title:'Morning',                  en:'Morning',                   by:'しゃろう',          mood:'Bright · Acoustic',     c:'#ffd6a5', dur:'2:45' },
+    { file:'music/bgm5.dat',  title:'2:23 AM',                  en:'2:23 AM',                   by:'しゃろう',          mood:'Chill · Lo-fi',         c:'#bdb2ff', dur:'3:16' },
+    { file:'music/bgm7.dat',  title:'なんでしょう？',            en:'What is it?',               by:'KK',               mood:'Playful · Pizzicato',   c:'#caffbf', dur:'5:05' },
+    { file:'music/bgm1.dat',  title:'パステルハウス',            en:'Pastel House',              by:'かずち',            mood:'Cute · Pop',            c:'#ffc6ff', dur:'2:40' },
+    { file:'music/bgm8.dat',  title:'野良猫は宇宙を目指した',     en:'The Stray Cat Aimed for Space', by:'しゃろう',      mood:'Upbeat · Band',         c:'#a0c4ff', dur:'2:03' },
+    { file:'music/bgm2.dat',  title:'昼下がり気分',              en:'Afternoon Mood',            by:'KK',               mood:'Relaxed · Daily',       c:'#fdffb6', dur:'3:55' },
+    { file:'music/bgm9.dat',  title:'かえるのピアノ',            en:'Frog’s Piano',              by:'こおろぎ',          mood:'Bouncy · Piano',        c:'#b9fbc0', dur:'1:36' },
+    { file:'music/bgm4.dat',  title:'10℃',                      en:'10℃',                       by:'しゃろう',          mood:'Chill · Lo-fi',         c:'#9bf6ff', dur:'3:37' },
+    { file:'music/bgm10.dat', title:'SUMMER TRIANGLE',          en:'Summer Triangle',           by:'しゃろう',          mood:'Sparkly · Future Bass', c:'#ffadad', dur:'2:08' },
+    { file:'music/bgm11.dat', title:'しゅわしゅわハニーレモン350ml', en:'Fizzy Honey Lemon 350ml', by:'しゃろう',          mood:'Kawaii · Future Bass',  c:'#fff1a8', dur:'1:37' },
+    { file:'music/bgm12.dat', title:'ほんわかぷっぷー',          en:'Fluffy Puff-Puff',          by:'もっぴーさうんど',   mood:'Easygoing · Cute',      c:'#ffd1dc', dur:'1:16' },
+    { file:'music/bgm13.dat', title:'You and Me',               en:'You and Me',                by:'しゃろう',          mood:'Gentle · Chill',        c:'#cdb4db', dur:'2:05' },
+    { file:'music/bgm14.dat', title:'ちょっと楽しい',            en:'A Little Fun',              by:'天野',             mood:'Cheerful · Daily',      c:'#d0f4de', dur:'1:02' },
+    { file:'music/bgm3.dat',  title:'日曜の午後',               en:'Sunday Afternoon',          by:'KK',               mood:'Calm · Daily',          c:'#e4c1f9', dur:'1:46' },
+    { file:'music/bgm15.dat', title:'おどれグロッケンシュピール', en:'Dance, Glockenspiel',       by:'しゃろう',          mood:'Funky · Band',          c:'#ffcfd2', dur:'3:14' }
   ]
 };
