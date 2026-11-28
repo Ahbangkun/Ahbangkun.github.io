@@ -1017,7 +1017,7 @@ h1{letter-spacing:-.035em}
 <!-- ================================================================
      CONTENT CONFIG: edit everything here
 ================================================================ -->
-<script src="data.js?v=006131f4"></script>
+<script src="data.js?v=35f66026"></script>
 
 <!-- ================================================================
      UI SCRIPT
@@ -1954,6 +1954,17 @@ start();
   });
 
   try { if (localStorage.getItem('ahb-live') === '1') { setOpen(true); loadFlags(); } } catch (e) {}
+})();
+</script>
+<script>
+/* Website chat: Discord channel via WidgetBot Crate (only loads when IDs are set in data.js) */
+(() => {
+  const ch = (window.CONFIG || {}).chat || {};
+  if (!ch.server || !ch.channel) return;
+  const sc = document.createElement('script');
+  sc.src = 'https://cdn.jsdelivr.net/npm/@widgetbot/crate@3'; sc.async = true; sc.defer = true;
+  sc.onload = () => { try { window.ahbCrate = new Crate({ server: ch.server, channel: ch.channel, location: ['bottom', 'right'], color: '#7f6fc9', defer: true, notifications: false, indicator: true }); } catch (e) {} };
+  document.body.appendChild(sc);
 })();
 </script>
 </body>
