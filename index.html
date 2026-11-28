@@ -533,6 +533,33 @@ body.is-comm-closed .cm-closed{display:block}
   background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),rgba(255,255,255,0) 55%)}
 .card:not(.idcard):hover::after{opacity:1}
 .ira{transition:transform .3s}
+
+/* ---------- live widget ---------- */
+.live{position:fixed;left:18px;bottom:16px;z-index:30;font-size:13px}
+.live-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,252,249,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow);font:inherit;font-weight:800;letter-spacing:.12em;font-size:11.5px;color:var(--ink);cursor:pointer;transition:transform .2s}
+.live-pill:hover{transform:translateY(-2px)}
+.live-mini{font-weight:600;letter-spacing:0;color:var(--ink-2);font-size:12.5px}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3fbf82;box-shadow:0 0 0 0 rgba(63,191,130,.6);animation:livePulse 2s infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(63,191,130,.55)}70%{box-shadow:0 0 0 9px rgba(63,191,130,0)}100%{box-shadow:0 0 0 0 rgba(63,191,130,0)}}
+.live-panel{position:absolute;left:0;bottom:calc(100% + 10px);width:300px;padding:12px;border-radius:20px;background:rgba(255,252,249,.94);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(59,53,72,.16);transform-origin:bottom left;animation:livePop .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes livePop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.live-head{display:flex;align-items:center;gap:8px;padding:2px 4px 8px}
+.live-head b{display:flex;align-items:center;gap:7px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.live-head span{flex:1;font-size:11.5px;color:var(--muted)}
+.live-x{border:0;background:transparent;font-size:20px;line-height:1;color:var(--ink-2);cursor:pointer;padding:0 4px}
+.live-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:#fff;margin-top:6px;color:inherit;text-decoration:none;transition:background .2s,transform .2s}
+.live-row b{display:block;font-size:13.5px;line-height:1.3}
+.live-row small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+.live-row > div{flex:1;min-width:0}
+.lv-ic{font-size:17px;width:24px;text-align:center}
+.lv-wx{font-weight:700;color:var(--ink-2);white-space:nowrap}
+.live-new:hover{background:#f6f2fd;transform:translateX(2px)}
+.live-new img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--lav)}
+.live-new b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-go{color:var(--lav-d);font-weight:700}
+.flash-num{animation:numFlash 1.2s}
+@keyframes numFlash{0%{color:var(--mint-d);transform:scale(1.15)}100%{color:inherit;transform:none}}
+@media (max-width:720px){.live{left:10px;bottom:74px}.live-mini{display:none}.live-panel{width:min(300px,calc(100vw - 20px))}}
 /* ================= PROFESSIONAL POLISH ================= */
 h2.title{font-weight:700!important;letter-spacing:-.025em}
 h1{letter-spacing:-.035em}
@@ -913,6 +940,21 @@ h1{letter-spacing:-.035em}
   </div>
 </section>
 </main>
+
+
+<!-- ============================ LIVE WIDGET ============================ -->
+<aside class="live" id="live" aria-label="Live updates">
+  <button class="live-pill" id="livePill" aria-expanded="false" aria-controls="livePanel"><i class="live-dot"></i>LIVE<span class="live-mini" id="liveMini"></span></button>
+  <div class="live-panel" id="livePanel" hidden>
+    <div class="live-head"><b><i class="live-dot"></i>Live</b><span id="liveAgo">just now</span><button class="live-x" id="liveX" aria-label="Close live panel">×</button></div>
+    <div class="live-row" id="lvTime"><span class="lv-ic">🕒</span><div><b id="lvClock">--:--</b><small>Local time in Sarawak</small></div><span class="lv-wx" id="lvWx"></span></div>
+    <div class="live-row" id="lvComm"><span class="lv-ic">💼</span><div><b id="lvCommTxt">Checking…</b><small>Commissions · updates from my TikTok bio</small></div></div>
+    <div class="live-row"><span class="lv-ic">🧊</span><div><b><span id="lvModels">–</span> models · <span id="lvFollow">–</span> followers</b><small>Sketchfab, live</small></div></div>
+    <a class="live-row live-new" id="lvLatest" target="_blank" rel="noopener" hidden><img id="lvThumb" alt="" /><div><b id="lvLatestName"></b><small id="lvLatestMeta">Newest on Sketchfab</small></div><span class="lv-go">↗</span></a>
+    <div class="live-row" id="lvVisits"><span class="lv-ic">👀</span><div><b><span id="lvVisitors">–</span> visitors · <span id="lvToday">–</span> today</b><small><span id="lvViews">–</span> total visits</small></div></div>
+    <div class="live-row" id="lvDiscord" hidden><span class="lv-ic">🎮</span><div><b id="lvDiscordTxt"></b><small>Discord, right now</small></div></div>
+  </div>
+</aside>
 
 <div class="controls">
   <button class="arrow" id="prev" aria-label="Previous page"><i data-lucide="chevron-left"></i></button>
@@ -1716,6 +1758,86 @@ start();
   $$('.cm-tier').forEach(t => t.addEventListener('click', () => { lb.querySelector('img').src = t.dataset.img; lb.classList.add('on'); }));
   lb.addEventListener('click', () => lb.classList.remove('on'));
   addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+})();
+</script>
+<script>
+/* Live widget: Sarawak time + weather, commission status, Sketchfab stats & newest model, Discord presence (if available) */
+(() => {
+  const $ = s => document.querySelector(s), C = window.CONFIG || {};
+  const pill = $('#livePill'), panel = $('#livePanel');
+  const setOpen = o => { panel.hidden = !o; pill.setAttribute('aria-expanded', o); try { localStorage.setItem('ahb-live', o ? '1' : '0'); } catch (e) {} };
+  pill.addEventListener('click', () => setOpen(panel.hidden)); $('#liveX').addEventListener('click', () => setOpen(false));
+  let last = Date.now();
+  const stamp = () => { last = Date.now(); };
+  setInterval(() => { const s = Math.round((Date.now() - last) / 1000); $('#liveAgo').textContent = s < 5 ? 'updated just now' : s < 60 ? `updated ${s}s ago` : `updated ${Math.round(s / 60)}m ago`; }, 1000);
+  const bump = (el, v) => { if (el.textContent !== String(v)) { el.textContent = v; el.classList.remove('flash-num'); void el.offsetWidth; el.classList.add('flash-num'); } };
+
+  // 1) Local time in Sarawak, ticking every second
+  const fmtT = new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuching', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+  const fmtShort = new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuching', hour: 'numeric', minute: '2-digit', hour12: true });
+  const tick = () => { $('#lvClock').textContent = fmtT.format(new Date()); $('#liveMini').textContent = fmtShort.format(new Date()) + ' in Sarawak'; };
+  tick(); setInterval(tick, 1000);
+
+  // 2) Weather (Open-Meteo, no key), every 15 min
+  const WX = c => c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 77 ? '🌨️' : c <= 82 ? '🌦️' : '⛈️';
+  const weather = () => fetch('https://api.open-meteo.com/v1/forecast?latitude=1.55&longitude=110.35&current=temperature_2m,weather_code,is_day&timezone=Asia%2FKuching')
+    .then(r => r.json()).then(j => { const c = j.current; let ic = WX(c.weather_code); if (!c.is_day && ic === '☀️') ic = '🌙'; $('#lvWx').textContent = `${ic} ${Math.round(c.temperature_2m)}°C`; stamp(); }).catch(() => {});
+  weather(); setInterval(weather, 15 * 60e3);
+
+  // 3) Commission status (same file as the shop sign), every 2 min
+  const comm = () => fetch('status.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
+    const open = j.commissions === 'open'; $('#lvCommTxt').textContent = open ? 'Open, taking requests' : 'Closed for now';
+    $('#lvCommTxt').style.color = open ? 'var(--mint-d)' : 'var(--pink-d)'; stamp(); }).catch(() => {});
+  comm(); setInterval(comm, 2 * 60e3);
+  $('#lvComm').style.cursor = 'pointer'; $('#lvComm').addEventListener('click', () => { location.hash = '#commissions'; const t = document.querySelector('a.tab[href="#commissions"]'); t && t.click(); });
+
+  // 4) Sketchfab: live model / follower counts + newest upload, every 5 min
+  let sfUser = null;
+  const sketchfab = async () => {
+    try {
+      if (!sfUser) { const uid = (C.models || [])[0] && C.models[0].uid; if (!uid) return; const m = await fetch('https://api.sketchfab.com/v3/models/' + uid).then(r => r.json()); sfUser = m.user; }
+      const [u, l] = await Promise.all([fetch('https://api.sketchfab.com/v3/users/' + sfUser.uid).then(r => r.json()),
+        fetch('https://api.sketchfab.com/v3/models?user=' + encodeURIComponent(sfUser.username) + '&sort_by=-publishedAt&count=1').then(r => r.json())]);
+      bump($('#lvModels'), u.modelCount); bump($('#lvFollow'), u.followerCount.toLocaleString('en'));
+      document.querySelectorAll('.js-modelcount').forEach(e => bump(e, u.modelCount));
+      const n = l.results && l.results[0];
+      if (n) { const a = $('#lvLatest'); a.hidden = false; a.href = n.viewerUrl; $('#lvLatestName').textContent = n.name;
+        const img = (n.thumbnails.images || []).filter(i => i.width >= 100).sort((x, y) => x.width - y.width)[0]; if (img) $('#lvThumb').src = img.url;
+        const days = Math.max(0, Math.round((Date.now() - new Date(n.publishedAt + 'Z')) / 864e5));
+        $('#lvLatestMeta').textContent = `Newest on Sketchfab · ${days === 0 ? 'today' : days === 1 ? 'yesterday' : days < 60 ? days + ' days ago' : new Date(n.publishedAt).toLocaleDateString('en', { month: 'short', year: 'numeric' })}`; }
+      stamp();
+    } catch (e) {}
+  };
+  sketchfab(); setInterval(sketchfab, 5 * 60e3);
+
+  // 5) Discord presence via Lanyard (only shows if the account is monitored there)
+  if (C.discordId) {
+    const ST = { online: '🟢 Online', idle: '🌙 Away', dnd: '⛔ Busy', offline: '⚫ Offline' };
+    const show = d => { if (!d) return; const g = (d.activities || []).find(a => a.type === 0); const box = $('#lvDiscord'); box.hidden = false;
+      $('#lvDiscordTxt').textContent = g ? `Playing ${g.name}` : d.listening_to_spotify && d.spotify ? `Listening to ${d.spotify.song}` : (ST[d.discord_status] || 'Offline'); stamp(); };
+    const poll = () => fetch('https://api.lanyard.rest/v1/users/' + C.discordId).then(r => r.json()).then(j => { if (j.success) show(j.data); }).catch(() => {});
+    poll(); setInterval(poll, 60e3);
+  }
+  // 6) Visitor counter (Abacus, no account). Unique = once per browser, visits = once per session. Owner's own browser can opt out.
+  const NS = 'ahbangkun-github-io', AB = 'https://abacus.jasoncameron.dev';
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuching' }).format(new Date()).replace(/-/g, '');
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
+  const owner = ls('ahb-owner') === '1' || /[?&]owner=1/.test(location.search);
+  if (/[?&]owner=1/.test(location.search)) ls('ahb-owner', '1');
+  const val = j => (j && typeof j.value === 'number' ? j.value : null);
+  const get = k => fetch(`${AB}/get/${NS}/${k}`).then(r => r.ok ? r.json() : { value: 0 }).then(val).catch(() => null);
+  const hit = k => fetch(`${AB}/hit/${NS}/${k}`).then(r => r.json()).then(val).catch(() => null);
+  const show = (id, v) => { if (v != null) bump($(id), v.toLocaleString('en')); };
+  const visits = async () => {
+    const newVisitor = !owner && !ls('ahb-seen'), newToday = !owner && ls('ahb-seen-day') !== day, newSession = !owner && !ss('ahb-sess');
+    const [v, t, w] = await Promise.all([newVisitor ? hit('visitors') : get('visitors'), newToday ? hit('d' + day) : get('d' + day), newSession ? hit('views') : get('views')]);
+    if (newVisitor && v != null) ls('ahb-seen', '1'); if (newToday && t != null) ls('ahb-seen-day', day); if (newSession && w != null) ss('ahb-sess', '1');
+    show('#lvVisitors', v); show('#lvToday', t); show('#lvViews', w); stamp();
+  };
+  visits(); setInterval(async () => { show('#lvVisitors', await get('visitors')); show('#lvToday', await get('d' + day)); show('#lvViews', await get('views')); stamp(); }, 60e3);
+
+  try { if (localStorage.getItem('ahb-live') === '1') setOpen(true); } catch (e) {}
 })();
 </script>
 </body>
