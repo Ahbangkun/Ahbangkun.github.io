@@ -798,19 +798,11 @@ h1{letter-spacing:-.035em}
 @media (max-width:720px){.jb-meta{align-items:flex-start;gap:6px}.jb-sub{margin-top:-4px}}
 @media (prefers-reduced-motion:reduce){.jb-disc{animation:none}.jb-li{animation:none}.jb-eq i,#jbBtn .eqmini i{animation:none;height:70%}}
 
-/* live together: presence, shared reactions, ISS */
+/* live: who's here now */
 .here-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3fbf7f;box-shadow:0 0 0 0 rgba(63,191,127,.5);animation:herePulse 1.8s infinite}
 @keyframes herePulse{70%{box-shadow:0 0 0 8px rgba(63,191,127,0)}100%{box-shadow:0 0 0 0 rgba(63,191,127,0)}}
-.lv-reacts{display:flex;gap:3px;margin:6px 0 2px;flex-wrap:nowrap}
-.lv-reacts button{width:34px;height:34px;border-radius:11px;font-size:18px;line-height:1;background:rgba(59,53,72,.05);transition:transform .15s,background .2s}
-.lv-reacts button:hover{background:rgba(59,53,72,.1);transform:translateY(-2px)}
-.lv-reacts button:active{transform:scale(.85)}
-.fly-react{position:fixed;z-index:70;font-size:34px;pointer-events:none;animation:flyReact 3.2s cubic-bezier(.2,.7,.3,1) forwards;filter:drop-shadow(0 4px 8px rgba(59,53,72,.2))}
-.fly-react.mine{font-size:40px}
-@keyframes flyReact{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}12%{opacity:1;transform:translate(calc(var(--dx)*.2),-40px) scale(1.1) rotate(calc(var(--rot)*.3))}100%{opacity:0;transform:translate(var(--dx),-62vh) scale(.9) rotate(var(--rot))}}
 .live-mini .here-n{margin-left:6px;color:#2f9e6a;font-weight:800}
-@media (prefers-reduced-motion:reduce){.fly-react{animation-duration:1.6s}.here-dot{animation:none}}
-/* ===== Phone-friendly layout ===== */
+@media (prefers-reduced-motion:reduce){/* ===== Phone-friendly layout ===== */
 :root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 @supports (height:100dvh){
   #bg{height:100dvh}
@@ -1261,12 +1253,9 @@ h1{letter-spacing:-.035em}
     <div class="live-head"><b><i class="live-dot"></i>Live</b><span id="liveAgo">just now</span><button class="live-x" id="liveX" aria-label="Close live panel">×</button></div>
     <div class="live-row" id="lvTime"><span class="lv-ic">🕒</span><div><b id="lvClock">--:--</b><small>Local time in Sarawak</small></div><span class="lv-wx" id="lvWx"></span></div>
     <div class="live-row" id="lvComm"><span class="lv-ic">💼</span><div><b id="lvCommTxt">Checking…</b><small>Commissions · updates from my TikTok bio</small></div></div>
-    <div class="live-row"><span class="lv-ic">🧊</span><div><b><span id="lvModels">–</span> models · <span id="lvFollow">–</span> followers</b><small>Sketchfab, live</small></div></div>
     <a class="live-row live-new" id="lvLatest" target="_blank" rel="noopener" hidden><img id="lvThumb" alt="" /><div><b id="lvLatestName"></b><small id="lvLatestMeta">Newest on Sketchfab</small></div><span class="lv-go">↗</span></a>
     <div class="live-row" id="lvVisits"><span class="lv-ic">👀</span><div><b><span id="lvVisitors">–</span> visitors · <span id="lvToday">–</span> today</b><small><span id="lvViews">–</span> total visits</small></div></div>
     <div class="live-row" id="lvHere"><span class="lv-ic"><i class="here-dot"></i></span><div><b><span id="lvHereN">1</span> here right now</b><small>People on this site at the same moment as you</small></div></div>
-    <div class="live-row lv-react-row"><span class="lv-ic">🎉</span><div><b>Send a reaction everyone sees</b><div class="lv-reacts" id="lvReacts" role="group" aria-label="Live reactions"></div><small>Anonymous, shared live with everyone on the site</small></div></div>
-    <div class="live-row" id="lvIss" hidden><span class="lv-ic">🛰️</span><div><b id="lvIssTxt"></b><small id="lvIssSub">International Space Station, live</small></div></div>
     <div class="live-row lv-flags-row"><span class="lv-ic">🌏</span><div><b>Visitors from</b><div class="lv-flags" id="lvFlags"><small>Loading…</small></div></div></div>
     <div class="live-row" id="lvSky"><span class="lv-ic">🎨</span><div><b id="lvSkyTxt">Background follows Sarawak's sky</b><small>Rain, stars and storms appear when they happen here</small></div></div>
     <div class="live-row" id="lvDiscord" hidden><span class="lv-ic">🎮</span><div><b id="lvDiscordTxt"></b><small>Discord, right now</small></div></div>
@@ -2380,7 +2369,6 @@ start();
       if (!sfUser) { const uid = (C.models || [])[0] && C.models[0].uid; if (!uid) return; const m = await fetch('https://api.sketchfab.com/v3/models/' + uid).then(r => r.json()); sfUser = m.user; }
       const [u, l] = await Promise.all([fetch('https://api.sketchfab.com/v3/users/' + sfUser.uid).then(r => r.json()),
         fetch('https://api.sketchfab.com/v3/models?user=' + encodeURIComponent(sfUser.username) + '&sort_by=-publishedAt&count=1').then(r => r.json())]);
-      bump($('#lvModels'), u.modelCount); bump($('#lvFollow'), u.followerCount.toLocaleString('en'));
       document.querySelectorAll('.js-modelcount').forEach(e => bump(e, u.modelCount));
       const n = l.results && l.results[0];
       if (n) { const a = $('#lvLatest'); a.hidden = false; a.href = n.viewerUrl; $('#lvLatestName').textContent = n.name;
@@ -2435,14 +2423,10 @@ start();
     hit('hearts').then(v => show('#heartN', v));
   });
 
-  // 9) Live together: who's here now + shared reactions, over ntfy.sh (free, open-source pub/sub).
-  //    Only a random per-visit id and an emoji number are sent. No names, no location.
+  // 9) Who's here now, over ntfy.sh (free, open-source). Only a random per-visit id is sent: no names, no location.
   (() => {
-    const TOPIC = 'ahbangkun-site-live-v1', URL_ = 'https://ntfy.sh/' + TOPIC;
-    const EMO = ['♥', '🔥', '😍', '👏', '😂', '🤯', '⚡'];
-    const SID = Math.random().toString(36).slice(2, 10);
-    const seen = new Map(); // sid -> last heartbeat (ms)
-    const box = $('#lvReacts'); box.innerHTML = EMO.slice(1).map((e, i) => `<button data-e="${i + 1}" aria-label="React ${e}">${e}</button>`).join('');
+    const URL_ = 'https://ntfy.sh/ahbangkun-site-live-v1';
+    const SID = Math.random().toString(36).slice(2, 10), seen = new Map();
     const paintHere = () => {
       const now = Date.now(); for (const [k, t] of seen) if (now - t > 75e3) seen.delete(k);
       const n = Math.max(1, seen.size + (seen.has(SID) ? 0 : 1));
@@ -2450,59 +2434,14 @@ start();
       let tag = $('#livePill .here-n'); if (!tag) { tag = document.createElement('span'); tag.className = 'here-n'; $('#liveMini').after(tag); }
       tag.textContent = n > 1 ? `· ${n} here` : '';
     };
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const fly = (e, mine) => {
-      if (document.hidden) return;
-      const el = document.createElement('span'); el.className = 'fly-react' + (mine ? ' mine' : ''); el.textContent = EMO[e];
-      const x = mine ? null : 40 + Math.random() * (innerWidth - 80);
-      const r = $('#heartBtn').getBoundingClientRect();
-      el.style.left = (x ?? (e === 0 ? r.left + 10 : innerWidth / 2 - 20 + (Math.random() - .5) * 120)) + 'px';
-      el.style.top = (innerHeight - 110) + 'px';
-      el.style.setProperty('--dx', ((Math.random() - .5) * 160).toFixed(0) + 'px'); el.style.setProperty('--rot', ((Math.random() - .5) * 50).toFixed(0) + 'deg');
-      document.body.appendChild(el); setTimeout(() => el.remove(), reduced ? 1700 : 3300);
-    };
-    let sent = [], ok = true;
-    const send = body => { if (!ok) return; fetch(URL_, { method: 'POST', body: JSON.stringify(body), keepalive: true }).catch(() => {}); };
-    const react = e => {
-      const now = Date.now(); sent = sent.filter(t => now - t < 60e3);
-      fly(e, true);
-      if (sent.length >= 20 || (sent.length && now - sent[sent.length - 1] < 600)) return; // gentle rate limit
-      sent.push(now); send({ t: 'r', s: SID, e });
-    };
-    box.addEventListener('click', ev => { const b = ev.target.closest('button[data-e]'); if (b) react(+b.dataset.e); });
-    $('#heartBtn').addEventListener('click', () => { const now = Date.now(); if (!sent.length || now - sent[sent.length - 1] > 600) { sent.push(now); send({ t: 'r', s: SID, e: 0 }); } });
-    const beat = () => { if (!document.hidden) send({ t: 'h', s: SID }); seen.set(SID, Date.now()); paintHere(); };
-    let es;
-    const connect = () => {
-      try { es = new EventSource(URL_ + '/sse?since=80s'); } catch (e) { ok = false; return; }
-      es.onmessage = ev => {
-        let m; try { m = JSON.parse(JSON.parse(ev.data).message); } catch (e) { return; }
-        const at = (JSON.parse(ev.data).time || 0) * 1000;
-        if (!m || typeof m.s !== 'string' || m.s.length > 12) return;
-        if (m.t === 'h') { seen.set(m.s, Math.min(Date.now(), at || Date.now())); paintHere(); }
-        else if (m.t === 'r' && m.s !== SID && Number.isInteger(m.e) && m.e >= 0 && m.e < EMO.length && Date.now() - at < 8e3) {
-          seen.set(m.s, Date.now()); paintHere(); fly(m.e, false);
-          if (m.e === 0) { const cur = parseInt(($('#heartN').textContent || '0').replace(/,/g, '')) || 0; $('#heartN').textContent = (cur + 1).toLocaleString('en'); }
-        }
-      };
-    };
-    connect(); beat(); setInterval(beat, 30e3); setInterval(paintHere, 10e3);
+    const beat = () => { if (!document.hidden) fetch(URL_, { method: 'POST', body: JSON.stringify({ t: 'h', s: SID }), keepalive: true }).catch(() => {}); seen.set(SID, Date.now()); paintHere(); };
+    try {
+      const es = new EventSource(URL_ + '/sse?since=80s');
+      es.onmessage = ev => { let d, m; try { d = JSON.parse(ev.data); m = JSON.parse(d.message); } catch (e) { return; }
+        if (m && m.t === 'h' && typeof m.s === 'string' && m.s.length <= 12) { seen.set(m.s, Math.min(Date.now(), (d.time || 0) * 1000 || Date.now())); paintHere(); } };
+    } catch (e) {}
+    beat(); setInterval(beat, 30e3); setInterval(paintHere, 10e3);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) beat(); });
-  })();
-
-  // 10) Where's the space station? (wheretheiss.at, free and open)
-  (() => {
-    const HOME = [2.5, 113.0]; // middle of Sarawak
-    const R = 6371, rad = d => d * Math.PI / 180;
-    const dist = (a, b, c, d) => { const x = Math.sin(rad(c - a) / 2) ** 2 + Math.cos(rad(a)) * Math.cos(rad(c)) * Math.sin(rad(d - b) / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
-    const dir = (a, b, c, d) => { const y = Math.sin(rad(d - b)) * Math.cos(rad(c)), x = Math.cos(rad(a)) * Math.sin(rad(c)) - Math.sin(rad(a)) * Math.cos(rad(c)) * Math.cos(rad(d - b)); const g = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360; return ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(g / 45) % 8]; };
-    const iss = () => fetch('https://api.wheretheiss.at/v1/satellites/25544').then(r => r.json()).then(j => {
-      const km = dist(HOME[0], HOME[1], j.latitude, j.longitude);
-      $('#lvIss').hidden = false;
-      $('#lvIssTxt').textContent = km < 1500 ? '🛰️ Passing over Sarawak right now!' : `${Math.round(km).toLocaleString('en')} km ${dir(HOME[0], HOME[1], j.latitude, j.longitude)} of Sarawak`;
-      $('#lvIssSub').textContent = `Space station · ${Math.round(j.velocity).toLocaleString('en')} km/h, ${Math.round(j.altitude)} km up`;
-    }).catch(() => {});
-    iss(); setInterval(() => { if (!document.hidden && !$('#livePanel').hidden) iss(); }, 10e3); setInterval(() => { if (!document.hidden) iss(); }, 120e3);
   })();
 
   // 8) Visitor flags: country only (from api.country.is), counted once per browser
@@ -2567,7 +2506,7 @@ start();
   loadStatus(); loadRates();
   const hourSarawak = () => +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuching', hour: 'numeric', hour12: false }).format(new Date());
   const sarawakTime = () => new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuching', hour: 'numeric', minute: '2-digit', hour12: true, weekday: 'long' }).format(new Date());
-  const liveModels = () => { const t = ($('#lvModels') || {}).textContent; return t && t !== '–' ? t : C.modelCount; };
+  const liveModels = () => { const t = ($('.js-modelcount') || {}).textContent; return t && t !== '–' ? t : C.modelCount; };
 
   /* ---------- text normalising ---------- */
   const SYN = { commision: 'commission', comission: 'commission', comision: 'commission', commisions: 'commission', comm: 'commission', comms: 'commission', komisen: 'commission', komisyen: 'commission', commish: 'commission', tempahan: 'commission',
