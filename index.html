@@ -2320,7 +2320,7 @@ start();
 
   // 2) Weather (Open-Meteo, no key), every 15 min
   const WX = c => c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 77 ? '🌨️' : c <= 82 ? '🌦️' : '⛈️';
-  const weather = () => fetch('https://api.open-meteo.com/v1/forecast?latitude=1.55&longitude=110.35&current=temperature_2m,weather_code,is_day&timezone=Asia%2FKuching')
+  const weather = () => fetch('https://api.open-meteo.com/v1/forecast?latitude=2.0&longitude=111.6&current=temperature_2m,weather_code,is_day&timezone=Asia%2FKuching')
     .then(r => r.json()).then(j => { const c = j.current; let ic = WX(c.weather_code); if (!c.is_day && ic === '☀️') ic = '🌙'; $('#lvWx').textContent = `${ic} ${Math.round(c.temperature_2m)}°C`; stamp(); window.__ahbWx = c; dispatchEvent(new CustomEvent('ahb-weather', { detail: c })); }).catch(() => {});
   weather(); setInterval(weather, 15 * 60e3);
 
