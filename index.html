@@ -596,6 +596,7 @@ body.is-comm-closed .cm-closed{display:block}
 /* ---------- weather-reactive sky ---------- */
 body{transition:background 2s}
 body.sky-night{background:linear-gradient(165deg,#e4e0f7 0%,#d9d6ef 50%,#d2d9ee 100%)!important}
+body.sky-cloudy:not(.sky-night){background:linear-gradient(165deg,#f3f1f6 0%,#ecebf2 55%,#e9edf3 100%)!important}
 body.sky-rain:not(.sky-night){background:linear-gradient(165deg,#f1f0f6 0%,#e7e6ef 55%,#e3e7f1 100%)!important}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:#fff;opacity:calc(var(--flash,0) * .55)}
 
@@ -1295,7 +1296,7 @@ h1{letter-spacing:-.035em}
   const fmt = n => n == null ? null : n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(n);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
   const icons = () => window.lucide && lucide.createIcons();
-  const toast = (msg, ms = 1600) => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms); };
+  const toast = window.__ahbToast = (msg, ms = 1600) => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms); };
 
   /* ---------- basics ---------- */
   $$('.js-avatar').forEach(i => i.src = window.AVATAR);
@@ -2144,30 +2145,47 @@ stars.frustumCulled = false; scene.add(stars);
 const RAINN = isMobile ? 220 : 520, rainPos = new Float32Array(RAINN * 6), rainSpd = new Float32Array(RAINN);
 const resetDrop = (i, top) => { const x = camX - 30 + Math.random() * 60, y = top ? 18 + Math.random() * 6 : -18 + Math.random() * 36, z = -6 + Math.random() * 14; rainPos.set([x, y, z, x - .25, y - 1.1, z], i * 6); rainSpd[i] = 22 + Math.random() * 14; };
 const rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
-const rainMat = new THREE.LineBasicMaterial({ color: 0x8fa6e8, transparent: true, opacity: 0, depthWrite: false });
+const rainMat = new THREE.LineBasicMaterial({ color: 0x6f84d6, transparent: true, opacity: 0, depthWrite: false });
 const rain = new THREE.LineSegments(rainGeo, rainMat); rain.frustumCulled = false; scene.add(rain);
-let rainOn = 0, rainWant = 0, nightWant = 0, stormOn = false, flash = 0, rainInit = false;
+let rainOn = 0, rainWant = 0, nightWant = 0, stormOn = false, flash = 0, rainInit = false, cloudOn = 0, cloudWant = 0;
+const cloudTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  for (const [x, y, r] of [[64, 70, 40], [40, 76, 28], [88, 76, 30], [58, 52, 30], [80, 56, 24]]) { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  return new THREE.CanvasTexture(c); })();
+const CLOUDS = [];
+for (let i = 0; i < (isMobile ? 6 : 10); i++) {
+  const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTex, color: 0xe9e6f2, transparent: true, opacity: 0, depthWrite: false }));
+  const sc = 10 + Math.random() * 12; m.scale.set(sc * 1.6, sc, 1);
+  m.position.set(-40 + Math.random() * 110, 6 + Math.random() * 12, -16 - Math.random() * 8); m.userData.v = .25 + Math.random() * .5; m.userData.o = .55 + Math.random() * .35;
+  scene.add(m); CLOUDS.push(m);
+}
 const skyFrom = c => {
   const code = c.weather_code;
-  rainWant = (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95 ? (code >= 63 && code <= 67) || code >= 81 ? 1 : .55 : 0;
+  rainWant = (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95 ? (code >= 63 && code <= 67) || code >= 81 ? 1 : .75 : 0;
   stormOn = code >= 95; nightWant = c.is_day ? 0 : 1;
+  cloudWant = rainWant ? 1 : code === 3 || (code >= 45 && code <= 48) ? .85 : code === 2 ? .45 : 0;
   document.body.classList.toggle('sky-night', !!nightWant); document.body.classList.toggle('sky-rain', rainWant > 0);
+  document.body.classList.toggle('sky-cloudy', !rainWant && cloudWant > .5);
+  // tell first-time visitors the background is live (once per visit)
+  try { if (!skyQ && (rainWant || stormOn) && !sessionStorage.getItem('ahb-sky-hint')) { sessionStorage.setItem('ahb-sky-hint', '1'); setTimeout(() => window.__ahbToast && window.__ahbToast(stormOn ? '⛈️ Thunderstorm in Sarawak right now. The background follows the real weather.' : '🌧️ It’s raining in Sarawak right now. The background follows the real weather.', 4200), 1800); } } catch (e) {}
   if (rainWant && !rainInit) { for (let i = 0; i < RAINN; i++) resetDrop(i, false); rainInit = true; }
   start();
 };
 const skyQ = (location.search.match(/[?&]sky=(\w+)/) || [])[1];
-setTimeout(() => { if (skyQ) skyFrom({ weather_code: skyQ === 'rain' ? 63 : skyQ === 'storm' ? 95 : skyQ === 'cloudy' ? 3 : 0, is_day: skyQ === 'night' || skyQ === 'storm' ? 0 : 1 });
+setTimeout(() => { if (skyQ) skyFrom({ weather_code: skyQ === 'rain' ? 63 : skyQ === 'drizzle' ? 53 : skyQ === 'storm' ? 95 : skyQ === 'cloudy' ? 3 : 0, is_day: skyQ === 'night' || skyQ === 'storm' ? 0 : 1 });
 else { addEventListener('ahb-weather', e => skyFrom(e.detail)); if (window.__ahbWx) skyFrom(window.__ahbWx); } }, 0);
 function updateSky(dt, t) {
   starUni.uTime.value = t; starUni.uAlpha.value += (nightWant - starUni.uAlpha.value) * .02;
-  rainOn += (rainWant - rainOn) * .02; rainMat.opacity = rainOn * .55; rain.visible = rainOn > .01;
+  rainOn += (rainWant - rainOn) * .02; rainMat.opacity = rainOn * .85; rain.visible = rainOn > .01;
   if (rain.visible) {
-    const n = Math.floor(RAINN * Math.max(.2, rainOn));
+    const n = Math.floor(RAINN * Math.max(.35, rainOn));
     for (let i = 0; i < RAINN; i++) { const o = i * 6; if (i >= n) { rainPos[o + 1] = rainPos[o + 4] = 99; continue; }
       const d = rainSpd[i] * dt; rainPos[o] -= d * .22; rainPos[o + 3] -= d * .22; rainPos[o + 1] -= d; rainPos[o + 4] -= d;
       if (rainPos[o + 1] < -18 || rainPos[o + 1] > 90) resetDrop(i, true); }
     rainGeo.attributes.position.needsUpdate = true;
   }
+  cloudOn += (cloudWant - cloudOn) * .02;
+  for (const m of CLOUDS) { m.material.opacity = cloudOn * m.userData.o * (nightWant ? .45 : 1); m.visible = cloudOn > .01; m.material.color.setHex(rainWant ? 0xd4d2e2 : 0xeeebf5);
+    m.position.x += m.userData.v * dt; if (m.position.x > camX + 60) m.position.x = camX - 60; }
   if (stormOn && Math.random() < dt * .12) { flash = 1; }
   flash *= Math.pow(.02, dt); document.body.style.setProperty('--flash', flash.toFixed(3));
 }
