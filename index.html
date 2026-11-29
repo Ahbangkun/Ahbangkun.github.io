@@ -802,7 +802,31 @@ h1{letter-spacing:-.035em}
 .here-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3fbf7f;box-shadow:0 0 0 0 rgba(63,191,127,.5);animation:herePulse 1.8s infinite}
 @keyframes herePulse{70%{box-shadow:0 0 0 8px rgba(63,191,127,0)}100%{box-shadow:0 0 0 0 rgba(63,191,127,0)}}
 .live-mini .here-n{margin-left:6px;color:#2f9e6a;font-weight:800}
-@media (prefers-reduced-motion:reduce){/* ===== Phone-friendly layout ===== */
+@media (prefers-reduced-motion:reduce){.here-dot{animation:none}}
+
+/* ===== 3D open / closed shop sign (Commissions) ===== */
+.cm-sign{position:absolute;right:0;top:-46px;width:clamp(220px,24vw,300px);height:clamp(230px,25vw,300px);z-index:3;cursor:grab;touch-action:pan-y}
+.cm-sign:active{cursor:grabbing}
+.cm-sign canvas{width:100%!important;height:100%!important;display:block}
+.cm-sign-css{position:absolute;inset:0;transform-origin:50% 8%;animation:signSway 4s ease-in-out infinite}
+.cm-sign.webgl .cm-sign-css{display:none}
+.cm-sign-css .hook{position:absolute;left:50%;top:6%;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:5px solid #3b3548;box-sizing:border-box}
+.cm-sign-css .str{position:absolute;top:12%;width:2px;height:28%;background:#7d7590;transform-origin:top}
+.cm-sign-css .str.l{left:50%;transform:rotate(38deg)}.cm-sign-css .str.r{left:50%;transform:rotate(-38deg)}
+.cm-sign-css .board{position:absolute;left:12%;right:12%;top:36%;height:36%;border-radius:18px;background:#cdebdf;border:5px solid #3b3548;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Zen Maru Gothic',var(--font);box-shadow:0 14px 24px -12px rgba(59,53,72,.4)}
+.cm-sign-css .w{font-size:clamp(28px,3.4vw,42px);font-weight:900;letter-spacing:.06em;color:#2f7a5c;line-height:1}
+.cm-sign-css small{font-size:12px;font-weight:700;color:#3b3548;opacity:.6;letter-spacing:.12em;text-transform:uppercase}
+body.is-comm-closed .cm-sign-css .board{background:#f9d3df}
+body.is-comm-closed .cm-sign-css .w{color:#b5456b}
+.cm-sign-css .w-closed,.cm-sign-css .s-closed,body.is-comm-closed .cm-sign-css .w-open,body.is-comm-closed .cm-sign-css .s-open{display:none}
+body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-closed{display:block}
+@keyframes signSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media (min-width:721px){.cm .cm-top{padding-right:clamp(230px,25vw,310px)}}
+@media (max-width:720px){
+  .cm-sign{position:relative;right:auto;top:auto;width:200px;height:190px;margin:-6px auto -8px}
+}
+@media (prefers-reduced-motion:reduce){.cm-sign-css{animation:none}}
+/* ===== Phone-friendly layout ===== */
 :root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 @supports (height:100dvh){
   #bg{height:100dvh}
@@ -1113,7 +1137,9 @@ h1{letter-spacing:-.035em}
   <div class="page-inner cm">
     <div class="eyebrow reveal">09 · Commissions</div>
     <h2 class="title reveal">Commissions</h2>
-    <img class="ira reveal" src="ira/commissions.webp?v=2" alt="" loading="lazy" />
+    <div class="cm-sign" id="cmSign" title="Tap or drag the sign" aria-hidden="true">
+      <div class="cm-sign-css"><i class="hook"></i><i class="str l"></i><i class="str r"></i><b class="board"><span class="w w-open">OPEN</span><span class="w w-closed">CLOSED</span><small class="s-open">commissions</small><small class="s-closed">back soon</small></b></div>
+    </div>
     <div class="cm-top reveal">
       <p class="cm-lead">Low-poly 3D models made in Blender: assets, characters and props, delivered as .BLEND, .FBX or .OBJ. Worldwide clients welcome.</p>
       <div class="cm-status" id="cmStatus"><i></i><span class="js-shopline">Commissions are open</span></div>
@@ -2737,6 +2763,122 @@ start();
   sc.onload = () => { try { window.ahbCrate = new Crate({ server: ch.server, channel: ch.channel, location: ['bottom', 'right'], color: '#7f6fc9', defer: true, notifications: false, indicator: true }); } catch (e) {} };
   document.body.appendChild(sc);
 })();
+</script>
+
+<script type="module">
+/* 3D hanging OPEN / CLOSED sign for the Commissions page (three.js). Falls back to the CSS sign if WebGL isn't available. */
+const host = document.getElementById('cmSign');
+const isOpen = () => !document.body.classList.contains('is-comm-closed');
+const motion = () => (window.__ahbMotion ? window.__ahbMotion() : true);
+let started = false;
+const boot = async () => {
+  if (started) return; started = true;
+  let THREE;
+  try { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'); } catch (e) { return; }
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  try { await document.fonts.load('900 80px "Zen Maru Gothic"'); await document.fonts.load('700 30px "Zen Maru Gothic"'); } catch (e) {}
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement); host.classList.add('webgl');
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, .1, 100); camera.position.set(0, -0.6, 9.2);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d0f6, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(3, 4, 6); scene.add(sun);
+  const rim = new THREE.DirectionalLight(0xf9d3df, 1.0); rim.position.set(-4, 2, -3); scene.add(rim);
+
+  // hook at the top
+  const ink = new THREE.MeshStandardMaterial({ color: 0x3b3548, roughness: .45, metalness: .3 });
+  const hook = new THREE.Mesh(new THREE.TorusGeometry(.16, .05, 16, 40), ink); hook.position.set(0, 2.15, 0); scene.add(hook);
+  const nail = new THREE.Mesh(new THREE.SphereGeometry(.11, 20, 16), ink); nail.position.set(0, 2.32, -.05); scene.add(nail);
+
+  // the swinging part: pivot at the hook
+  const pivot = new THREE.Group(); pivot.position.set(0, 2.0, 0); scene.add(pivot);
+  const spinner = new THREE.Group(); pivot.add(spinner);
+  const W = 3.4, H = 1.9, D = .18, r = .32, signY = -2.15;
+  const shape = new THREE.Shape();
+  shape.moveTo(-W / 2 + r, -H / 2); shape.lineTo(W / 2 - r, -H / 2); shape.quadraticCurveTo(W / 2, -H / 2, W / 2, -H / 2 + r);
+  shape.lineTo(W / 2, H / 2 - r); shape.quadraticCurveTo(W / 2, H / 2, W / 2 - r, H / 2); shape.lineTo(-W / 2 + r, H / 2);
+  shape.quadraticCurveTo(-W / 2, H / 2, -W / 2, H / 2 - r); shape.lineTo(-W / 2, -H / 2 + r); shape.quadraticCurveTo(-W / 2, -H / 2, -W / 2 + r, -H / 2);
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: D, bevelEnabled: true, bevelThickness: .05, bevelSize: .05, bevelSegments: 4, curveSegments: 10 });
+  geo.translate(0, 0, -D / 2);
+  const boardMat = new THREE.MeshStandardMaterial({ color: 0xcdebdf, roughness: .55 });
+  const board = new THREE.Mesh(geo, [boardMat, ink]); board.position.y = signY; spinner.add(board);
+
+  // strings from the hook to the top corners
+  const strMat = new THREE.MeshStandardMaterial({ color: 0x7d7590, roughness: .8 });
+  const string = (x) => { const a = new THREE.Vector3(0, 0, 0), b = new THREE.Vector3(x, signY + H / 2 - .12, 0); const len = a.distanceTo(b);
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, len, 8), strMat); m.position.copy(a).lerp(b, .5); m.lookAt(b); m.rotateX(Math.PI / 2); spinner.add(m);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.07, .025, 10, 20), ink); ring.position.copy(b); spinner.add(ring); };
+  string(-W / 2 + .45); string(W / 2 - .45);
+
+  // faces: canvas textures
+  const face = (draw) => { const c = document.createElement('canvas'); c.width = 1024; c.height = 572; const g = c.getContext('2d'); draw(g, c.width, c.height);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+  const round = (g, x, y, w, h, rr) => { g.beginPath(); g.moveTo(x + rr, y); g.arcTo(x + w, y, x + w, y + h, rr); g.arcTo(x + w, y + h, x, y + h, rr); g.arcTo(x, y + h, x, y, rr); g.arcTo(x, y, x + w, y, rr); g.closePath(); };
+  const statusFace = (open) => face((g, w, h) => {
+    g.fillStyle = open ? '#cdebdf' : '#f9d3df'; g.fillRect(0, 0, w, h);
+    g.lineWidth = 10; g.strokeStyle = open ? '#7cc4a5' : '#e8a1b8'; g.setLineDash([26, 18]); round(g, 34, 34, w - 68, h - 68, 60); g.stroke(); g.setLineDash([]);
+    g.fillStyle = open ? '#2f7a5c' : '#b5456b'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '900 230px "Zen Maru Gothic", "Arial Rounded MT Bold", sans-serif'; g.fillText(open ? 'OPEN' : 'CLOSED', w / 2, h / 2 - 30, w - 140);
+    g.fillStyle = '#3b3548'; g.globalAlpha = .7; g.font = '700 54px "Zen Maru Gothic", sans-serif';
+    g.fillText(open ? '✦  commissions open  ✦' : '✦  back soon  ✦', w / 2, h / 2 + 140, w - 160); g.globalAlpha = 1;
+  });
+  const backFace = face((g, w, h) => {
+    g.fillStyle = '#d9d0f6'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#3b3548'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '900 150px "Zen Maru Gothic", sans-serif'; g.fillText('A∀', w / 2, h / 2 - 60);
+    g.beginPath(); g.arc(w / 2 + 4, h / 2 - 58, 18, 0, 7); g.fillStyle = '#e2456f'; g.fill();
+    g.fillStyle = '#3b3548'; g.font = '700 60px "Zen Maru Gothic", sans-serif'; g.fillText('Ahbangkun 3D', w / 2, h / 2 + 110);
+  });
+  const fw = W - .16, fh = H - .16;
+  const frontMat = new THREE.MeshStandardMaterial({ roughness: .6 }), backMat = new THREE.MeshStandardMaterial({ map: backFace, roughness: .6 });
+  const front = new THREE.Mesh(new THREE.PlaneGeometry(fw, fh), frontMat); front.position.set(0, signY, D / 2 + .056); spinner.add(front);
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(fw, fh), backMat); back.position.set(0, signY, -D / 2 - .056); back.rotation.y = Math.PI; spinner.add(back);
+  let shown = null;
+  const paint = () => { const o = isOpen(); if (o === shown) return; const first = shown === null; shown = o;
+    frontMat.map && frontMat.map.dispose(); frontMat.map = statusFace(o); frontMat.needsUpdate = true; boardMat.color.set(o ? 0xcdebdf : 0xf9d3df);
+    if (!first) { spinVel += 14; swingVel += .8; } };
+  paint();
+  new MutationObserver(paint).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  // physics: swing (z), tilt (x) and spin (y), all springs back to rest
+  let swing = .12, swingVel = 0, tilt = 0, tiltVel = 0, spin = 0, spinVel = 0, t = 0;
+  const size = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  size(); addEventListener('resize', size);
+  // interaction: tap = push, drag sideways = spin
+  let drag = null;
+  host.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, last: e.clientX, moved: false }; host.setPointerCapture(e.pointerId); wake(); });
+  host.addEventListener('pointermove', e => {
+    if (!drag) { const r = host.getBoundingClientRect(); const nx = (e.clientX - r.left) / r.width - .5; swingVel += nx * .02; tiltVel += .004; wake(); return; }
+    const dx = e.clientX - drag.last; drag.last = e.clientX; if (Math.abs(e.clientX - drag.x) > 6) drag.moved = true;
+    spinVel += dx * .045; swingVel += dx * .0025; wake();
+  });
+  const up = e => { if (!drag) return; if (!drag.moved) { const r = host.getBoundingClientRect(); const side = (e.clientX - r.left) / r.width - .5; swingVel += (side >= 0 ? -1 : 1) * 1.4; tiltVel -= .9; try { window.__ahbSfx && window.__ahbSfx('pop'); } catch (_) {} } drag = null; };
+  host.addEventListener('pointerup', up); host.addEventListener('pointercancel', () => drag = null);
+
+  let raf = 0, still = 0, onScreen = true;
+  const clock = new THREE.Clock();
+  const frame = () => {
+    raf = 0; const dt = Math.min(clock.getDelta(), 1 / 30); t += dt;
+    const idle = motion() ? Math.sin(t * 1.1) * .035 : 0;
+    swingVel += (-(swing - idle) * 14 - swingVel * 1.6) * dt; swing += swingVel * dt;
+    tiltVel += (-tilt * 18 - tiltVel * 2.4) * dt; tilt += tiltVel * dt;
+    // spin settles on the nearest front-facing turn
+    const target = Math.round(spin / (Math.PI * 2)) * Math.PI * 2;
+    spinVel += (drag ? 0 : (target - spin) * 6 - spinVel * 2.6) * dt; spin += spinVel * dt;
+    pivot.rotation.z = swing; pivot.rotation.x = tilt; spinner.rotation.y = spin;
+    renderer.render(scene, camera);
+    const moving = Math.abs(swingVel) + Math.abs(tiltVel) + Math.abs(spinVel) + Math.abs(target - spin) > .002;
+    still = moving ? 0 : still + 1;
+    if (onScreen && !document.hidden && (motion() || still < 30)) raf = requestAnimationFrame(frame);
+  };
+  const wake = () => { if (!raf) { clock.getDelta(); raf = requestAnimationFrame(frame); } };
+  new IntersectionObserver(es => { onScreen = es.some(x => x.isIntersecting); if (onScreen) { size(); wake(); } }).observe(host);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+  swingVel = 1.2; wake();
+};
+// only load when the Commissions page is near
+new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) boot(); }, { rootMargin: '200px' }).observe(host);
 </script>
 </body>
 </html>
