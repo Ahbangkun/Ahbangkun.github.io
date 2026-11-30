@@ -1210,7 +1210,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
         <p class="cm-fine"><span id="cmPayNote"></span></p>
         <a class="cm-sbz" href="https://sociabuzz.com/ahbangkun/tribe" target="_blank" rel="noopener"><b>Prefer Sociabuzz?</b> Send it as a Sociabuzz support (donation) and write which commission it's for. ↗</a>
         <div class="cm-sbz cm-tng"><b><i class="tng-dot"></i>In Malaysia? Touch 'n Go eWallet</b> DM me on TikTok or Discord after I've quoted you and I'll send my Touch 'n Go QR.</div>
-        <p class="cm-closed">Commissions are closed, so new deposits are paused. If you already have a quote from me, you can still pay the remaining 50%.</p>
+        <p class="cm-closed">Commissions are closed, so payments are paused for now. If you already have a commission with me, message me on TikTok or Discord to pay.</p>
       </article>
     </div>
 
@@ -2331,13 +2331,13 @@ start();
       const sb = (a, myr, on, label) => { const live = on && ok; a.classList.toggle('off', !live);
         if (live) a.href = SOCIABUZZ; else a.removeAttribute('href');
         a.textContent = live ? `${label} · ${rm(myr)}${approx(myr) ? ' (' + approx(myr) + ')' : ''}` : label; };
-      sb($('#cmPayDep'), d, ok && !closed, 'Pay deposit on Sociabuzz'); sb($('#cmPayRem'), r, ok, 'Pay remaining on Sociabuzz');
+      sb($('#cmPayDep'), d, ok && !closed, 'Pay deposit on Sociabuzz'); sb($('#cmPayRem'), r, ok && !closed, 'Pay remaining on Sociabuzz');
       $('#cmPayNote').textContent = 'Opens my Sociabuzz page. Send the amount shown as a support and write your name and which commission it\u2019s for.';
       return;
     }
     const set = (a, myr, on, label) => { const pa = ok ? amt(myr) : null, live = on && pa; a.classList.toggle('off', !live);
       if (live) a.href = `${PAYPAL}/${pa.v.toFixed(2)}${pa.c}`; else a.removeAttribute('href'); a.textContent = pa ? `${label} · ${pa.t}` : label; };
-    set($('#cmPayDep'), d, ok && !closed, 'Pay deposit'); set($('#cmPayRem'), r, ok, 'Pay remaining');
+    set($('#cmPayDep'), d, ok && !closed, 'Pay deposit'); set($('#cmPayRem'), r, ok && !closed, 'Pay remaining');
     $('#cmPayNote').textContent = (local ? 'Paying from Malaysia: you pay in RM.' : usd ? "Paying from outside Malaysia: PayPal charges in US dollars, converted from the RM quote at today's rate." : "Exchange rates didn't load, so ask me for the USD amount.") + ' Opens paypal.me/Ahbangkun. Please add your name in the PayPal note.';
   }
   window.__cmUpdate = updatePay;
