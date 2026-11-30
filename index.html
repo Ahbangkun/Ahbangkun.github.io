@@ -550,6 +550,8 @@ body.is-comm-closed .cm-status i{background:#e0708f;box-shadow:0 0 0 4px rgba(22
 .btn.off{opacity:.45;pointer-events:none}
 .cm-sbz{display:block;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(205,235,223,.55);font-size:13px;color:var(--ink-2);text-decoration:none}
 .cm-sbz:hover{background:rgba(205,235,223,.85)}
+.cm-tng{background:rgba(31,79,168,.07)}
+.cm-tng .tng-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1f4fa8;margin-right:6px;vertical-align:1px}
 .cm-sbz b{color:var(--ink)}
 .cm-closed{display:none;margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--pink);font-size:12.5px}
 body.is-comm-closed .cm-closed{display:block}
@@ -1207,6 +1209,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
         <div class="btns"><a class="btn cm-pp off" id="cmPayDep" target="_blank" rel="noopener">Pay deposit</a><a class="btn cm-pp alt off" id="cmPayRem" target="_blank" rel="noopener">Pay remaining</a></div>
         <p class="cm-fine"><span id="cmPayNote"></span></p>
         <a class="cm-sbz" href="https://sociabuzz.com/ahbangkun/tribe" target="_blank" rel="noopener"><b>Prefer Sociabuzz?</b> Send it as a Sociabuzz support (donation) and write which commission it's for. ↗</a>
+        <div class="cm-sbz cm-tng"><b><i class="tng-dot"></i>In Malaysia? Touch 'n Go eWallet</b> DM me on TikTok or Discord after I've quoted you and I'll send my Touch 'n Go QR.</div>
         <p class="cm-closed">Commissions are closed, so new deposits are paused. If you already have a quote from me, you can still pay the remaining 50%.</p>
       </article>
     </div>
@@ -2627,8 +2630,8 @@ start();
             `Caranya: 1) hantar rujukan 2) terangkan apa yang anda mahu 3) dapat anggaran harga 4) bayar deposit 50% 5) model mula dibuat 6) dapat preview 7) bayar baki 50% 8) terima fail 3D. Guna borang di halaman Commissions dan hantar melalui DM TikTok.` + acts(go('commissions'))),
       more: () => `Clear references help most: front, side and back views if you have them. Rigging isn't included, and files come as .BLEND, .FBX or .OBJ.` },
     { id: 'pay', label: 'How do I pay?', w: 1.3, k: ['pay', 'paypal', 'sociabuzz', 'deposit', 'card', 'credit card', 'duitnow', 'tng', 'touch n go', 'bank transfer', 'currency'],
-      a: ms(`Payment is 50% deposit before work starts and 50% before the final files. Pay with <b>PayPal</b> (overseas buyers pay in USD, Malaysians in RM) or <b>Sociabuzz</b>. The Commissions page has ready-made PayPal buttons once you have a quote.` + acts(go('commissions')),
-            `Bayaran: deposit 50% sebelum kerja bermula, baki 50% sebelum fail akhir. Boleh bayar melalui <b>PayPal</b> atau <b>Sociabuzz</b>. Halaman Commissions ada butang PayPal selepas anda dapat sebut harga.` + acts(go('commissions'))) },
+      a: ms(`Payment is 50% deposit before work starts and 50% before the final files. Pay with <b>PayPal</b> (overseas buyers pay in USD, Malaysians in RM), <b>Sociabuzz</b>, or <b>Touch 'n Go</b> if you're in Malaysia (DM me for the QR). The Commissions page has ready-made PayPal buttons once you have a quote.` + acts(go('commissions')),
+            `Bayaran: deposit 50% sebelum kerja bermula, baki 50% sebelum fail akhir. Boleh bayar melalui <b>PayPal</b>, <b>Sociabuzz</b> atau <b>Touch 'n Go</b> (DM saya untuk QR). Halaman Commissions ada butang PayPal selepas anda dapat sebut harga.` + acts(go('commissions'))) },
     { id: 'duration', label: 'How long?', k: ['how long', 'how many days', 'duration', 'deadline', 'turnaround', 'rush', 'urgent', 'berapa lama', 'fast', 'when ready', 'week'],
       a: ms(`A commission takes about 2 days to a month, depending on complexity and workload. Rush orders may have an extra fee.`, `Komisen ambil masa lebih kurang 2 hari hingga sebulan, bergantung pada kerumitan dan beban kerja. Tempahan segera mungkin ada caj tambahan.`) },
     { id: 'policy', label: 'Refunds & policy', k: ['refund', 'cancel', 'revision', 'change', 'policy', 'terms', 'rules', 'tos', 'guarantee'],
