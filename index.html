@@ -1245,7 +1245,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
         <svg class="strings" viewBox="0 0 120 34" aria-hidden="true"><path d="M60 5 L14 33 M60 5 L106 33" /><circle cx="60" cy="5" r="4.5" /></svg>
         <span class="board"><small>Commissions</small><b class="js-shopword">OPEN</b><em class="js-shopjp">営業中</em></span>
       </a></div>
-          <p><span class="js-shopline">Commissions are open</span>. Low-poly 3D models: see prices and pay with Sociabuzz on the commission page. For questions, DM me on TikTok or Discord.</p>
+          <p><span class="js-shopline">Commissions are open</span>. Low-poly 3D models: see prices and pay with PayPal or Sociabuzz on the commission page. For questions, DM me on TikTok or Discord.</p>
           <div class="btns">
             <a class="btn dark js-link" data-link="tiktok" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>DM on TikTok</a>
             <a class="btn sky" id="dmDiscord" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Discord</a>
@@ -1328,7 +1328,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 <!-- ================================================================
      CONTENT CONFIG: edit everything here
 ================================================================ -->
-<script src="data.js?v=8002ec1f"></script>
+<script src="data.js?v=3b17a50e"></script>
 
 <!-- ================================================================
      UI SCRIPT
@@ -2627,8 +2627,8 @@ start();
             `Caranya: 1) hantar rujukan 2) terangkan apa yang anda mahu 3) dapat anggaran harga 4) bayar deposit 50% 5) model mula dibuat 6) dapat preview 7) bayar baki 50% 8) terima fail 3D. Guna borang di halaman Commissions dan hantar melalui DM TikTok.` + acts(go('commissions'))),
       more: () => `Clear references help most: front, side and back views if you have them. Rigging isn't included, and files come as .BLEND, .FBX or .OBJ.` },
     { id: 'pay', label: 'How do I pay?', w: 1.3, k: ['pay', 'paypal', 'sociabuzz', 'deposit', 'card', 'credit card', 'duitnow', 'tng', 'touch n go', 'bank transfer', 'currency'],
-      a: ms(`Payment is 50% deposit before work starts and 50% before the final files. Pay through <b>Sociabuzz</b>: send it as a support and write which commission it\u2019s for. The Commissions page shows the exact amounts once you have a quote.` + acts(go('commissions')),
-            `Bayaran: deposit 50% sebelum kerja bermula, baki 50% sebelum fail akhir. Bayar melalui <b>Sociabuzz</b> dan tulis untuk commission yang mana. Halaman Commissions tunjuk jumlah tepat selepas anda dapat sebut harga.` + acts(go('commissions'))) },
+      a: ms(`Payment is 50% deposit before work starts and 50% before the final files. Pay with <b>PayPal</b> (overseas buyers pay in USD, Malaysians in RM) or <b>Sociabuzz</b>. The Commissions page has ready-made PayPal buttons once you have a quote.` + acts(go('commissions')),
+            `Bayaran: deposit 50% sebelum kerja bermula, baki 50% sebelum fail akhir. Boleh bayar melalui <b>PayPal</b> atau <b>Sociabuzz</b>. Halaman Commissions ada butang PayPal selepas anda dapat sebut harga.` + acts(go('commissions'))) },
     { id: 'duration', label: 'How long?', k: ['how long', 'how many days', 'duration', 'deadline', 'turnaround', 'rush', 'urgent', 'berapa lama', 'fast', 'when ready', 'week'],
       a: ms(`A commission takes about 2 days to a month, depending on complexity and workload. Rush orders may have an extra fee.`, `Komisen ambil masa lebih kurang 2 hari hingga sebulan, bergantung pada kerumitan dan beban kerja. Tempahan segera mungkin ada caj tambahan.`) },
     { id: 'policy', label: 'Refunds & policy', k: ['refund', 'cancel', 'revision', 'change', 'policy', 'terms', 'rules', 'tos', 'guarantee'],

@@ -138,7 +138,7 @@ window.CONFIG = {
     { key:"twitter",    name:"X (Twitter)", sub:"@Ahbangkun",                            icon:"twitter",        c:"var(--sky)" },
     { key:"discord",    name:"Discord",    sub:"ahbangkun · open profile",               icon:"message-circle", c:"var(--sky)" },
     { key:"sketchfab",  name:"Sketchfab",  sub:"82 3D models · most free to download",  icon:"box",            c:"var(--mint)" },
-    { key:"commission", name:"Commissions",sub:"Prices · Sociabuzz",        icon:"sparkles",       c:"var(--peach)" },
+    { key:"commission", name:"Commissions",sub:"Prices · PayPal · Sociabuzz",        icon:"sparkles",       c:"var(--peach)" },
     { key:"webtoonProfile", name:"WEBTOON", sub:"3 Canvas series",                         icon:"book-open",      c:"var(--mint)" },
     { key:"artstation", name:"ArtStation", sub:"Portfolio",                             icon:"palette",        c:"var(--lav)" }
   ],
@@ -188,7 +188,7 @@ window.CONFIG = {
   tools: ["Blender", "Sketchfab", "WEBTOON Canvas", "TikTok", "YouTube", "X"],
 
   // PayPal buttons: off for now (payments go through Sociabuzz). Set to true to bring them back.
-  paypal: false,
+  paypal: true,
 
   // Background music playlist (free BGM from DOVA-SYNDROME / OpenTracks, stored scrambled), most popular first
   music: [
