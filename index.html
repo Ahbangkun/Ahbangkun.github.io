@@ -552,6 +552,7 @@ body.is-comm-closed .cm-status i{background:#e0708f;box-shadow:0 0 0 4px rgba(22
 .cm-sbz:hover{background:rgba(205,235,223,.85)}
 .cm-tng{background:rgba(31,79,168,.07)}
 .cm-tng .tng-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1f4fa8;margin-right:6px;vertical-align:1px}
+body.is-comm-closed #pay .cm-sbz{opacity:.45;filter:grayscale(1);pointer-events:none;cursor:default}
 .cm-sbz b{color:var(--ink)}
 .cm-closed{display:none;margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--pink);font-size:12.5px}
 body.is-comm-closed .cm-closed{display:block}
@@ -1657,7 +1658,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
     $$('.js-shopword').forEach(e => e.textContent = open ? 'OPEN' : 'CLOSED');
     $$('.js-shopjp').forEach(e => e.textContent = open ? '営業中' : '準備中');
     $$('.js-shopline').forEach(e => e.textContent = open ? 'Commissions are open' : 'Commissions are closed for now');
-    document.body.classList.toggle('is-comm-closed', !open); try { window.__cmUpdate && window.__cmUpdate(); } catch (e) {}
+    document.body.classList.toggle('is-comm-closed', !open); document.querySelectorAll('#pay .cm-sbz').forEach(x => { x.setAttribute('aria-disabled', String(!open)); if (x.tagName === 'A') x.tabIndex = open ? 0 : -1; }); try { window.__cmUpdate && window.__cmUpdate(); } catch (e) {}
     $$('.js-shopfact').forEach(e => { e.textContent = open ? 'Open' : 'Closed for now'; e.style.color = open ? 'var(--mint-d)' : 'var(--pink-d)'; });
     try { addTips(); } catch (e) {}
   };
