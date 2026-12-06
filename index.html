@@ -835,6 +835,10 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 .idwrap .shop-sign .sign3d canvas{width:100%!important;height:100%!important;display:block}
 .idwrap .shop-sign:has(.sign3d.webgl){animation:none}
 .idwrap .shop-sign:has(.sign3d.webgl) .strings,.idwrap .shop-sign:has(.sign3d.webgl) .board{visibility:hidden}
+
+/* page transition veil (shader adapted from HyperFrames by HeyGen, Apache 2.0) */
+#veil{position:fixed;inset:0;width:100vw;height:100vh;z-index:55;pointer-events:none;opacity:0;visibility:hidden}
+#veil.on{opacity:1;visibility:visible}
 /* ===== Phone-friendly layout ===== */
 :root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 @supports (height:100dvh){
@@ -886,6 +890,64 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 </style>
 </head>
 <body>
+<canvas id="veil" aria-hidden="true"></canvas>
+<script>
+/* Page transition: a pastel "domain-warp" veil.
+   The noise and domain-warp shader are adapted from HyperFrames by HeyGen
+   (github.com/heygen-com/hyperframes, packages/shader-transitions), Apache License 2.0. */
+(() => {
+  const cv = document.getElementById('veil');
+  let gl = null; try { gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false }); } catch (e) {}
+  if (!gl) return;
+  const V = 'attribute vec2 a_pos;varying vec2 v_uv;void main(){v_uv=a_pos*.5+.5;v_uv.y=1.-v_uv.y;gl_Position=vec4(a_pos,0,1);}';
+  const F = 'precision mediump float;varying vec2 v_uv;uniform float u_progress,u_time;uniform vec2 u_res;' +
+    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
+    'float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);' +
+    'return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}' +
+    'float fbm(vec2 p){float v=0.,a=.5;mat2 R=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){v+=a*vnoise(p);p=R*p*2.02;a*=.5;}return v;}' +
+    'void main(){vec2 uv=v_uv*vec2(u_res.x/u_res.y,1.)*.9+u_time*.05;' +
+    'vec2 q=vec2(fbm(uv*3.),fbm(uv*3.+vec2(5.2,1.3)));' +
+    'vec2 r=vec2(fbm(uv*3.+q*4.+vec2(1.7,9.2)),fbm(uv*3.+q*4.+vec2(8.3,2.8)));' +
+    'float n=fbm(uv*3.+r*2.);n=clamp((n-.3)*2.5,0.,1.);' +
+    'float p=u_progress*1.2-.1;' +
+    'float cover=1.-smoothstep(p-.07,p+.07,n);' +
+    'float ed=abs(n-p);float em=smoothstep(.09,0.,ed)*step(.001,u_progress)*(1.-step(.999,u_progress));' +
+    'vec3 base=mix(vec3(.851,.816,.965),vec3(.976,.827,.875),clamp(v_uv.x*.8+q.x*.4,0.,1.));' +
+    'base=mix(base,vec3(1.,.886,.8),smoothstep(.55,1.,v_uv.y)*.5);' +
+    'vec3 glow=mix(vec3(.5,.435,.788),vec3(1.,.988,.976),smoothstep(0.,.06,ed));' +
+    'float a=clamp(cover+em,0.,1.);vec3 c=mix(base,glow,em*.9);' +
+    'gl_FragColor=vec4(c*a,a);}';
+  const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+  const vs = sh(gl.VERTEX_SHADER, V), fs = sh(gl.FRAGMENT_SHADER, F); if (!vs || !fs) return;
+  const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'a_pos'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uP = gl.getUniformLocation(pr, 'u_progress'), uT = gl.getUniformLocation(pr, 'u_time'), uR = gl.getUniformLocation(pr, 'u_res');
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5) * .6; cv.width = Math.max(1, innerWidth * d | 0); cv.height = Math.max(1, innerHeight * d | 0); gl.viewport(0, 0, cv.width, cv.height); };
+  const draw = (p, t) => { gl.uniform1f(uP, p); gl.uniform1f(uT, t); gl.uniform2f(uR, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  let busy = false;
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  window.__ahbVeil = swap => {
+    if (busy) { swap(); return true; }
+    busy = true; size(); cv.classList.add('on');
+    const IN = 380, HOLD = 60, OUT = 460, t0 = performance.now(), seed = Math.random() * 50;
+    let swapped = false;
+    const step = now => {
+      const t = now - t0; let p;
+      if (t < IN) p = ease(t / IN);
+      else { if (!swapped) { swapped = true; try { swap(); } catch (e) {} } p = t < IN + HOLD ? 1 : 1 - ease(Math.min(1, (t - IN - HOLD) / OUT)); }
+      draw(p, seed + t / 1000);
+      if (t < IN + HOLD + OUT) requestAnimationFrame(step); else { cv.classList.remove('on'); draw(0, 0); busy = false; }
+    };
+    requestAnimationFrame(step);
+    return true;
+  };
+})();
+</script>
+
 
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="wash" aria-hidden="true"></div>
@@ -1267,7 +1329,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
         </form>
       </div>
     </div>
-    <footer class="fine"><b>✓ Official website of @ahbangkun.</b> This site only links to my real accounts, and I will never ask for your password or login details. · © <span id="year"></span> Ahbangkun · Illustrations: <a href="https://www.irasutoya.com/" target="_blank" rel="noopener">いらすとや</a> · Fan-made models of characters and props belong to their respective franchises. Music: <span id="musicCredits"></span> (<a href="https://opentracks.com/" target="_blank" rel="noopener">DOVA-SYNDROME / OpenTracks</a>).</footer>
+    <footer class="fine"><b>✓ Official website of @ahbangkun.</b> This site only links to my real accounts, and I will never ask for your password or login details. · © <span id="year"></span> Ahbangkun · Page transition shader adapted from <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a> by HeyGen (Apache 2.0) · Illustrations: <a href="https://www.irasutoya.com/" target="_blank" rel="noopener">いらすとや</a> · Fan-made models of characters and props belong to their respective franchises. Music: <span id="musicCredits"></span> (<a href="https://opentracks.com/" target="_blank" rel="noopener">DOVA-SYNDROME / OpenTracks</a>).</footer>
   </div>
 </section>
 </main>
@@ -1576,6 +1638,8 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
   let idx = 0, lock = 0;
   const go = i => {
     i = Math.max(0, Math.min(N - 1, i));
+    const motionOk = !reduced && (!window.__ahbMotion || window.__ahbMotion());
+    if (motionOk && i !== idx && window.__ahbVeil && window.__ahbVeil(() => pager.scrollTo({ left: i * pager.clientWidth, behavior: 'instant' }))) return;
     pager.scrollTo({ left: i * pager.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
   };
   const update = () => {
