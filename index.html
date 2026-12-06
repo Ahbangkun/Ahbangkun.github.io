@@ -831,7 +831,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 @media (prefers-reduced-motion:reduce){.cm-sign-css{animation:none}}
 
 /* Home: the hanging shop sign becomes the same 3D sign once WebGL is ready */
-.idwrap .shop-sign .sign3d{position:absolute;left:50%;top:-16px;width:190px;height:190px;margin-left:-95px;cursor:grab;touch-action:pan-y}
+.idwrap .shop-sign .sign3d{position:absolute;left:50%;top:-16px;width:170px;height:170px;margin-left:-85px;cursor:grab;touch-action:pan-y}
 .idwrap .shop-sign .sign3d canvas{width:100%!important;height:100%!important;display:block}
 .idwrap .shop-sign:has(.sign3d.webgl){animation:none}
 .idwrap .shop-sign:has(.sign3d.webgl) .strings,.idwrap .shop-sign:has(.sign3d.webgl) .board{visibility:hidden}
@@ -884,6 +884,11 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 @keyframes henshinWave{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.75)}}
 @keyframes henshinGlow{0%{box-shadow:0 0 0 0 rgba(226,69,111,0)}25%{box-shadow:0 0 46px 8px rgba(226,69,111,.45)}100%{box-shadow:0 0 0 0 rgba(226,69,111,0)}}
 @media (prefers-reduced-motion:reduce){.idcard .ring.henshin,.idcard .ring.henshin::before,.idcard .ring.henshin::after{animation:none}}
+
+/* keep the hanging OPEN/CLOSED sign clear of the 3D logo: it hangs above the card's top-right corner */
+.idwrap .shop-sign:has(.sign3d.webgl){top:-132px;right:6px}
+.idwrap{margin-top:110px}
+@media (max-width:720px){.idwrap .shop-sign:has(.sign3d.webgl){top:-122px;right:0}.idwrap{margin-top:112px}}
 /* ===== Phone-friendly layout ===== */
 :root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 @supports (height:100dvh){
