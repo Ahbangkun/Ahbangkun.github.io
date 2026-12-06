@@ -187,6 +187,12 @@ window.CONFIG = {
   ],
   tools: ["Blender", "Sketchfab", "WEBTOON Canvas", "TikTok", "YouTube", "X"],
 
+  // 3D models people can spin and view in AR on the 3D page (model-viewer). Add your own .glb exports from Blender
+  // to the models/ folder and list them here: { src:"models/name.glb", title:"…", desc:"…" }
+  arModels: [
+    { src: "models/ahbangkun-logo.glb", title: "A∀ logo", desc: "My logo as a 3D object. Drag to spin it, pinch or scroll to zoom. On a phone, tap View in your room to put it on your desk with AR." }
+  ],
+
   // PayPal buttons: off for now (payments go through Sociabuzz). Set to true to bring them back.
   paypal: true,
 

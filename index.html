@@ -839,6 +839,30 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 /* page transition veil (shader adapted from HyperFrames by HeyGen, Apache 2.0) */
 #veil{position:fixed;inset:0;width:100vw;height:100vh;z-index:55;pointer-events:none;opacity:0;visibility:hidden}
 #veil.on{opacity:1;visibility:visible}
+
+/* ===== open-source add-ons: Splitting.js titles, PhotoSwipe, confetti ===== */
+.split-me.splitting .char{display:inline-block;opacity:0;transform:translateY(.55em) rotate(6deg);transition:opacity .45s ease calc(var(--char-index)*28ms + .1s),transform .6s cubic-bezier(.2,.9,.3,1.35) calc(var(--char-index)*28ms + .1s)}
+.page.seen .split-me.splitting .char{opacity:1;transform:none}
+.split-me.splitting .whitespace{display:inline}
+@media (prefers-reduced-motion:reduce){.split-me.splitting .char{transition:none;opacity:1;transform:none}}
+.pswp{--pswp-bg:#2b2636}
+.pswp__ahb-cap{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(255,252,249,.9);color:#3b3548;font-size:13px;font-weight:600;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+.pswp__ahb-cap a{color:#7f6fc9}
+.reader .strip img{cursor:zoom-in}
+
+/* model-viewer card (3D + AR) */
+.ar-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:center;margin-top:18px;padding:16px}
+.ar-stage{position:relative;height:340px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#fffcf9 0%,#f3eefc 55%,#f9e3ea 100%)}
+.ar-stage model-viewer{width:100%;height:100%;--poster-color:transparent;--progress-bar-color:#7f6fc9}
+.ar-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.ar-btn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#3b3548;color:#fff;font-weight:700;font-size:13px;box-shadow:0 10px 22px -10px rgba(59,53,72,.6)}
+.ar-info h3{margin:8px 0 6px}
+.ar-info p{color:var(--ink-2);font-size:14px;margin:0 0 10px}
+.ar-picks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.ar-picks button{padding:7px 12px;border-radius:999px;background:rgba(59,53,72,.06);font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.ar-picks button.on{background:#3b3548;color:#fff}
+.ar-hint{font-size:12px!important;color:var(--muted)!important}
+@media (max-width:720px){.ar-card{grid-template-columns:1fr}.ar-stage{height:300px}}
 /* ===== Phone-friendly layout ===== */
 :root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 @supports (height:100dvh){
@@ -1013,7 +1037,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
   <div class="page-inner home">
     <div>
       <div class="eyebrow reveal">3D Artist · Sarawak, Malaysia <span class="official-tag" title="This is the official website of @ahbangkun">✓ Official site</span></div>
-      <h1 class="reveal">Ahbangkun<span class="sub">Blender 3D Artist &amp; <em>Digital Creator</em></span></h1>
+      <h1 class="reveal"><span class="split-me">Ahbangkun</span><span class="sub">Blender 3D Artist &amp; <em>Digital Creator</em></span></h1>
       <p class="bio reveal">Tokusatsu and anime 3D models made in Blender: transformation belts, devices, weapons and characters from Kamen Rider, Ultraman and Super Sentai. Shared on TikTok, YouTube and Sketchfab, with low-poly 3D commissions by request.</p>
       <div class="stats reveal">
         <div class="stat"><b>65.8K</b><span>TikTok followers</span></div>
@@ -1054,7 +1078,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 <section class="page" id="profile" aria-label="Profile">
   <div class="page-inner">
     <div class="eyebrow reveal">02 · About</div>
-    <h2 class="title reveal">About</h2>
+    <h2 class="title reveal split-me">About</h2>
     <img class="ira reveal" src="ira/about.webp?v=2" alt="" loading="lazy" />
     <div class="profile">
       <article class="card about reveal">
@@ -1100,7 +1124,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 <section class="page" id="models" aria-label="3D models">
   <div class="page-inner">
     <div class="eyebrow reveal">03 · Sketchfab</div>
-    <h2 class="title reveal">3D Models</h2>
+    <h2 class="title reveal split-me">3D Models</h2>
     <img class="ira reveal" src="ira/models.webp?v=2" alt="" loading="lazy" />
     <div class="models-wrap reveal">
       <article class="card viewer">
@@ -1126,6 +1150,16 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
         <ul id="modelList"></ul>
       </article>
     </div>
+    <article class="card ar-card reveal" id="arCard" hidden>
+      <div class="ar-stage" id="arStage"><span class="ar-loading">Loading 3D…</span></div>
+      <div class="ar-info">
+        <span class="pill">3D · AR</span>
+        <h3 id="arTitle">View it in your room</h3>
+        <p id="arDesc">Drag to spin it, pinch or scroll to zoom. On a phone, tap <b>View in your room</b> to place it on your desk with AR.</p>
+        <div class="ar-picks" id="arPicks"></div>
+        <p class="ar-hint" id="arHint">Open this page on your phone to try AR.</p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -1133,7 +1167,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 <section class="page" id="tiktok" aria-label="TikTok">
   <div class="page-inner">
     <div class="eyebrow reveal">04 · TikTok</div>
-    <h2 class="title reveal">Most-watched on TikTok</h2>
+    <h2 class="title reveal split-me">Most-watched on TikTok</h2>
     <div class="clips reveal" id="clips"></div>
     <div class="under reveal">
       <span class="fine">Tap a video to play it here.</span>
@@ -1147,7 +1181,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 <section class="page" id="webtoon" aria-label="WEBTOON series">
   <div class="page-inner">
     <div class="eyebrow reveal">05 · Comics</div>
-    <h2 class="title reveal">WEBTOON Series</h2>
+    <h2 class="title reveal split-me">WEBTOON Series</h2>
     <img class="ira reveal" src="ira/webtoon.webp?v=2" alt="" loading="lazy" />
     <div class="series reveal" id="series"></div>
     <div class="under reveal">
@@ -1161,7 +1195,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 <section class="page" id="art" aria-label="Drawings and animation">
   <div class="page-inner">
     <div class="eyebrow reveal">06 · Illustration</div>
-    <h2 class="title reveal">Drawings &amp; Animation</h2>
+    <h2 class="title reveal split-me">Drawings &amp; Animation</h2>
     <div class="art-wrap reveal">
       <div class="art-grid" id="artGrid"></div>
       <div class="anim">
@@ -1181,7 +1215,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 <section class="page" id="videos" aria-label="Videos">
   <div class="page-inner">
     <div class="eyebrow reveal">07 · YouTube &amp; Instagram</div>
-    <h2 class="title reveal">Videos</h2>
+    <h2 class="title reveal split-me">Videos</h2>
     <img class="ira reveal" src="ira/videos.webp?v=2" alt="" loading="lazy" />
     <div class="vtabs reveal" id="vtabs" role="tablist">
       <button class="vt on" data-cat="gaming" role="tab"><i data-lucide="gamepad-2"></i>Gaming</button>
@@ -1201,7 +1235,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 <section class="page" id="skills" aria-label="Skills">
   <div class="page-inner">
     <div class="eyebrow reveal">08 · Skills</div>
-    <h2 class="title reveal">Skills &amp; Tools</h2>
+    <h2 class="title reveal split-me">Skills &amp; Tools</h2>
     <img class="ira reveal" src="ira/skills.webp?v=2" alt="" loading="lazy" />
     <div class="skills reveal" id="skillGrid"></div>
     <div class="pills tools reveal" id="tools"></div>
@@ -1212,7 +1246,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 <section class="page" id="commissions" aria-label="Commissions">
   <div class="page-inner cm">
     <div class="eyebrow reveal">09 · Commissions</div>
-    <h2 class="title reveal">Commissions</h2>
+    <h2 class="title reveal split-me">Commissions</h2>
     <div class="cm-sign" id="cmSign" title="Tap or drag the sign" aria-hidden="true">
       <div class="cm-sign-css"><i class="hook"></i><i class="str l"></i><i class="str r"></i><b class="board"><span class="w w-open">OPEN</span><span class="w w-closed">CLOSED</span><small class="s-open">commissions</small><small class="s-closed">back soon</small></b></div>
     </div>
@@ -1305,7 +1339,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 <section class="page" id="contact" aria-label="Contact">
   <div class="page-inner">
     <div class="eyebrow reveal">10 · Contact</div>
-    <h2 class="title reveal">Get in touch</h2>
+    <h2 class="title reveal split-me">Get in touch</h2>
     <img class="ira reveal" src="ira/contact.webp?v=2" alt="" loading="lazy" />
     <div class="contact">
       <div class="socials reveal" id="socials"></div>
@@ -1398,7 +1432,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 <!-- ================================================================
      CONTENT CONFIG: edit everything here
 ================================================================ -->
-<script src="data.js?v=3b17a50e"></script>
+<script src="data.js?v=2ac1514a"></script>
 
 <!-- ================================================================
      UI SCRIPT
@@ -1456,6 +1490,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
   const tw = (id, size) => 'https://pbs.twimg.com/media/' + id.replace(/name=\w+/, 'name=' + size);
   const ART = [...C.drawings.map(d => ({ ...d, from: 'X', small: tw(d.img, 'small'), big: tw(d.img, 'large') })),
                ...(C.igDrawings || []).map(d => ({ ...d, from: 'IG', small: d.file, big: d.file }))];
+  window.__ahbArt = ART;
   $('#artGrid').innerHTML = ART.map((d, i) =>
     `<button class="art-item" data-i="${i}" aria-label="Open drawing from ${esc(d.date)}"><img src="${esc(d.small)}" alt="Drawing by Ahbangkun, ${esc(d.date)}" loading="lazy"><span class="from">${d.from}</span></button>`).join('');
   $('#animList').innerHTML = C.animations.map(v =>
@@ -1467,6 +1502,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
     $('#lbCap').innerHTML = `${esc(d.date)} · <a href="${esc(d.url)}" target="_blank" rel="noopener">view on ${d.from === 'IG' ? 'Instagram' : 'X'}</a>`;
     lb.classList.add('open'); $('#lbClose').focus();
   };
+  window.__ahbShowArt = showArt;
   const closeArt = () => lb.classList.remove('open');
   $('#artGrid').addEventListener('click', e => { const b = e.target.closest('.art-item'); if (b) showArt(+b.dataset.i); });
   $('#lbPrev').addEventListener('click', () => showArt(lbi - 1));
@@ -2961,6 +2997,94 @@ for (const [id, link] of [['cmSign', null], ['homeSign', '.idwrap .shop-sign']])
   const el = document.getElementById(id); if (!el) continue;
   const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); mount(el, link && document.querySelector(link)); } }, { rootMargin: '200px' });
   io.observe(el);
+}
+</script>
+
+<script>
+/* Open-source add-ons, loaded from jsDelivr only when needed:
+   Splitting.js (MIT), canvas-confetti (ISC), PhotoSwipe (MIT). */
+(() => {
+  const $ = (q, r = document) => r.querySelector(q);
+  const css = href => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l); };
+  const js = src => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1) Splitting.js: page titles come in letter by letter
+  js('https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js').then(() => {
+    try { window.Splitting({ target: '.split-me', by: 'chars' }); } catch (e) {}
+  }).catch(() => {});
+
+  // 2) canvas-confetti: pastel bursts
+  const PASTEL = ['#d9d0f6', '#f9d3df', '#ffe2cc', '#cdebdf', '#d3e6f6', '#c9708f', '#7f6fc9'];
+  let confP = null;
+  const confetti = opts => { if (reduced) return; (confP = confP || js('https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js')).then(() => window.confetti && window.confetti(Object.assign({ colors: PASTEL, disableForReducedMotion: true, zIndex: 80 }, opts))).catch(() => {}); };
+  window.__ahbConfetti = confetti;
+  const heart = $('#heartBtn');
+  if (heart) heart.addEventListener('click', () => { const r = heart.getBoundingClientRect(); confetti({ particleCount: 26, spread: 55, startVelocity: 28, gravity: .9, scalar: .8, ticks: 120, shapes: ['circle'], origin: { x: (r.left + r.width / 2) / innerWidth, y: r.top / innerHeight } }); });
+  // a celebration on the Commissions page while commissions are OPEN (once per visit)
+  addEventListener('ahb-page', e => {
+    const pg = document.querySelectorAll('.page')[e.detail];
+    if (!pg || pg.id !== 'commissions' || document.body.classList.contains('is-comm-closed')) return;
+    try { if (sessionStorage.getItem('ahb-open-confetti')) return; sessionStorage.setItem('ahb-open-confetti', '1'); } catch (_) {}
+    setTimeout(() => { confetti({ particleCount: 90, spread: 80, origin: { x: .25, y: .3 } }); confetti({ particleCount: 90, spread: 80, origin: { x: .75, y: .3 } }); }, 500);
+  });
+
+  // 3) PhotoSwipe: full-screen, pinch-zoom viewer for drawings and WEBTOON pages
+  let pswpP = null;
+  const getPswp = () => pswpP = pswpP || (css('https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css'), import('https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js').then(m => m.default));
+  const open = (PhotoSwipe, items, index, caption) => {
+    const p = new PhotoSwipe({ dataSource: items, index, bgOpacity: .94, showHideAnimationType: 'fade', wheelToZoom: true, padding: { top: 30, bottom: 60, left: 10, right: 10 } });
+    if (caption) p.on('uiRegister', () => p.ui.registerElement({ name: 'ahb-cap', appendTo: 'root', onInit: (el, ps) => { el.className = 'pswp__ahb-cap'; const set = () => { el.innerHTML = caption(ps.currIndex); }; ps.on('change', set); set(); } }));
+    p.init();
+  };
+  const dims = (img, max = 2000) => { const w = img && img.naturalWidth || 1200, h = img && img.naturalHeight || 1200; const k = max / Math.max(w, h); return { width: Math.round(w * k), height: Math.round(h * k) }; };
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const grid = $('#artGrid');
+  if (grid) grid.addEventListener('click', e => {
+    const b = e.target.closest('.art-item'); if (!b || !window.__ahbArt) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    const ART = window.__ahbArt, imgs = grid.querySelectorAll('.art-item img');
+    getPswp().then(P => open(P, ART.map((d, i) => Object.assign({ src: d.big, msrc: d.small, alt: 'Drawing by Ahbangkun, ' + d.date }, dims(imgs[i]))), +b.dataset.i,
+      i => `${esc(ART[i].date)} · <a href="${esc(ART[i].url)}" target="_blank" rel="noopener">view on ${ART[i].from === 'IG' ? 'Instagram' : 'X'}</a>`))
+      .catch(() => { b.dispatchEvent(new CustomEvent('ahb-fallback', { bubbles: true })); window.__ahbShowArt && window.__ahbShowArt(+b.dataset.i); });
+  }, true);
+  document.addEventListener('click', e => {
+    const im = e.target.closest && e.target.closest('#reader img'); if (!im || !im.naturalWidth) return;
+    const all = [...im.parentElement.querySelectorAll('img')].filter(x => x.naturalWidth);
+    getPswp().then(P => open(P, all.map(x => Object.assign({ src: x.currentSrc || x.src, alt: x.alt }, dims(x, x.naturalWidth * 2))), all.indexOf(im), i => `Page ${i + 1} of ${all.length}`)).catch(() => {});
+  });
+})();
+</script>
+
+<script type="module">
+/* model-viewer (Google, Apache 2.0): spin models in 3D and place them in your room with AR. Loads only when the 3D page is near. */
+const C = window.CONFIG || {};
+const list = (C.arModels || []).filter(m => m && m.src);
+const card = document.getElementById('arCard');
+if (list.length && card) {
+  card.hidden = false;
+  const stage = document.getElementById('arStage'), picks = document.getElementById('arPicks');
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let mv = null, cur = 0;
+  const show = i => {
+    cur = i; const m = list[i];
+    document.getElementById('arTitle').textContent = m.title || 'View it in your room';
+    if (m.desc) document.getElementById('arDesc').textContent = m.desc;
+    picks.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
+    if (mv) { mv.src = m.src; mv.alt = m.title || '3D model by Ahbangkun'; }
+  };
+  if (list.length > 1) { picks.innerHTML = list.map((m, i) => `<button data-i="${i}">${esc(m.title || 'Model ' + (i + 1))}</button>`).join(''); picks.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); }); }
+  const boot = async () => {
+    try { await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js'); } catch (e) { stage.querySelector('.ar-loading').textContent = '3D viewer could not load right now.'; return; }
+    mv = document.createElement('model-viewer');
+    for (const [k, v] of Object.entries({ 'camera-controls': '', 'auto-rotate': '', 'auto-rotate-delay': '800', 'rotation-per-second': '24deg', 'interaction-prompt': 'auto', 'shadow-intensity': '0.9', 'shadow-softness': '0.9', 'exposure': '1.05', 'environment-image': 'neutral', 'ar': '', 'ar-modes': 'webxr scene-viewer quick-look', 'ar-placement': 'floor', 'touch-action': 'pan-y', 'camera-orbit': '20deg 80deg auto', 'loading': 'eager' })) mv.setAttribute(k, v);
+    mv.innerHTML = '<button slot="ar-button" class="ar-btn">📱 View in your room</button>';
+    stage.querySelector('.ar-loading').remove(); stage.appendChild(mv);
+    mv.addEventListener('load', () => { document.getElementById('arHint').hidden = !!mv.canActivateAR; });
+    show(cur);
+  };
+  show(0);
+  new IntersectionObserver((es, io) => { if (es.some(x => x.isIntersecting)) { io.disconnect(); boot(); } }, { rootMargin: '300px' }).observe(card);
 }
 </script>
 </body>
