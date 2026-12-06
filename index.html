@@ -915,6 +915,14 @@ footer.fine p{margin:0}
 footer.fine .credits{margin-top:6px}
 footer.fine .credits summary{cursor:pointer;display:inline;font-weight:700;color:var(--ink-2)}
 footer.fine .credits p{margin-top:6px}
+
+/* ===== Navigation cleanup: one control per job ===== */
+#musicBtn{display:none!important}              /* play / pause lives in the Music player */
+#motionBtn .lbl{display:none!important}        /* icon only, tooltip explains it */
+@media (min-width:721px){
+  .controls .dots,.controls .counter{display:none!important}   /* desktop: top tabs + back/next arrows */
+  .controls{gap:10px}
+}
 /* ===== Phone-friendly layout ===== */
 :root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 @supports (height:100dvh){
@@ -1049,7 +1057,7 @@ footer.fine .credits p{margin-top:6px}
   </nav>
   <div class="hdr-btns">
     <span class="clock" id="clock" aria-hidden="true"></span>
-    <button class="motion-btn" id="jbBtn" title="Choose a song" aria-label="Open the song picker" aria-haspopup="dialog"><i data-lucide="list-music"></i><span class="eqmini" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Songs</span></button>
+    <button class="motion-btn" id="jbBtn" title="Music: play, pause or pick a song" aria-label="Music: open the music player" aria-haspopup="dialog"><i data-lucide="list-music"></i><span class="eqmini" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Music</span></button>
     <button class="motion-btn" id="musicBtn" title="Play or pause background music" aria-pressed="false"><span id="musicIco"></span><span class="lbl" id="musicLbl"></span></button>
     <button class="motion-btn" id="motionBtn" title="Turn background animation on or off"><span id="motionIco"></span><span class="lbl" id="motionLbl"></span></button>
   </div>
