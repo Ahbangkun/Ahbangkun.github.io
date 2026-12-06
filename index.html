@@ -865,12 +865,12 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 @media (max-width:720px){.ar-card{grid-template-columns:1fr}.ar-stage{height:300px}}
 
 /* ===== Stunning pass: tokusatsu title type + live 3D logo with a henshin moment ===== */
-.hero h1 .split-me,.page h2.title{font-family:'Dela Gothic One','Zen Maru Gothic',var(--font);font-weight:400;letter-spacing:.005em}
-.hero h1 .split-me{display:inline-block;line-height:1.02;background:linear-gradient(100deg,#3b3548 0%,#3b3548 55%,#7f6fc9 75%,#c9708f 92%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
-.hero h1 .split-me .char{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h1 .split-me.splitting{background:none}
-.hero h1 .split-me.splitting .char{background:linear-gradient(100deg,#3b3548,#3b3548 40%,#7f6fc9 70%,#c9708f);background-size:calc(var(--char-total)*100%) 100%;background-position:calc(var(--char-index)/(var(--char-total) - 1)*100%) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
-.page h2.title{font-size:clamp(30px,3.6vw,46px)}
+#home h1 .split-me,.page h2.title.split-me{font-family:'Dela Gothic One','Zen Maru Gothic',var(--font);font-weight:400!important;letter-spacing:.005em}
+#home h1 .split-me{display:inline-block;line-height:1.02;background:linear-gradient(100deg,#3b3548 0%,#3b3548 55%,#7f6fc9 75%,#c9708f 92%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+#home h1 .split-me .char{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent}
+#home h1 .split-me.splitting{background:none}
+#home h1 .split-me.splitting .char{background:linear-gradient(100deg,#3b3548,#3b3548 40%,#7f6fc9 70%,#c9708f);background-size:calc(var(--char-total)*100%) 100%;background-position:calc(var(--char-index)/(var(--char-total) - 1)*100%) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.page h2.title.split-me{font-size:clamp(30px,3.6vw,46px)}
 .idcard .ring{position:relative}
 .idcard .ring-3d{position:absolute;inset:8px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff 0%,#fbf8ff 60%,#f4eefc 100%);border:4px solid var(--paper);opacity:0;transition:opacity .6s ease;cursor:grab}
 .idcard .ring-3d:active{cursor:grabbing}
@@ -3117,8 +3117,12 @@ if (ring && slot) {
   const go = async () => {
     try { await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js'); } catch (e) { return; }
     const mv = document.createElement('model-viewer');
-    for (const [k, v] of Object.entries({ src: 'models/ahbangkun-logo.glb', alt: 'Ahbangkun A∀ logo in 3D', 'camera-controls': '', 'disable-zoom': '', 'disable-pan': '', 'interaction-prompt': 'none', 'auto-rotate': '', 'auto-rotate-delay': '0', 'rotation-per-second': '18deg', 'camera-orbit': '-25deg 82deg 92%', 'field-of-view': '24deg', 'environment-image': 'neutral', exposure: '1.1', 'shadow-intensity': '0', 'touch-action': 'pan-y', loading: 'eager' })) mv.setAttribute(k, v);
+    for (const [k, v] of Object.entries({ src: 'models/ahbangkun-logo.glb', alt: 'Ahbangkun A∀ logo in 3D', 'camera-controls': '', 'disable-zoom': '', 'disable-pan': '', 'interaction-prompt': 'none', 'camera-orbit': '-20deg 82deg 92%', 'field-of-view': '24deg', 'environment-image': 'neutral', exposure: '1.1', 'shadow-intensity': '0', 'touch-action': 'pan-y', loading: 'eager' })) mv.setAttribute(k, v);
     slot.appendChild(mv);
+    // sway gently so the A∀ always faces the viewer; pause while someone drags it
+    let held = 0, t0 = performance.now();
+    mv.addEventListener('camera-change', e => { if (e.detail && e.detail.source === 'user-interaction') held = performance.now() + 2500; });
+    if (!reduced) { const sway = now => { if (now > held && !document.hidden) { const t = (now - t0) / 1000; mv.cameraOrbit = `${(Math.sin(t * 0.6) * 32).toFixed(2)}deg ${(80 + Math.sin(t * 0.4) * 4).toFixed(2)}deg 92%`; } requestAnimationFrame(sway); }; requestAnimationFrame(sway); }
     mv.addEventListener('load', () => {
       ring.classList.add('is-3d');
       let first = true; try { first = !sessionStorage.getItem('ahb-henshin'); sessionStorage.setItem('ahb-henshin', '1'); } catch (_) {}
