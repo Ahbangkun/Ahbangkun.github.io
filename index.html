@@ -1159,11 +1159,7 @@ footer.fine .credits p{margin-top:6px}
           <ul>
             <li><span>Home base</span><span>Sarawak, Malaysia</span></li>
             <li><span>Main tool</span><span>Blender</span></li>
-            <li><span>TikTok</span><span>65.8K followers · 1.7M likes</span></li>
-            <li><span>Sketchfab</span><span><span class="js-modelcount">82</span> models</span></li>
-            <li><span>Commissions</span><span class="js-shopfact" style="color:var(--mint-d)">Open · DM me</span></li>
             <li><span>WEBTOON Canvas</span><span>3 series</span></li>
-            <li><span>Learning</span><span>日本語 (beginner)</span></li>
           </ul>
         </article>
         <article class="card reveal">
@@ -1390,10 +1386,7 @@ footer.fine .credits p{margin-top:6px}
       <div class="socials reveal" id="socials"></div>
       <div class="reveal">
         <article class="card dm" id="dmBox">
-          <div class="dm-head"><h3>Commissions</h3><a class="shop-sign small js-link" data-link="commission" target="_blank" rel="noopener" data-status="open" aria-label="Commissions: open">
-        <svg class="strings" viewBox="0 0 120 34" aria-hidden="true"><path d="M60 5 L14 33 M60 5 L106 33" /><circle cx="60" cy="5" r="4.5" /></svg>
-        <span class="board"><small>Commissions</small><b class="js-shopword">OPEN</b><em class="js-shopjp">営業中</em></span>
-      </a></div>
+          <div class="dm-head"><h3>Commissions</h3></div>
           <p><span class="js-shopline">Commissions are open</span>. Low-poly 3D models: see prices and pay with PayPal or Sociabuzz on the commission page. For questions, DM me on TikTok or Discord.</p>
           <div class="btns">
             <a class="btn dark js-link" data-link="tiktok" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>DM on TikTok</a>
@@ -1435,10 +1428,8 @@ footer.fine .credits p{margin-top:6px}
   <div class="live-panel" id="livePanel" hidden>
     <div class="live-head"><b><i class="live-dot"></i>Live</b><span id="liveAgo">just now</span><button class="live-x" id="liveX" aria-label="Close live panel">×</button></div>
     <div class="live-row" id="lvTime"><span class="lv-ic">🕒</span><div><b id="lvClock">--:--</b><small>Local time in Sarawak</small></div><span class="lv-wx" id="lvWx"></span></div>
-    <div class="live-row" id="lvComm"><span class="lv-ic">💼</span><div><b id="lvCommTxt">Checking…</b><small>Commissions · updates from my TikTok bio</small></div></div>
     <a class="live-row live-new" id="lvLatest" target="_blank" rel="noopener" hidden><img id="lvThumb" alt="" /><div><b id="lvLatestName"></b><small id="lvLatestMeta">Newest on Sketchfab</small></div><span class="lv-go">↗</span></a>
-    <div class="live-row" id="lvVisits"><span class="lv-ic">👀</span><div><b><span id="lvVisitors">–</span> visitors · <span id="lvToday">–</span> today</b><small><span id="lvViews">–</span> total visits</small></div></div>
-    <div class="live-row" id="lvHere"><span class="lv-ic"><i class="here-dot"></i></span><div><b><span id="lvHereN">1</span> here right now</b><small>People on this site at the same moment as you</small></div></div>
+    <div class="live-row" id="lvVisits"><span class="lv-ic">👀</span><div><b><span id="lvVisitors">–</span> visitors · <span id="lvToday">–</span> today</b><small><span id="lvViews">–</span> total visits · <i class="here-dot"></i> <span id="lvHereN">1</span> here now</small></div></div>
     <div class="live-row lv-flags-row"><span class="lv-ic">🌏</span><div><b>Visitors from</b><div class="lv-flags" id="lvFlags"><small>Loading…</small></div></div></div>
     <div class="live-row" id="lvSky"><span class="lv-ic">🎨</span><div><b id="lvSkyTxt">Background follows Sarawak's sky</b><small>Rain, stars and storms appear when they happen here</small></div></div>
     <div class="live-row" id="lvDiscord" hidden><span class="lv-ic">🎮</span><div><b id="lvDiscordTxt"></b><small>Discord, right now</small></div></div>
@@ -1478,7 +1469,7 @@ footer.fine .credits p{margin-top:6px}
 <!-- ================================================================
      CONTENT CONFIG: edit everything here
 ================================================================ -->
-<script src="data.js?v=22bc29b3"></script>
+<script src="data.js?v=1aa07ff1"></script>
 
 <!-- ================================================================
      UI SCRIPT
@@ -2555,13 +2546,6 @@ start();
   const weather = () => fetch('https://api.open-meteo.com/v1/forecast?latitude=2.0&longitude=111.6&current=temperature_2m,weather_code,is_day&timezone=Asia%2FKuching')
     .then(r => r.json()).then(j => { const c = j.current; let ic = WX(c.weather_code); if (!c.is_day && ic === '☀️') ic = '🌙'; $('#lvWx').textContent = `${ic} ${Math.round(c.temperature_2m)}°C`; stamp(); window.__ahbWx = c; dispatchEvent(new CustomEvent('ahb-weather', { detail: c })); }).catch(() => {});
   weather(); setInterval(weather, 15 * 60e3);
-
-  // 3) Commission status (same file as the shop sign), every 2 min
-  const comm = () => fetch('status.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
-    const open = j.commissions === 'open'; $('#lvCommTxt').textContent = open ? 'Open, taking requests' : 'Closed for now';
-    $('#lvCommTxt').style.color = open ? 'var(--mint-d)' : 'var(--pink-d)'; stamp(); }).catch(() => {});
-  comm(); setInterval(comm, 2 * 60e3);
-  $('#lvComm').style.cursor = 'pointer'; $('#lvComm').addEventListener('click', () => { location.hash = '#commissions'; const t = document.querySelector('a.tab[href="#commissions"]'); t && t.click(); });
 
   // 4) Sketchfab: live model / follower counts + newest upload, every 5 min
   let sfUser = null;

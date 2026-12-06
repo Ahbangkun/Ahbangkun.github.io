@@ -132,12 +132,12 @@ window.CONFIG = {
   modelCount: 82,
 
   socials: [
-    { key:"tiktok",     name:"TikTok",     sub:"@ahbangkun · 65.8K followers",          icon:"music-2",        c:"var(--pink)" },
+    { key:"tiktok",     name:"TikTok",     sub:"@ahbangkun",                             icon:"music-2",        c:"var(--pink)" },
     { key:"youtube",    name:"YouTube",    sub:"@ahbangkun665 · 3D, art & gaming",       icon:"youtube",        c:"var(--peach)" },
     { key:"instagram",  name:"Instagram",  sub:"@ahbangkun · art, 3D & gaming clips",    icon:"instagram",      c:"var(--lav)" },
     { key:"twitter",    name:"X (Twitter)", sub:"@Ahbangkun",                            icon:"twitter",        c:"var(--sky)" },
     { key:"discord",    name:"Discord",    sub:"ahbangkun · open profile",               icon:"message-circle", c:"var(--sky)" },
-    { key:"sketchfab",  name:"Sketchfab",  sub:"82 3D models · most free to download",  icon:"box",            c:"var(--mint)" },
+    { key:"sketchfab",  name:"Sketchfab",  sub:"Most models free to download"         ,  icon:"box",            c:"var(--mint)" },
     { key:"commission", name:"Commissions",sub:"Prices · PayPal · Sociabuzz",        icon:"sparkles",       c:"var(--peach)" },
     { key:"webtoonProfile", name:"WEBTOON", sub:"3 Canvas series",                         icon:"book-open",      c:"var(--mint)" },
     { key:"artstation", name:"ArtStation", sub:"Portfolio",                             icon:"palette",        c:"var(--lav)" }
