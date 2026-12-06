@@ -900,6 +900,21 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 body.is-comm-closed .shop-sign b,.shop-sign b.closed{color:#a33a5e}
 .cm-sign-css .w{color:#245a47}
 body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
+
+/* folded details on the Commissions page */
+.cm-more{margin-top:14px}
+.cm-more summary,.cm-policy summary{cursor:pointer;list-style:none;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+.cm-more summary::-webkit-details-marker,.cm-policy summary::-webkit-details-marker{display:none}
+.cm-more summary::after,.cm-policy summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:auto;transition:transform .2s}
+.cm-more[open] summary::after,.cm-policy[open] summary::after{transform:rotate(225deg)}
+.cm-policy summary h3{margin:0}
+.cm-more .cm-list,.cm-policy .cm-list{margin-top:10px}
+.cm-grid.two{align-items:start}
+
+footer.fine p{margin:0}
+footer.fine .credits{margin-top:6px}
+footer.fine .credits summary{cursor:pointer;display:inline;font-weight:700;color:var(--ink-2)}
+footer.fine .credits p{margin-top:6px}
 /* ===== Phone-friendly layout ===== */
 :root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 @supports (height:100dvh){
@@ -1114,14 +1129,12 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
 <!-- ============================ 02 PROFILE ============================ -->
 <section class="page" id="profile" aria-label="Profile">
   <div class="page-inner">
-    <div class="eyebrow reveal">02 · About</div>
     <h2 class="title reveal split-me">About</h2>
     <img class="ira reveal" src="ira/about.webp?v=2" alt="" loading="lazy" />
     <div class="profile">
       <article class="card about reveal">
-        <p><b>Ahbangkun</b> is a 3D Blender artist from <b>Sarawak, Malaysia</b>. Most of the work is tokusatsu: transformation belts, devices, weapons and heroes from <b>Kamen Rider</b>, <b>Ultraman</b> and <b>Super Sentai</b>, plus anime and manga characters from series like <b>Gundam</b>, <b>One Piece</b>, <b>Kaiju No. 8</b>, <b>Kagurabachi</b> and <b>Ichi the Witch</b>.</p>
-        <p>On <b>TikTok</b> (65.8K followers, 1.7M likes) the most-watched video passes <b>1.1M views</b>. The 3D models live on <b>Sketchfab</b>, most of them free to download. Low-poly 3D commissions are taken through the commission page. Ahbangkun also makes comics, with three WEBTOON Canvas series: <b>“I'm a good guy.”</b>, <b>“Isekai Is Amazing!!”</b> and <b>“I Was Reincarnated As a Demon”</b>.</p>
-        <p>Loves 3D modeling, drawing, and 2D and 3D animation. On YouTube and Instagram you'll also find art and gaming videos, from PUBG montages to Valheim and Project Zomboid with friends. Also codes a little and is learning Japanese.</p>
+        <p><b>Ahbangkun</b> is a 3D Blender artist from <b>Sarawak, Malaysia</b>. Most of the work is tokusatsu: transformation belts, devices, weapons and heroes from <b>Kamen Rider</b>, <b>Ultraman</b> and <b>Super Sentai</b>, plus anime characters from Gundam, One Piece, Kaiju No. 8 and more.</p>
+        <p>Also draws, animates in 2D and 3D, and writes three <b>WEBTOON</b> comics. Off the clock: gaming videos with friends, a little coding, and learning Japanese.</p>
         <h3 class="h4"><i data-lucide="heart"></i>Fandoms</h3>
         <div class="pills">
           <span class="pill">Kamen Rider</span><span class="pill pink">Ultraman</span><span class="pill peach">Super Sentai</span>
@@ -1160,7 +1173,6 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
 <!-- ============================ 03 3D MODELS ============================ -->
 <section class="page" id="models" aria-label="3D models">
   <div class="page-inner">
-    <div class="eyebrow reveal">03 · Sketchfab</div>
     <h2 class="title reveal split-me">3D Models</h2>
     <img class="ira reveal" src="ira/models.webp?v=2" alt="" loading="lazy" />
     <div class="models-wrap reveal">
@@ -1192,7 +1204,7 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
       <div class="ar-info">
         <span class="pill">3D · AR</span>
         <h3 id="arTitle">View it in your room</h3>
-        <p id="arDesc">Drag to spin it, pinch or scroll to zoom. On a phone, tap <b>View in your room</b> to place it on your desk with AR.</p>
+        <p id="arDesc">Drag to spin it. On a phone, tap <b>View in your room</b> to see it in AR.</p>
         <div class="ar-picks" id="arPicks"></div>
         <p class="ar-hint" id="arHint">Open this page on your phone to try AR.</p>
       </div>
@@ -1203,7 +1215,6 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
 <!-- ============================ 04 TIKTOK ============================ -->
 <section class="page" id="tiktok" aria-label="TikTok">
   <div class="page-inner">
-    <div class="eyebrow reveal">04 · TikTok</div>
     <h2 class="title reveal split-me">Most-watched on TikTok</h2>
     <div class="clips reveal" id="clips"></div>
     <div class="under reveal">
@@ -1217,7 +1228,6 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
 <!-- ============================ 05 WORKS ============================ -->
 <section class="page" id="webtoon" aria-label="WEBTOON series">
   <div class="page-inner">
-    <div class="eyebrow reveal">05 · Comics</div>
     <h2 class="title reveal split-me">WEBTOON Series</h2>
     <img class="ira reveal" src="ira/webtoon.webp?v=2" alt="" loading="lazy" />
     <div class="series reveal" id="series"></div>
@@ -1231,7 +1241,6 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
 <!-- ============================ 06 ART ============================ -->
 <section class="page" id="art" aria-label="Drawings and animation">
   <div class="page-inner">
-    <div class="eyebrow reveal">06 · Illustration</div>
     <h2 class="title reveal split-me">Drawings &amp; Animation</h2>
     <div class="art-wrap reveal">
       <div class="art-grid" id="artGrid"></div>
@@ -1251,7 +1260,6 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
 <!-- ============================ 07 VIDEOS ============================ -->
 <section class="page" id="videos" aria-label="Videos">
   <div class="page-inner">
-    <div class="eyebrow reveal">07 · YouTube &amp; Instagram</div>
     <h2 class="title reveal split-me">Videos</h2>
     <img class="ira reveal" src="ira/videos.webp?v=2" alt="" loading="lazy" />
     <div class="vtabs reveal" id="vtabs" role="tablist">
@@ -1271,7 +1279,6 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
 <!-- ============================ 08 SKILLS ============================ -->
 <section class="page" id="skills" aria-label="Skills">
   <div class="page-inner">
-    <div class="eyebrow reveal">08 · Skills</div>
     <h2 class="title reveal split-me">Skills &amp; Tools</h2>
     <img class="ira reveal" src="ira/skills.webp?v=2" alt="" loading="lazy" />
     <div class="skills reveal" id="skillGrid"></div>
@@ -1282,7 +1289,6 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
 <!-- ============================ COMMISSIONS ============================ -->
 <section class="page" id="commissions" aria-label="Commissions">
   <div class="page-inner cm">
-    <div class="eyebrow reveal">09 · Commissions</div>
     <h2 class="title reveal split-me">Commissions</h2>
     <div class="cm-sign" id="cmSign" title="Tap or drag the sign" aria-hidden="true">
       <div class="cm-sign-css"><i class="hook"></i><i class="str l"></i><i class="str r"></i><b class="board"><span class="w w-open">OPEN</span><span class="w w-closed">CLOSED</span><small class="s-open">commissions</small><small class="s-closed">back soon</small></b></div>
@@ -1302,23 +1308,20 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
       <button class="card cm-tier" data-img="comm/sheet-props.jpg"><div class="im" data-bg="comm/sheet-props.jpg"></div>
         <div class="tx"><h3>Props</h3><p>Weapons, gadgets, accessories and items.</p><div class="cm-price" data-myr="10"></div></div></button>
     </div>
-    <p class="cm-note reveal">Starting prices. The final price depends on how complex the model is. Tap a card to see examples.</p>
+    <p class="cm-note reveal">Starting prices. The final price depends on complexity. Tap a card for examples.</p>
 
     <div class="cm-grid reveal">
       <article class="card cm-box">
-        <h3>Good to know</h3>
-        <ul class="cm-list">
-          <li>Clear references are required; front / side / back are recommended.</li>
-          <li>Major revisions may cost extra.</li>
-          <li>Rush orders may have an additional fee.</li>
-          <li>No rigging is included.</li>
-          <li>File formats: .BLEND, .FBX, .OBJ</li>
-        </ul>
-        <h3 style="margin-top:18px">How it works</h3>
+        <h3>How it works</h3>
         <ol class="cm-steps">
-          <li>Send your reference</li><li>Describe what you need</li><li>Receive a price estimate</li><li>Pay the 50% deposit</li>
-          <li>Modeling begins</li><li>Receive preview / progress updates</li><li>Complete the remaining payment</li><li>Receive your final 3D files</li>
+          <li>Send your references and what you need</li><li>Get a quote from me</li><li>Pay the 50% deposit, then I start and send previews</li><li>Pay the rest and get your files (.BLEND, .FBX, .OBJ)</li>
         </ol>
+        <details class="cm-more"><summary>Good to know</summary>
+        <ul class="cm-list">
+          <li>Clear references are required. Front, side and back views are best.</li>
+          <li>No rigging is included.</li>
+          <li>Major revisions and rush orders may cost extra.</li>
+        </ul></details>
       </article>
 
       <article class="card cm-box">
@@ -1332,7 +1335,7 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
         <label for="cmName">Your name / handle</label>
         <input id="cmName" placeholder="So I know who you are" />
         <div class="btns"><button class="btn dark" data-cmsend="tiktok">Copy &amp; open TikTok</button><button class="btn lav" data-cmsend="discord">Copy &amp; open Discord</button></div>
-        <p class="cm-fine">Your request is copied so you can paste it in a message to @ahbangkun. Nothing is sent or stored by this page.</p>
+        <p class="cm-fine">Your request is copied for you to paste in a message. Nothing is sent from this page.</p>
       </article>
 
       <article class="card cm-box" id="pay">
@@ -1346,27 +1349,25 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
         </div>
         <div class="btns"><a class="btn cm-pp off" id="cmPayDep" target="_blank" rel="noopener">Pay deposit</a><a class="btn cm-pp alt off" id="cmPayRem" target="_blank" rel="noopener">Pay remaining</a></div>
         <p class="cm-fine"><span id="cmPayNote"></span></p>
-        <a class="cm-sbz" href="https://sociabuzz.com/ahbangkun/tribe" target="_blank" rel="noopener"><b>Prefer Sociabuzz?</b> Send it as a Sociabuzz support (donation) and write which commission it's for. ↗</a>
-        <div class="cm-sbz cm-tng"><b><i class="tng-dot"></i>In Malaysia? Touch 'n Go eWallet</b> DM me on TikTok or Discord after I've quoted you and I'll send my Touch 'n Go QR.</div>
-        <p class="cm-closed">Commissions are closed, so payments are paused for now. If you already have a commission with me, message me on TikTok or Discord to pay.</p>
+        <a class="cm-sbz" href="https://sociabuzz.com/ahbangkun/tribe" target="_blank" rel="noopener"><b>Prefer Sociabuzz?</b> Send it as a support and note which commission it's for. ↗</a>
+        <div class="cm-sbz cm-tng"><b><i class="tng-dot"></i>In Malaysia? Touch 'n Go</b> DM me after your quote and I'll send the QR.</div>
+        <p class="cm-closed">Commissions are closed, so payments are paused. Already have a commission with me? Message me on TikTok or Discord.</p>
       </article>
     </div>
 
     <div class="cm-grid two reveal">
-      <article class="card cm-box"><h3>Payment &amp; commission policy</h3><ul class="cm-list">
-        <li>Completion may take 2 days to a month depending on the complexity and workload.</li>
-        <li>A 50% deposit is required before work begins, and confirms your commission slot.</li>
-        <li>The remaining 50% is required after the model is completed and before the final files are delivered.</li>
+      <details class="card cm-box cm-policy"><summary><h3>Payment &amp; commission policy</h3></summary><ul class="cm-list">
+        <li>Takes 2 days to a month, depending on complexity and my workload.</li>
+        <li>A 50% deposit before I start confirms your slot.</li>
+        <li>The other 50% is due when the model is done. Files are delivered after full payment.</li>
         <li><em>No refunds</em> once modeling has started.</li>
-        <li>If I am unable to complete the commission due to circumstances on my side, I may cancel the commission and refund 30% of the original deposit amount.</li>
-        <li>Final model files are only delivered after full payment has been received.</li>
-        <li>Major revisions or changes to the original reference/design may result in additional charges.</li>
-      </ul></article>
-      <article class="card cm-box"><h3>I may refuse commissions involving</h3><ul class="cm-list">
-        <li>Hate speech, hateful or discriminatory content</li><li>Gore or extreme graphic violence</li>
-        <li>Political propaganda or political-related commissions</li><li>Sensitive or controversial subjects</li>
-        <li>Offensive or discriminatory imagery</li><li>Other content that I am uncomfortable creating</li>
-      </ul></article>
+        <li>If I can't finish because of something on my side, I may cancel and refund 30% of the deposit.</li>
+        <li>Major changes to the original reference or design may cost extra.</li>
+      </ul></details>
+      <details class="card cm-box cm-policy"><summary><h3>What I may turn down</h3></summary><ul class="cm-list">
+        <li>Hate speech or discriminatory content</li><li>Gore or extreme violence</li>
+        <li>Political, sensitive or controversial subjects</li><li>Anything else I'm not comfortable making</li>
+      </ul></details>
     </div>
   </div>
   <div class="cm-lb" id="cmLb"><img alt="Commission examples" /></div>
@@ -1375,7 +1376,6 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
 <!-- ============================ 06 CONTACT ============================ -->
 <section class="page" id="contact" aria-label="Contact">
   <div class="page-inner">
-    <div class="eyebrow reveal">10 · Contact</div>
     <h2 class="title reveal split-me">Get in touch</h2>
     <img class="ira reveal" src="ira/contact.webp?v=2" alt="" loading="lazy" />
     <div class="contact">
@@ -1404,7 +1404,8 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
         </form>
       </div>
     </div>
-    <footer class="fine"><b>✓ Official website of @ahbangkun.</b> This site only links to my real accounts, and I will never ask for your password or login details. <b>Privacy:</b> no cookies, ads or trackers. Visits are counted anonymously, and the flags only use your country. · © <span id="year"></span> Ahbangkun · Page transition shader adapted from <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a> by HeyGen (Apache 2.0) · Illustrations: <a href="https://www.irasutoya.com/" target="_blank" rel="noopener">いらすとや</a> · Fan-made models of characters and props belong to their respective franchises. Music: <span id="musicCredits"></span> (<a href="https://opentracks.com/" target="_blank" rel="noopener">DOVA-SYNDROME / OpenTracks</a>).</footer>
+    <footer class="fine"><p><b>✓ Official website of @ahbangkun.</b> I'll never ask for your password. No cookies, ads or trackers. © <span id="year"></span> Ahbangkun. Fan-made models belong to their franchises.</p>
+      <details class="credits"><summary>Credits</summary><p>Music: <span id="musicCredits"></span> (<a href="https://opentracks.com/" target="_blank" rel="noopener">DOVA-SYNDROME / OpenTracks</a>). Illustrations: <a href="https://www.irasutoya.com/" target="_blank" rel="noopener">いらすとや</a>. Page transition shader adapted from <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a> by HeyGen (Apache 2.0). Visits are counted anonymously, and the visitor flags only use your country.</p></details></footer>
   </div>
 </section>
 </main>
@@ -1469,7 +1470,7 @@ body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
 <!-- ================================================================
      CONTENT CONFIG: edit everything here
 ================================================================ -->
-<script src="data.js?v=2ac1514a"></script>
+<script src="data.js?v=22bc29b3"></script>
 
 <!-- ================================================================
      UI SCRIPT
@@ -2488,13 +2489,13 @@ start();
         if (live) a.href = SOCIABUZZ; else a.removeAttribute('href');
         a.textContent = live ? `${label} · ${rm(myr)}${approx(myr) ? ' (' + approx(myr) + ')' : ''}` : label; };
       sb($('#cmPayDep'), d, ok && !closed, 'Pay deposit on Sociabuzz'); sb($('#cmPayRem'), r, ok && !closed, 'Pay remaining on Sociabuzz');
-      $('#cmPayNote').textContent = 'Opens my Sociabuzz page. Send the amount shown as a support and write your name and which commission it\u2019s for.';
+      $('#cmPayNote').textContent = 'Send the amount shown as a Sociabuzz support, with your name and which commission it\u2019s for.';
       return;
     }
     const set = (a, myr, on, label) => { const pa = ok ? amt(myr) : null, live = on && pa; a.classList.toggle('off', !live);
       if (live) a.href = `${PAYPAL}/${pa.v.toFixed(2)}${pa.c}`; else a.removeAttribute('href'); a.textContent = pa ? `${label} · ${pa.t}` : label; };
     set($('#cmPayDep'), d, ok && !closed, 'Pay deposit'); set($('#cmPayRem'), r, ok && !closed, 'Pay remaining');
-    $('#cmPayNote').textContent = (local ? 'Paying from Malaysia: you pay in RM.' : usd ? "Paying from outside Malaysia: PayPal charges in US dollars, converted from the RM quote at today's rate." : "Exchange rates didn't load, so ask me for the USD amount.") + ' Opens paypal.me/Ahbangkun. Please add your name in the PayPal note.';
+    $('#cmPayNote').textContent = (local ? 'In Malaysia you pay in RM.' : usd ? "Outside Malaysia, PayPal charges US dollars at today's rate." : "Rates didn't load, so ask me for the USD amount.") + ' Add your name in the PayPal note.';
   }
   window.__cmUpdate = updatePay;
   const render = () => {

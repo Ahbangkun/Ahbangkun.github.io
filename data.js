@@ -112,19 +112,19 @@ window.CONFIG = {
   // (pages = how many images). If they're missing, the reader links to WEBTOON instead.
   webtoons: [
     { key:"goodguy", title:"I'm a good guy.", genre:"Slice of life", views:"360", subs:"14",
-      summary:"A story about a delinquent met the cowardly boy in high school.",
+      summary:"A delinquent meets a cowardly boy in high school.",
       cover:"webtoon/cover-goodguy.jpg",
       url:"https://www.webtoons.com/en/canvas/im-a-good-guy/list?title_no=580963",
       eps:[ { no:1, title:"Bread", date:"Jan 13, 2021", pages:6, url:"https://www.webtoons.com/en/canvas/im-a-good-guy/bread/viewer?title_no=580963&episode_no=1" },
             { no:2, title:"Late",  date:"Jan 17, 2021", pages:9, url:"https://www.webtoons.com/en/canvas/im-a-good-guy/late/viewer?title_no=580963&episode_no=2" },
             { no:3, title:"Cat",   date:"Jan 18, 2021", pages:5, url:"https://www.webtoons.com/en/canvas/im-a-good-guy/cat/viewer?title_no=580963&episode_no=3" } ] },
     { key:"isekai", title:"Isekai Is Amazing!!", genre:"Comedy", views:"193", subs:"11",
-      summary:"A story of earthling got summoned to a other world, What adventure shall await for Them!!",
+      summary:"An earthling gets summoned to another world. What adventures await!?",
       cover:"webtoon/cover-isekai.jpg",
       url:"https://www.webtoons.com/en/canvas/isekai-is-amazing/list?title_no=445354",
       eps:[ { no:1, title:"Alchemist!!", date:"May 24, 2020", pages:3, url:"https://www.webtoons.com/en/canvas/isekai-is-amazing/list?title_no=445354" } ] },
     { key:"demon", title:"I Was Reincarnated As a Demon", genre:"Comedy", views:"1,089", subs:"64",
-      summary:"Mou, who died because of his own drink, has been reincarnated into another world as a demon. After five years he wants to see the humans' progress, and meets a lot of humans and monsters on his journey to defeat the \"Hero\".",
+      summary:"Mou died from his own drink and was reborn in another world as a demon. Five years later, he sets out to see how the humans are doing, meeting humans and monsters on his journey to defeat the \"Hero\".",
       cover:"webtoon/cover-demon.jpg",
       url:"https://www.webtoons.com/en/canvas/i-was-reincarnated-as-a-demon/list?title_no=305170",
       eps:[ { no:1, title:"I Was Reincarnated As a Demon", date:"Jun 6, 2019", pages:20, url:"https://www.webtoons.com/en/canvas/i-was-reincarnated-as-a-demon/list?title_no=305170" } ] }
@@ -190,7 +190,7 @@ window.CONFIG = {
   // 3D models people can spin and view in AR on the 3D page (model-viewer). Add your own .glb exports from Blender
   // to the models/ folder and list them here: { src:"models/name.glb", title:"…", desc:"…" }
   arModels: [
-    { src: "models/ahbangkun-logo.glb", title: "A∀ logo", desc: "My logo as a 3D object. Drag to spin it, pinch or scroll to zoom. On a phone, tap View in your room to put it on your desk with AR." }
+    { src: "models/ahbangkun-logo.glb", title: "A∀ logo", desc: "My logo in 3D. Drag to spin it. On a phone, tap View in your room to see it in AR." }
   ],
 
   // PayPal buttons: off for now (payments go through Sociabuzz). Set to true to bring them back.
