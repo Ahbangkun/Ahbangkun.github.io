@@ -931,16 +931,20 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
   let busy = false;
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   window.__ahbVeil = swap => {
-    if (busy) { swap(); return true; }
+    if (busy || document.hidden) { swap(); return true; }
     busy = true; size(); cv.classList.add('on');
+    // safety net: if animation frames stall (hidden tab, slow device), still switch and clear
+    const guard = setTimeout(() => { if (!swapped) { swapped = true; try { swap(); } catch (e) {} } cv.classList.remove('on'); busy = false; done = true; }, 1300);
+    let done = false;
     const IN = 380, HOLD = 60, OUT = 460, t0 = performance.now(), seed = Math.random() * 50;
     let swapped = false;
     const step = now => {
+      if (done) return;
       const t = now - t0; let p;
       if (t < IN) p = ease(t / IN);
       else { if (!swapped) { swapped = true; try { swap(); } catch (e) {} } p = t < IN + HOLD ? 1 : 1 - ease(Math.min(1, (t - IN - HOLD) / OUT)); }
       draw(p, seed + t / 1000);
-      if (t < IN + HOLD + OUT) requestAnimationFrame(step); else { cv.classList.remove('on'); draw(0, 0); busy = false; }
+      if (t < IN + HOLD + OUT) requestAnimationFrame(step); else { clearTimeout(guard); done = true; cv.classList.remove('on'); draw(0, 0); busy = false; }
     };
     requestAnimationFrame(step);
     return true;
