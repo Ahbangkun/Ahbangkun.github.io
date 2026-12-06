@@ -51,7 +51,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&family=Dela+Gothic+One&display=swap" rel="stylesheet" />
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
 <style>
@@ -863,6 +863,27 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 .ar-picks button.on{background:#3b3548;color:#fff}
 .ar-hint{font-size:12px!important;color:var(--muted)!important}
 @media (max-width:720px){.ar-card{grid-template-columns:1fr}.ar-stage{height:300px}}
+
+/* ===== Stunning pass: tokusatsu title type + live 3D logo with a henshin moment ===== */
+.hero h1 .split-me,.page h2.title{font-family:'Dela Gothic One','Zen Maru Gothic',var(--font);font-weight:400;letter-spacing:.005em}
+.hero h1 .split-me{display:inline-block;line-height:1.02;background:linear-gradient(100deg,#3b3548 0%,#3b3548 55%,#7f6fc9 75%,#c9708f 92%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.hero h1 .split-me .char{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .split-me.splitting{background:none}
+.hero h1 .split-me.splitting .char{background:linear-gradient(100deg,#3b3548,#3b3548 40%,#7f6fc9 70%,#c9708f);background-size:calc(var(--char-total)*100%) 100%;background-position:calc(var(--char-index)/(var(--char-total) - 1)*100%) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.page h2.title{font-size:clamp(30px,3.6vw,46px)}
+.idcard .ring{position:relative}
+.idcard .ring-3d{position:absolute;inset:8px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff 0%,#fbf8ff 60%,#f4eefc 100%);border:4px solid var(--paper);opacity:0;transition:opacity .6s ease;cursor:grab}
+.idcard .ring-3d:active{cursor:grabbing}
+.idcard .ring-3d model-viewer{width:100%;height:100%;--poster-color:transparent;--progress-bar-height:0}
+.idcard .ring.is-3d .ring-3d{opacity:1}
+/* the henshin moment: the ring powers up once */
+.idcard .ring::before,.idcard .ring::after{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;opacity:0}
+.idcard .ring.henshin::before{border:3px solid #e2456f;animation:henshinWave 1.4s cubic-bezier(.15,.7,.3,1) .15s forwards}
+.idcard .ring.henshin::after{border:2px solid #7f6fc9;animation:henshinWave 1.6s cubic-bezier(.15,.7,.3,1) .45s forwards}
+.idcard .ring.henshin{animation:henshinGlow 1.6s ease-out forwards}
+@keyframes henshinWave{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.75)}}
+@keyframes henshinGlow{0%{box-shadow:0 0 0 0 rgba(226,69,111,0)}25%{box-shadow:0 0 46px 8px rgba(226,69,111,.45)}100%{box-shadow:0 0 0 0 rgba(226,69,111,0)}}
+@media (prefers-reduced-motion:reduce){.idcard .ring.henshin,.idcard .ring.henshin::before,.idcard .ring.henshin::after{animation:none}}
 /* ===== Phone-friendly layout ===== */
 :root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 @supports (height:100dvh){
@@ -1065,7 +1086,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
     <button class="ira-home-btn" id="petCat" aria-label="Pet the cat"><img class="ira ira-home" src="ira/home.webp?v=2" alt="" /><span class="cat-bubble" id="catBubble">nya~</span></button>
     <div class="card idcard">
       <span class="pill mint loc"><i data-lucide="map-pin"></i>Sarawak · MY</span>
-      <div class="ring"><img class="js-avatar" alt="Ahbangkun logo" /></div>
+      <div class="ring" id="heroRing"><img class="js-avatar" alt="Ahbangkun logo" /><div class="ring-3d" id="heroLogo3d" aria-hidden="true"></div></div>
       <h3>Ahbangkun</h3>
       <div class="handle">@ahbangkun</div>
       <div class="quote">Blender · Sketchfab · TikTok</div>
@@ -3085,6 +3106,32 @@ if (list.length && card) {
   };
   show(0);
   new IntersectionObserver((es, io) => { if (es.some(x => x.isIntersecting)) { io.disconnect(); boot(); } }, { rootMargin: '300px' }).observe(card);
+}
+</script>
+
+<script type="module">
+/* Home: swap the flat logo for the live 3D logo (model-viewer), then power the core up once. */
+const ring = document.getElementById('heroRing'), slot = document.getElementById('heroLogo3d');
+if (ring && slot) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = async () => {
+    try { await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js'); } catch (e) { return; }
+    const mv = document.createElement('model-viewer');
+    for (const [k, v] of Object.entries({ src: 'models/ahbangkun-logo.glb', alt: 'Ahbangkun A∀ logo in 3D', 'camera-controls': '', 'disable-zoom': '', 'disable-pan': '', 'interaction-prompt': 'none', 'auto-rotate': '', 'auto-rotate-delay': '0', 'rotation-per-second': '18deg', 'camera-orbit': '-25deg 82deg 92%', 'field-of-view': '24deg', 'environment-image': 'neutral', exposure: '1.1', 'shadow-intensity': '0', 'touch-action': 'pan-y', loading: 'eager' })) mv.setAttribute(k, v);
+    slot.appendChild(mv);
+    mv.addEventListener('load', () => {
+      ring.classList.add('is-3d');
+      let first = true; try { first = !sessionStorage.getItem('ahb-henshin'); sessionStorage.setItem('ahb-henshin', '1'); } catch (_) {}
+      if (!first || reduced) return;
+      ring.classList.add('henshin');
+      // core lights up: pulse the pink material's glow
+      const core = mv.model && mv.model.materials.find(m => m.name === 'PinkCore');
+      if (core) { const t0 = performance.now(); const tick = now => { const t = (now - t0) / 1400; const k = t < 1 ? Math.sin(Math.PI * Math.min(1, t)) : 0; core.setEmissiveFactor([0.27 + 0.73 * k, 0.02 + 0.35 * k, 0.06 + 0.4 * k]); if (t < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+      setTimeout(() => ring.classList.remove('henshin'), 2200);
+    }, { once: true });
+  };
+  const start = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 600));
+  if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 }
 </script>
 </body>
