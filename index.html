@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Ahbangkun — Blender 3D Artist & Digital Creator</title>
 <meta name="description" content="Official website of Ahbangkun (@ahbangkun on TikTok), a Blender 3D artist from Sarawak, Malaysia: tokusatsu 3D models, fan art, WEBTOON comics, videos and low-poly 3D commissions." />
@@ -51,8 +52,11 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&family=Dela+Gothic+One&display=swap" rel="stylesheet" />
-<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
 <style>
 /* ================================================================
@@ -63,7 +67,7 @@
   --paper:#fffcf9;     /* card */
   --ink:#3b3548;       /* deep plum-grey text */
   --ink-2:#6c667c;     /* body text */
-  --muted:#a29cb1;     /* captions */
+  --muted:#6e6780;     /* captions (passes WCAG AA 4.5:1 on all backgrounds) */
   --line:rgba(59,53,72,.10);
 
   --lav:#d9d0f6;  --lav-d:#7f6fc9;
@@ -229,7 +233,7 @@ h2.title{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.1;margin
 .still .shop-sign{animation:none}
 .idcard .ring{width:min(220px,60%);aspect-ratio:1;margin:6px auto 18px;border-radius:50%;padding:8px;background:conic-gradient(from 210deg,var(--lav),var(--pink),var(--peach),var(--mint),var(--sky),var(--lav))}
 .idcard .ring img{width:100%;height:100%;border-radius:50%;background:#fff;object-fit:cover;border:4px solid var(--paper)}
-.idcard h3{font-size:24px;font-weight:900}
+.idcard h3,.idcard .idname{font-size:24px;font-weight:900;margin:0;color:var(--ink)}
 .idcard .handle{color:var(--muted);font-weight:700;font-size:14px}
 .idcard .quote{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--bg);font-weight:700;color:var(--ink-2)}
 .idcard .kanji{position:absolute;top:62px;left:22px;writing-mode:vertical-rl;font-size:22px;font-weight:900;color:var(--lav-d);opacity:.5;letter-spacing:.1em}
@@ -244,8 +248,8 @@ h2.title{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.1;margin
 .about{padding:30px}
 .about p{color:var(--ink-2);font-size:16px;margin-bottom:14px}
 .about p b{color:var(--ink)}
-.about h4,.side h4{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
-.about h4 svg,.side h4 svg{width:15px;height:15px;color:var(--lav-d)}
+.about h4,.side h4,.about h3.h4,.side h3.h4{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.about h4 svg,.side h4 svg,.about h3.h4 svg,.side h3.h4 svg{width:15px;height:15px;color:var(--lav-d)}
 .side{display:grid;gap:22px}
 .facts{padding:24px 26px}
 .facts ul{list-style:none;display:grid;gap:2px}
@@ -889,6 +893,14 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 .idwrap .shop-sign:has(.sign3d.webgl){top:-108px;right:6px}
 .idwrap{margin-top:92px}
 @media (max-width:720px){.idwrap .shop-sign:has(.sign3d.webgl){top:-100px;right:0}.idwrap{margin-top:96px}}
+
+/* ===== Professional pass: accessibility contrast fixes ===== */
+.official-tag{color:#245a47}
+.cm-list em{color:#a33a5e}
+.shop-sign small{font-size:10px;color:var(--ink)}
+body.is-comm-closed .shop-sign b,.shop-sign b.closed{color:#a33a5e}
+.cm-sign-css .w{color:#245a47}
+body.is-comm-closed .cm-sign-css .w{color:#a33a5e}
 /* ===== Phone-friendly layout ===== */
 :root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 @supports (height:100dvh){
@@ -1092,7 +1104,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
     <div class="card idcard">
       <span class="pill mint loc"><i data-lucide="map-pin"></i>Sarawak · MY</span>
       <div class="ring" id="heroRing"><img class="js-avatar" alt="Ahbangkun logo" /><div class="ring-3d" id="heroLogo3d" aria-hidden="true"></div></div>
-      <h3>Ahbangkun</h3>
+      <p class="idname">Ahbangkun</p>
       <div class="handle">@ahbangkun</div>
       <div class="quote">Blender · Sketchfab · TikTok</div>
     </div>
@@ -1111,12 +1123,12 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
         <p><b>Ahbangkun</b> is a 3D Blender artist from <b>Sarawak, Malaysia</b>. Most of the work is tokusatsu: transformation belts, devices, weapons and heroes from <b>Kamen Rider</b>, <b>Ultraman</b> and <b>Super Sentai</b>, plus anime and manga characters from series like <b>Gundam</b>, <b>One Piece</b>, <b>Kaiju No. 8</b>, <b>Kagurabachi</b> and <b>Ichi the Witch</b>.</p>
         <p>On <b>TikTok</b> (65.8K followers, 1.7M likes) the most-watched video passes <b>1.1M views</b>. The 3D models live on <b>Sketchfab</b>, most of them free to download. Low-poly 3D commissions are taken through the commission page. Ahbangkun also makes comics, with three WEBTOON Canvas series: <b>“I'm a good guy.”</b>, <b>“Isekai Is Amazing!!”</b> and <b>“I Was Reincarnated As a Demon”</b>.</p>
         <p>Loves 3D modeling, drawing, and 2D and 3D animation. On YouTube and Instagram you'll also find art and gaming videos, from PUBG montages to Valheim and Project Zomboid with friends. Also codes a little and is learning Japanese.</p>
-        <h4><i data-lucide="heart"></i>Fandoms</h4>
+        <h3 class="h4"><i data-lucide="heart"></i>Fandoms</h3>
         <div class="pills">
           <span class="pill">Kamen Rider</span><span class="pill pink">Ultraman</span><span class="pill peach">Super Sentai</span>
           <span class="pill sky">Gundam</span><span class="pill mint">One Piece</span><span class="pill">Kaiju No. 8</span><span class="pill pink">Kagurabachi</span><span class="pill sky">Ryukendo</span>
         </div>
-        <h4><i data-lucide="list-video"></i>TikTok playlists</h4>
+        <h3 class="h4"><i data-lucide="list-video"></i>TikTok playlists</h3>
         <div class="pills">
           <span class="pill">Kamen Rider #1 · 100</span><span class="pill">Kamen Rider #2 · 9</span><span class="pill pink">Ultraman · 41</span>
           <span class="pill peach">Super Sentai · 36</span><span class="pill mint">Tokusatsu · 4</span><span class="pill sky">Others · 11</span>
@@ -1284,11 +1296,11 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
     </div>
 
     <div class="cm-tiers reveal">
-      <button class="card cm-tier" data-img="comm/sheet-chibi.jpg"><div class="im" style="background-image:url('comm/sheet-chibi.jpg')"></div>
+      <button class="card cm-tier" data-img="comm/sheet-chibi.jpg"><div class="im" data-bg="comm/sheet-chibi.jpg"></div>
         <div class="tx"><h3>Simple / Chibi</h3><p>Cute, simple-shaped characters.</p><div class="cm-price" data-myr="50"></div></div></button>
-      <button class="card cm-tier" data-img="comm/sheet-standard.jpg"><div class="im" style="background-image:url('comm/sheet-standard.jpg')"></div>
+      <button class="card cm-tier" data-img="comm/sheet-standard.jpg"><div class="im" data-bg="comm/sheet-standard.jpg"></div>
         <div class="tx"><h3>Standard</h3><p>Full characters with normal proportions.</p><div class="cm-price" data-myr="100"></div></div></button>
-      <button class="card cm-tier" data-img="comm/sheet-props.jpg"><div class="im" style="background-image:url('comm/sheet-props.jpg')"></div>
+      <button class="card cm-tier" data-img="comm/sheet-props.jpg"><div class="im" data-bg="comm/sheet-props.jpg"></div>
         <div class="tx"><h3>Props</h3><p>Weapons, gadgets, accessories and items.</p><div class="cm-price" data-myr="10"></div></div></button>
     </div>
     <p class="cm-note reveal">Starting prices. The final price depends on how complex the model is. Tap a card to see examples.</p>
@@ -1393,7 +1405,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
         </form>
       </div>
     </div>
-    <footer class="fine"><b>✓ Official website of @ahbangkun.</b> This site only links to my real accounts, and I will never ask for your password or login details. · © <span id="year"></span> Ahbangkun · Page transition shader adapted from <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a> by HeyGen (Apache 2.0) · Illustrations: <a href="https://www.irasutoya.com/" target="_blank" rel="noopener">いらすとや</a> · Fan-made models of characters and props belong to their respective franchises. Music: <span id="musicCredits"></span> (<a href="https://opentracks.com/" target="_blank" rel="noopener">DOVA-SYNDROME / OpenTracks</a>).</footer>
+    <footer class="fine"><b>✓ Official website of @ahbangkun.</b> This site only links to my real accounts, and I will never ask for your password or login details. <b>Privacy:</b> no cookies, ads or trackers. Visits are counted anonymously, and the flags only use your country. · © <span id="year"></span> Ahbangkun · Page transition shader adapted from <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a> by HeyGen (Apache 2.0) · Illustrations: <a href="https://www.irasutoya.com/" target="_blank" rel="noopener">いらすとや</a> · Fan-made models of characters and props belong to their respective franchises. Music: <span id="musicCredits"></span> (<a href="https://opentracks.com/" target="_blank" rel="noopener">DOVA-SYNDROME / OpenTracks</a>).</footer>
   </div>
 </section>
 </main>
@@ -1471,7 +1483,19 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmt = n => n == null ? null : n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(n);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  // load a page's images only when the visitor is on it or next to it
+  const later = {};
+  window.__ahbLater = (pageId, fn) => { const pg = document.getElementById(pageId); if (pg && pg.dataset.hydrated) fn(); else (later[pageId] = later[pageId] || []).push(fn); };
+  window.__ahbHydrate = pg => {
+    if (!pg) return; const first = !pg.dataset.hydrated; pg.dataset.hydrated = '1';
+    pg.querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+    pg.querySelectorAll('[data-bg]').forEach(el => { el.style.backgroundImage = `url('${el.dataset.bg}')`; el.removeAttribute('data-bg'); });
+    if (first) (later[pg.id] || []).splice(0).forEach(fn => { try { fn(); } catch (e) {} });
+  };
+  // once the page has settled, quietly load the rest so every page is ready
+  addEventListener('load', () => setTimeout(() => document.querySelectorAll('.page').forEach(pg => window.__ahbHydrate(pg)), 6000));
   const icons = () => window.lucide && lucide.createIcons();
+  addEventListener('DOMContentLoaded', icons);
   const toast = window.__ahbToast = (msg, ms = 1600) => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms); };
 
   /* ---------- basics ---------- */
@@ -1483,7 +1507,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
   const pad = n => String(n).padStart(2, '0');
   $('#series').innerHTML = C.webtoons.map((s, si) => `
     <article class="card sr">
-      <div class="cv"><img src="${esc(s.cover)}" alt="${esc(s.title)} cover" referrerpolicy="no-referrer" loading="lazy"><span class="pill mint">${esc(s.genre)}</span></div>
+      <div class="cv"><img data-src="${esc(s.cover)}" alt="${esc(s.title)} cover" referrerpolicy="no-referrer" loading="lazy"><span class="pill mint">${esc(s.genre)}</span></div>
       <div class="bd">
         <h3>${esc(s.title)}</h3>
         <p>${esc(s.summary)}</p>
@@ -1518,9 +1542,9 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
                ...(C.igDrawings || []).map(d => ({ ...d, from: 'IG', small: d.file, big: d.file }))];
   window.__ahbArt = ART;
   $('#artGrid').innerHTML = ART.map((d, i) =>
-    `<button class="art-item" data-i="${i}" aria-label="Open drawing from ${esc(d.date)}"><img src="${esc(d.small)}" alt="Drawing by Ahbangkun, ${esc(d.date)}" loading="lazy"><span class="from">${d.from}</span></button>`).join('');
+    `<button class="art-item" data-i="${i}" aria-label="Open drawing from ${esc(d.date)}"><img data-src="${esc(d.small)}" alt="Drawing by Ahbangkun, ${esc(d.date)}" loading="lazy"><span class="from">${d.from}</span></button>`).join('');
   $('#animList').innerHTML = C.animations.map(v =>
-    `<a class="anim-card" href="${esc(v.url)}" target="_blank" rel="noopener"><span class="th"><img src="${esc(v.thumb)}" alt="" loading="lazy"><i data-lucide="play"></i></span><span><b>${esc(v.title)}</b><small>${esc(v.date)}</small></span></a>`).join('');
+    `<a class="anim-card" href="${esc(v.url)}" target="_blank" rel="noopener"><span class="th"><img data-src="${esc(v.thumb)}" alt="" loading="lazy"><i data-lucide="play"></i></span><span><b>${esc(v.title)}</b><small>${esc(v.date)}</small></span></a>`).join('');
   const lb = $('#lightbox'); let lbi = 0;
   const showArt = i => {
     lbi = (i + ART.length) % ART.length; const d = ART[lbi];
@@ -1651,7 +1675,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
     // cover saved in the repo as tiktok/<video id>.jpg; keeps the placeholder if it's missing
     const cov = new Image();
     cov.onload = () => { const img = $('.img', b); img.style.backgroundImage = `url("${cov.src}")`; img.innerHTML = ''; };
-    cov.src = `tiktok/${c.id}.jpg`;
+    window.__ahbLater('tiktok', () => { cov.src = `tiktok/${c.id}.jpg`; });
   });
   const modal = $('#modal'); let lastFocus;
   function openClip(c) {
@@ -1668,8 +1692,9 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
   const vThumb = v => v.src === 'yt' ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : `ig/ig-${v.id}.jpg`;
   const showVids = cat => {
     $$('#vtabs .vt').forEach(b => { b.classList.toggle('on', b.dataset.cat === cat); b.setAttribute('aria-selected', b.dataset.cat === cat); });
-    $('#vgrid').innerHTML = C.videos.map((v, i) => v.cat === cat ? `<button class="vc" data-i="${i}"><span class="th${v.tall ? ' tall' : ''}" style="background-image:url('${vThumb(v)}')"><span class="src ${v.src}">${v.src === 'yt' ? 'YOUTUBE' : 'INSTAGRAM'}</span><span class="pl"><i data-lucide="play"></i></span></span><b>${esc(v.title)}</b></button>` : '').join('');
+    $('#vgrid').innerHTML = C.videos.map((v, i) => v.cat === cat ? `<button class="vc" data-i="${i}"><span class="th${v.tall ? ' tall' : ''}" data-bg="${vThumb(v)}"><span class="src ${v.src}">${v.src === 'yt' ? 'YOUTUBE' : 'INSTAGRAM'}</span><span class="pl"><i data-lucide="play"></i></span></span><b>${esc(v.title)}</b></button>` : '').join('');
     icons();
+    { const vp = $('#vgrid').closest('.page'); if (vp && vp.dataset.hydrated) window.__ahbHydrate(vp); }
   };
   function openVideo(v) {
     lastFocus = document.activeElement;
@@ -1720,6 +1745,7 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
     $('#prev').disabled = i === 0; $('#next').disabled = i === N - 1;
     pages[i].classList.add('seen');
     history.replaceState(null, '', '#' + pages[i].id);
+    [i - 1, i, i + 1].forEach(k => pages[k] && window.__ahbHydrate(pages[k]));
     window.dispatchEvent(new CustomEvent('ahb-page', { detail: i }));
   };
   pager.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
