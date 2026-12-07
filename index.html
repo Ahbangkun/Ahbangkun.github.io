@@ -284,7 +284,7 @@ h2.title{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.1;margin
 .pz-hint{font-size:12px;color:var(--muted)}
 .qr-card{display:flex;align-items:center;gap:18px;margin-top:22px;padding:16px 20px 16px 16px}
 .qr-box{flex:none;width:112px;height:112px;border-radius:14px;background:var(--paper);display:grid;place-items:center;overflow:hidden}
-.qr-box svg,.qr-box canvas{width:112px!important;height:112px!important;display:block}
+.qr-box svg,.qr-box canvas{display:block}
 .qr-tx{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .qr-tx h3{margin:0;font-size:16px}
 .qr-tx p{margin:0;font-size:13px;color:var(--muted)}
@@ -294,7 +294,7 @@ h2.title{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.1;margin
 .toy-head span{font-size:13px;color:var(--muted)}
 #toyCanvas{display:block;width:100%;height:200px;border-radius:14px;background:linear-gradient(180deg,rgba(217,208,246,.25),rgba(249,211,223,.35));touch-action:none;cursor:grab}
 #toyCanvas:active{cursor:grabbing}
-@media (max-width:720px){#toyCanvas{height:170px}.qr-box,.qr-box svg,.qr-box canvas{width:96px!important;height:96px!important}}
+@media (max-width:720px){#toyCanvas{height:170px}.qr-box{width:96px;height:96px}}
 #profile .kpis{grid-template-columns:1fr 1fr}
 @media (max-width:720px){#profile .side{display:contents}#profile .persona{order:-1}#profile .profile{display:flex;flex-direction:column}.pz-art{width:128px}.pz-name{font-size:22px}}
 .facts{padding:24px 26px}
@@ -3433,7 +3433,7 @@ const start = () => {
       dotsOptions: { type: 'rounded', color: '#3b3548' }, backgroundOptions: { color: '#fffcf9' },
       cornersSquareOptions: { type: 'extra-rounded', color: '#7f6fc9' }, cornersDotOptions: { type: 'dot', color: '#c9708f' },
       imageOptions: { margin: 6, imageSize: .42, hideBackgroundDots: true } };
-    const qr = new window.QRCodeStyling({ ...opts, width: 224, height: 224 });
+    const qs = innerWidth <= 720 ? 96 : 112, qr = new window.QRCodeStyling({ ...opts, width: qs, height: qs, margin: 3 });
     qr.append($('#qrBox'));
     $('#qrDl').addEventListener('click', () => new window.QRCodeStyling({ ...opts, type: 'canvas', width: 1024, height: 1024, margin: 40 }).download({ name: 'ahbangkun-tiktok-qr', extension: 'png' }));
   }).catch(() => { $('#qrCard').hidden = true; });
@@ -3504,7 +3504,7 @@ const start = () => {
     // the loop runs only while something moves, then sleeps
     let raf = 0, last = 0;
     const tick = t => {
-      Engine.update(engine, Math.min(32, t - (last || t)) || 16.7); last = t; draw();
+      const dt = Math.min(100, last ? t - last : 16.7); for (let k = Math.max(1, Math.round(dt / 16.7)); k > 0; k--) Engine.update(engine, 16.7); last = t; draw();
       const moving = all.some(b => !b.isSleeping) || mc.body;
       raf = moving ? requestAnimationFrame(tick) : 0; if (!raf) last = 0;
     };
