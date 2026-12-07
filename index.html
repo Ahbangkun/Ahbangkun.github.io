@@ -250,6 +250,17 @@ h2.title{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.1;margin
 .about h4,.side h4,.about h3.h4,.side h3.h4{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
 .about h4 svg,.side h4 svg,.about h3.h4 svg,.side h3.h4 svg{width:15px;height:15px;color:var(--lav-d)}
 .side{display:grid;gap:22px}
+.persona{display:flex;gap:18px;align-items:center;padding:14px 22px 14px 14px;overflow:hidden}
+.pz-art{flex:none;width:150px;aspect-ratio:760/1080;border:0;padding:0;border-radius:16px;overflow:hidden;cursor:zoom-in;background:linear-gradient(160deg,var(--mint),var(--lav))}
+.pz-art img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:opacity .25s}
+.pz-tx{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.pz-name{font-family:'Dela Gothic One',system-ui,sans-serif;font-weight:400;font-size:26px;line-height:1;margin:0}
+.pz-tx p{margin:0;color:var(--muted);font-size:14px}
+.pz-toggle{font:inherit;font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.pz-toggle:hover{background:var(--pink)}
+.pz-credit{font-size:12px;font-weight:700;color:var(--lav-d)}
+#profile .kpis{grid-template-columns:1fr 1fr}
+@media (max-width:720px){#profile .side{display:contents}#profile .persona{order:-1}#profile .profile{display:flex;flex-direction:column}.pz-art{width:128px}.pz-name{font-size:22px}}
 .facts{padding:24px 26px}
 .facts ul{list-style:none;display:grid;gap:2px}
 .facts li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
@@ -1147,7 +1158,6 @@ footer.fine .credits p{margin-top:6px}
 <section class="page" id="profile" aria-label="Profile">
   <div class="page-inner">
     <h2 class="title reveal split-me">About</h2>
-    <img class="ira reveal" src="ira/about.webp?v=2" alt="" loading="lazy" />
     <div class="profile">
       <article class="card about reveal">
         <p><b>Ahbangkun</b> is a 3D Blender artist from <b>Sarawak, Malaysia</b>. Most of the work is tokusatsu: transformation belts, devices, weapons and heroes from <b>Kamen Rider</b>, <b>Ultraman</b> and <b>Super Sentai</b>, plus anime characters from Gundam, One Piece, Kaiju No. 8 and more.</p>
@@ -1164,6 +1174,15 @@ footer.fine .credits p{margin-top:6px}
         </div>
       </article>
       <div class="side">
+        <article class="card persona reveal">
+          <button class="pz-art" id="pzArt" aria-label="Open Abg-kun full size"><img id="pzImg" data-src="vtuber/abg-kun.webp" alt="Abg-kun, Ahbangkun's VTuber character, in a black and green suit with a red scarf and red visor" width="760" height="1080"></button>
+          <div class="pz-tx">
+            <h3 class="pz-name">Abg-kun</h3>
+            <p>My VTuber character.</p>
+            <button class="pz-toggle" id="pzToggle" aria-pressed="false">Take the visor off</button>
+            <a class="pz-credit" href="https://www.tiktok.com/@maruu_yuh" target="_blank" rel="noopener">Art by @maruu_yuh</a>
+          </div>
+        </article>
         <article class="card facts reveal">
           <ul>
             <li><span>Home base</span><span>Sarawak, Malaysia</span></li>
@@ -1173,7 +1192,6 @@ footer.fine .credits p{margin-top:6px}
         </article>
         <article class="card reveal">
           <div class="kpis">
-            <div class="kpi"><b>1.1M</b><span>views · Kamen Rider Wizard</span></div>
             <div class="kpi"><b id="kpiViews">6.2k</b><span id="kpiViewsLbl">views · Black Sun Belt</span></div>
             <div class="kpi"><b id="kpiDl">1.4k</b><span id="kpiDlLbl">downloads · Dual Blade SW-2033</span></div>
           </div>
@@ -1670,6 +1688,24 @@ footer.fine .credits p{margin-top:6px}
     $('#kpiDl').textContent = fmt(d.downloads); $('#kpiDlLbl').textContent = 'downloads · ' + d.title;
   });
 
+  /* ---------- Abg-kun (VTuber character) ---------- */
+  {
+    const A = 'vtuber/abg-kun.webp', B = 'vtuber/abg-kun-noglasses.webp', img = $('#pzImg'), tg = $('#pzToggle');
+    if (img && tg) {
+      window.__ahbLater('profile', () => { new Image().src = B; });
+      tg.addEventListener('click', () => {
+        const off = tg.getAttribute('aria-pressed') !== 'true';
+        img.style.opacity = '0';
+        setTimeout(() => { img.src = off ? B : A; img.style.opacity = ''; }, 180);
+        tg.setAttribute('aria-pressed', off); tg.textContent = off ? 'Put the visor on' : 'Take the visor off';
+      });
+      $('#pzArt').addEventListener('click', () => {
+        const big = (img.getAttribute('src') || A).replace('.webp', '-big.webp');
+        if (window.__ahbOpenOne) window.__ahbOpenOne(big, 1407, 2000, 'Abg-kun · art by <a href="https://www.tiktok.com/@maruu_yuh" target="_blank" rel="noopener">@maruu_yuh</a>');
+        else window.open(big, '_blank', 'noopener');
+      });
+    }
+  }
   /* ---------- TikTok clips + modal ---------- */
   if (C.latest && C.latest.id) {
     const nb = $('#newest'), L0 = C.latest;
@@ -3109,6 +3145,7 @@ for (const [id, link] of [['cmSign', null], ['homeSign', '.idwrap .shop-sign']])
       i => `${esc(ART[i].date)} · <a href="${esc(ART[i].url)}" target="_blank" rel="noopener">view on ${ART[i].from === 'IG' ? 'Instagram' : 'X'}</a>`))
       .catch(() => { b.dispatchEvent(new CustomEvent('ahb-fallback', { bubbles: true })); window.__ahbShowArt && window.__ahbShowArt(+b.dataset.i); });
   }, true);
+  window.__ahbOpenOne = (src, width, height, cap) => getPswp().then(P => open(P, [{ src, width, height, alt: 'Abg-kun' }], 0, () => cap)).catch(() => window.open(src, '_blank', 'noopener'));
   document.addEventListener('click', e => {
     const im = e.target.closest && e.target.closest('#reader img'); if (!im || !im.naturalWidth) return;
     const all = [...im.parentElement.querySelectorAll('img')].filter(x => x.naturalWidth);
