@@ -427,7 +427,7 @@ function syncSlotButtonsUI(){
         ? 'conic-gradient(#ffe27a,#ff9bc8,#9de0ff,#b983ff,#ffe27a)'
         : opt.color;
     }
-    if (lbl) lbl.textContent = `${opt.tier}★ ${opt.short}`;
+    if (lbl) lbl.textContent = opt.short;
   });
 }
 syncSlotButtonsUI();
@@ -842,7 +842,7 @@ function updateStatusUI(){
     statusPill.classList.toggle('holo', opt.tier === 5);
     statusPill.style.background = opt.tier === 5 ? '' : T.tagBg;
     const verb = phase === 'dropping' ? 'DROPPING CLAW' : phase === 'grabbing' ? 'GRIPPING' : phase === 'lifting' ? 'HOISTING' : 'AIMING';
-    statusText.textContent = `${verb} · ${opt.tier}★ ${opt.name.toUpperCase()}…`;
+    statusText.textContent = `${verb} · ${opt.name.toUpperCase()}…`;
     hintText.textContent = '2-axis gantry locks on, grabs, and hoists your pick!';
   } else if (prize.active && selectedSlot >= 0){
     const opt = OPTIONS[selectedSlot];
@@ -851,7 +851,7 @@ function updateStatusUI(){
     pillDot.style.background = opt.color === 'holo' ? '#a6e4ff' : opt.color;
     statusPill.classList.toggle('holo', opt.tier === 5);
     statusPill.style.background = opt.tier === 5 ? '' : T.tagBg;
-    statusText.textContent = `SELECTED · ${opt.tier}★ ${opt.name.toUpperCase()} ★`;
+    statusText.textContent = `SELECTED · ${opt.name.toUpperCase()}`;
     hintText.textContent = 'Tap it to bounce · Click another capsule to switch · Click top pill to close';
   } else if (hoveredSlot >= 0){
     const opt = OPTIONS[hoveredSlot];
@@ -860,7 +860,7 @@ function updateStatusUI(){
     pillDot.style.background = opt.color === 'holo' ? '#a6e4ff' : opt.color;
     statusPill.classList.toggle('holo', opt.tier === 5);
     statusPill.style.background = opt.tier === 5 ? '' : '#ffffff';
-    statusText.textContent = `AIMING · ${opt.tier}★ ${opt.name.toUpperCase()} — CLICK TO GRAB!`;
+    statusText.textContent = `AIMING · ${opt.name.toUpperCase()} — CLICK TO PICK`;
     hintText.textContent = 'Hover glides the 2-axis gantry · Click any capsule to drop & grab';
   } else {
     pillDot.classList.remove('pulse');
