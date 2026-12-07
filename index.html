@@ -282,6 +282,19 @@ h2.title{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.1;margin
 .pz-art img-comparison-slider{display:block;width:100%;height:100%;--divider-width:2px;--divider-color:#fffcf9;--default-handle-color:#fffcf9;--default-handle-width:44px;outline:0}
 .pz-art img-comparison-slider img{display:block;width:100%;height:100%;object-fit:cover}
 .pz-hint{font-size:12px;color:var(--muted)}
+.qr-card{display:flex;align-items:center;gap:18px;margin-top:22px;padding:16px 20px 16px 16px}
+.qr-box{flex:none;width:112px;height:112px;border-radius:14px;background:var(--paper);display:grid;place-items:center;overflow:hidden}
+.qr-box svg,.qr-box canvas{width:112px!important;height:112px!important;display:block}
+.qr-tx{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.qr-tx h3{margin:0;font-size:16px}
+.qr-tx p{margin:0;font-size:13px;color:var(--muted)}
+.toybox{margin-top:22px;padding:14px 16px 16px}
+.toy-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 4px 10px}
+.toy-head h3{margin:0;font-size:16px}
+.toy-head span{font-size:13px;color:var(--muted)}
+#toyCanvas{display:block;width:100%;height:200px;border-radius:14px;background:linear-gradient(180deg,rgba(217,208,246,.25),rgba(249,211,223,.35));touch-action:none;cursor:grab}
+#toyCanvas:active{cursor:grabbing}
+@media (max-width:720px){#toyCanvas{height:170px}.qr-box,.qr-box svg,.qr-box canvas{width:96px!important;height:96px!important}}
 #profile .kpis{grid-template-columns:1fr 1fr}
 @media (max-width:720px){#profile .side{display:contents}#profile .persona{order:-1}#profile .profile{display:flex;flex-direction:column}.pz-art{width:128px}.pz-name{font-size:22px}}
 .facts{padding:24px 26px}
@@ -1458,8 +1471,20 @@ footer.fine .credits p{margin-top:6px}
           <button class="btn dark" type="submit"><i data-lucide="send"></i>Send</button>
           <p class="note" id="formNote"></p>
         </form>
+        <article class="card qr-card" id="qrCard">
+          <div class="qr-box" id="qrBox" aria-hidden="true"></div>
+          <div class="qr-tx">
+            <h3>Follow on TikTok</h3>
+            <p>Scan with your phone camera to open @ahbangkun.</p>
+            <button class="btn" id="qrDl" type="button"><i data-lucide="download"></i>Save QR</button>
+          </div>
+        </article>
       </div>
     </div>
+    <article class="card toybox reveal" id="toybox">
+      <div class="toy-head"><h3>Toy box</h3><span>Toss my models around. Tap one to see it in 3D.</span></div>
+      <canvas id="toyCanvas" aria-label="Toy box: round pictures of Ahbangkun's 3D models you can drag and throw. Tap one to open it on the 3D page." role="img"></canvas>
+    </article>
     <footer class="fine"><p><b>✓ Official website of @ahbangkun.</b> I'll never ask for your password. No cookies, ads or trackers. © <span id="year"></span> Ahbangkun. Fan-made models belong to their franchises.</p>
       <details class="credits"><summary>Credits</summary><p>Music: <span id="musicCredits"></span> (<a href="https://opentracks.com/" target="_blank" rel="noopener">DOVA-SYNDROME / OpenTracks</a>). Illustrations: <a href="https://www.irasutoya.com/" target="_blank" rel="noopener">いらすとや</a>. Page transition shader adapted from <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a> by HeyGen (Apache 2.0). Visits are counted anonymously, and the visitor flags only use your country.</p></details></footer>
   </div>
@@ -3389,6 +3414,109 @@ const go = i => window.__ahbGo && window.__ahbGo(i);
     setTimeout(enhance, 2500);
   }
 }
+</script>
+
+<script type="module">
+/* Contact page extras: qr-code-styling (MIT) follow card and a Matter.js (MIT) toy box. Both load only when Contact is near. */
+const C = window.CONFIG || {}, $ = s => document.querySelector(s);
+const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let started = false;
+const start = () => {
+  if (started) return; started = true;
+
+  // ---- QR follow card ----
+  const TT = (C.links && C.links.tiktok) || 'https://www.tiktok.com/@ahbangkun';
+  load('https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js').then(() => {
+    const opts = { type: 'svg', data: TT, image: 'logo-mark.png', margin: 6,
+      qrOptions: { errorCorrectionLevel: 'H' },
+      dotsOptions: { type: 'rounded', color: '#3b3548' }, backgroundOptions: { color: '#fffcf9' },
+      cornersSquareOptions: { type: 'extra-rounded', color: '#7f6fc9' }, cornersDotOptions: { type: 'dot', color: '#c9708f' },
+      imageOptions: { margin: 6, imageSize: .42, hideBackgroundDots: true } };
+    const qr = new window.QRCodeStyling({ ...opts, width: 224, height: 224 });
+    qr.append($('#qrBox'));
+    $('#qrDl').addEventListener('click', () => new window.QRCodeStyling({ ...opts, type: 'canvas', width: 1024, height: 1024, margin: 40 }).download({ name: 'ahbangkun-tiktok-qr', extension: 'png' }));
+  }).catch(() => { $('#qrCard').hidden = true; });
+
+  // ---- Toy box ----
+  const cv = $('#toyCanvas'); if (!cv) return;
+  load('https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js').then(() => {
+    const M = window.Matter, { Engine, Bodies, Composite, Mouse, MouseConstraint, Events, Body } = M;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    let W = 0, H = 0, walls = [];
+    const engine = Engine.create({ enableSleeping: true }); engine.gravity.y = 1;
+    const ctx = cv.getContext('2d');
+    const size = () => {
+      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cv.setAttribute('data-pixel-ratio', dpr);
+      Composite.remove(engine.world, walls);
+      const o = { isStatic: true }; walls = [Bodies.rectangle(W / 2, H + 30, W * 2, 60, o), Bodies.rectangle(-30, H / 2, 60, H * 4, o), Bodies.rectangle(W + 30, H / 2, 60, H * 4, o)];
+      Composite.add(engine.world, walls);
+    };
+    size();
+    const r = W < 500 ? 26 : 34;
+    const list = (C.models || []).slice(0, W < 500 ? 9 : 14);
+    const toys = list.map((m, i) => {
+      const b = Bodies.circle(30 + Math.random() * (W - 60), -40 - i * 55, r * (.85 + Math.random() * .3), { restitution: .35, friction: .4, frictionAir: .015, density: .002 });
+      b.toy = m; const im = new Image(); im.onload = () => { if (!raf) draw(); }; b.img = im;
+      const setSrc = () => { if (m.thumb && !im.src) im.src = m.thumb; };
+      setSrc(); b.retry = setSrc; return b;
+    });
+    const logo = Bodies.circle(W / 2, -40 - toys.length * 55, r * 1.1, { restitution: .35, friction: .4, frictionAir: .015 }); logo.img = new Image(); logo.img.onload = () => { if (!raf) draw(); }; logo.img.src = 'logo-mark.png'; logo.isLogo = true;
+    const all = [...toys, logo];
+    Composite.add(engine.world, all);
+    if (reduced) { all.forEach((b, i) => Body.setPosition(b, { x: 40 + (i * 2.2 * r) % (W - 80), y: H - r - Math.floor(i * 2.2 * r / (W - 80)) * 2 * r })); for (let i = 0; i < 240; i++) Engine.update(engine, 1000 / 60); }
+
+    const mouse = Mouse.create(cv);
+    cv.removeEventListener('wheel', mouse.mousewheel); cv.removeEventListener('mousewheel', mouse.mousewheel); cv.removeEventListener('DOMMouseScroll', mouse.mousewheel);
+    const mc = MouseConstraint.create(engine, { mouse, constraint: { stiffness: .2, render: { visible: false } } });
+    Composite.add(engine.world, mc);
+
+    // tap (not drag) on a toy opens that model on the 3D page
+    let down = null;
+    Events.on(mc, 'mousedown', () => { down = { x: mouse.position.x, y: mouse.position.y, t: performance.now(), b: M.Query.point(all, mouse.position)[0] }; wake(); });
+    Events.on(mc, 'mouseup', () => {
+      if (!down) return; const d = Math.hypot(mouse.position.x - down.x, mouse.position.y - down.y);
+      if (d < 6 && performance.now() - down.t < 350 && down.b && down.b.toy) {
+        const m = down.b.toy; window.__ahbGo && window.__ahbGo(2); setTimeout(() => window.__ahbSelectModel && window.__ahbSelectModel(m, true), 350);
+      }
+      down = null;
+    });
+
+    const draw = () => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      for (const b of all) {
+        const R = b.circleRadius, { x, y } = b.position;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(b.angle);
+        ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.closePath();
+        ctx.shadowColor = 'rgba(127,111,201,.25)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+        ctx.fillStyle = b.isLogo ? '#fffcf9' : (b.toy && /pink/.test(b.toy.c) ? '#f9d3df' : /mint/.test((b.toy || {}).c) ? '#cdeedd' : /peach/.test((b.toy || {}).c) ? '#ffe0c9' : /sky/.test((b.toy || {}).c) ? '#cfe6f7' : '#d9d0f6');
+        ctx.fill(); ctx.shadowColor = 'transparent'; ctx.clip();
+        const im = b.img;
+        if (b.retry) b.retry();
+        if (im && im.complete && im.naturalWidth) {
+          if (b.isLogo) { const w = R * 1.5, h = w * im.naturalHeight / im.naturalWidth; ctx.drawImage(im, -w / 2, -h / 2, w, h); }
+          else { const s = Math.max(2 * R / im.naturalWidth, 2 * R / im.naturalHeight); ctx.drawImage(im, -im.naturalWidth * s / 2, -im.naturalHeight * s / 2, im.naturalWidth * s, im.naturalHeight * s); }
+        }
+        ctx.restore();
+        ctx.beginPath(); ctx.arc(x, y, R - 1, 0, Math.PI * 2); ctx.lineWidth = 2; ctx.strokeStyle = '#fffcf9'; ctx.stroke();
+      }
+    };
+    // the loop runs only while something moves, then sleeps
+    let raf = 0, last = 0;
+    const tick = t => {
+      Engine.update(engine, Math.min(32, t - (last || t)) || 16.7); last = t; draw();
+      const moving = all.some(b => !b.isSleeping) || mc.body;
+      raf = moving ? requestAnimationFrame(tick) : 0; if (!raf) last = 0;
+    };
+    const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const ro = new ResizeObserver(() => { if (Math.abs(cv.clientWidth - W) > 2 || Math.abs(cv.clientHeight - H) > 2) { size(); all.forEach(b => { M.Sleeping.set(b, false); if (b.position.x > W - 10) Body.setPosition(b, { x: W - 40, y: 0 }); }); wake(); } });
+    ro.observe(cv);
+    draw(); wake();
+    // redraw once the model pictures arrive
+  }).catch(() => { $('#toybox').hidden = true; });
+};
+addEventListener('ahb-page', e => { if (e.detail === 9) start(); });
+if (location.hash === '#contact') setTimeout(start, 300);
 </script>
 </body>
 </html>
