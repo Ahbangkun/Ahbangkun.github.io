@@ -506,7 +506,7 @@ return true;
 <div class="contact">
 <div>
 <div class="socials reveal" id="socials"></div>
-<p class="official-note reveal"><b>Official accounts only.</b> The links above are my only accounts. My YouTube is <a href="https://www.youtube.com/@ahbangkun665" target="_blank" rel="noopener">@ahbangkun665</a>. The YouTube channel @ahbangkun is <b>not me</b>.</p>
+<p class="official-note reveal"><b>Official accounts only.</b> The links above are my only accounts. My YouTube is <a href="https://www.youtube.com/@ahbangkun665" target="_blank" rel="noopener">@ahbangkun665</a>. Any other account using my name is not me.</p>
 </div>
 <div class="reveal">
 <article class="card dm" id="dmBox">
@@ -1615,8 +1615,8 @@ a: () => `The main tool is <b>Blender</b> for 3D modeling and animation (it's fr
 { id: 'models', label: 'Free 3D models', k: ['model', 'sketchfab', '3d', 'download', 'free', 'belt', 'weapon', 'device', 'best model', 'popular model'],
 a: () => `There are ${liveModels()} 3D models on ${link(L.sketchfab, 'Sketchfab')}, most free to download. Popular ones: ${(C.models || []).slice(0, 4).map(m => esc(m.title)).join(', ')}. Ask me about any of them by name!` + acts(go('models')),
 more: () => `Some more: ${(C.models || []).slice(4, 10).map(m => esc(m.title)).join(', ')}.` + acts(link(L.sketchfab, 'All models on Sketchfab ↗')) },
-{ id: 'fake', label: 'Official accounts', k: ['fake', 'impersonat', 'real account', 'official account', 'scam', 'is this you', 'youtube @ahbangkun', 'copy account', 'other channel'],
-a: () => `Ahbangkun's only YouTube is ${link('https://www.youtube.com/@ahbangkun665', '@ahbangkun665')}. The YouTube channel <b>@ahbangkun</b> is <b>not</b> him. The real accounts are the ones listed on the Contact page of this site.` + acts(go('contact')) },
+{ id: 'fake', label: 'Official accounts', k: ['fake', 'impersonat', 'real account', 'official account', 'scam', 'is this you', 'copy account', 'other channel'],
+a: () => `Ahbangkun's only YouTube is ${link('https://www.youtube.com/@ahbangkun665', '@ahbangkun665')}. Any other account using his name is not him. The real accounts are the ones listed on the Contact page of this site.` + acts(go('contact')) },
 { id: 'featured', label: 'Featured', k: ['collab', 'collaboration', 'featured', 'magni', 'dezmond', 'holostars', 'hololive', 'kanae', 'nijisanji', 'vtuber company', 'sonic', 'escape from the city', 'fall guys', 'kanauru'],
 a: () => `Ahbangkun's work has been used with credit by VTubers: the <b>3D model of Magni Dezmond</b> (HOLOSTARS EN) in his official "Escape From The City" Sonic cover MV, and a <b>stream thumbnail illustration</b> for <b>Kanae</b> (NIJISANJI)'s Fall Guys stream. ${link('https://www.youtube.com/watch?v=yhz2uQJDY30', 'Watch the MV')} · ${link('https://www.youtube.com/watch?v=DqtMDuJdLbA', 'Kanae stream')}` + acts(go('home')) },
 { id: 'tiktok', label: 'TikTok', k: ['tiktok', 'followers', 'viral', 'most viewed', 'popular video', 'famous', 'views', 'likes', 'best video'],
