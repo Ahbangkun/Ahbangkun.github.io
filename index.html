@@ -2177,9 +2177,10 @@ const RATING_TOPIC = 'ahbangkun-ratings-k7q2';
 const mk = (box, src, title) => { const f = document.createElement('iframe'); f.src = src; f.title = title; f.allow = 'autoplay'; box.appendChild(f); return f; };
 const claw = document.getElementById('cmClaw'), sel = document.getElementById('cmType'), picked = document.getElementById('cmPicked');
 if (claw && sel) {
-const io = new IntersectionObserver(es => { if (!es.some(x => x.isIntersecting)) return; io.disconnect();
-claw.hidden = false; mk(claw, 'gacha/components/claw/index.html', 'Claw picker: choose a commission type'); claw.closest('.cm-box').classList.add('cm-claw-on'); }, { rootMargin: '100px' });
-io.observe(sel);
+let on = false;
+const go = () => { if (on) return; on = true; claw.hidden = false; mk(claw, 'gacha/components/claw/index.html', 'Claw picker: choose a commission type'); claw.closest('.cm-box').classList.add('cm-claw-on'); };
+addEventListener('ahb-page', e => { if (e.detail === 8) setTimeout(go, 1200); });
+if (location.hash === '#commissions') setTimeout(go, 2500);
 }
 const sw = document.getElementById('jbSwitch'); let swFrame = null, fromToggle = false;
 if (sw) {
