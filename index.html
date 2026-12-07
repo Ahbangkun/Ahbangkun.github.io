@@ -1175,9 +1175,9 @@ footer.fine .credits p{margin-top:6px}
       </article>
       <div class="side">
         <article class="card persona reveal">
-          <button class="pz-art" id="pzArt" aria-label="Open Abg-kun full size"><img id="pzImg" data-src="vtuber/abg-kun.webp" alt="Abg-kun, Ahbangkun's character, in a black and green suit with a red scarf and red visor" width="760" height="1080"></button>
+          <button class="pz-art" id="pzArt" aria-label="Open the Ahbangkun character art full size"><img id="pzImg" data-src="vtuber/abg-kun.webp" alt="Ahbangkun as a character, in a black and green suit with a red scarf and red visor" width="760" height="1080"></button>
           <div class="pz-tx">
-            <h3 class="pz-name">Abg-kun</h3>
+            <h3 class="pz-name">Ahbangkun</h3>
             <p>My character, commissioned art.</p>
             <button class="pz-toggle" id="pzToggle" aria-pressed="false">Take the visor off</button>
             <a class="pz-credit" href="https://www.tiktok.com/@maruu_yuh" target="_blank" rel="noopener">Art by @maruu_yuh</a>
@@ -1688,7 +1688,7 @@ footer.fine .credits p{margin-top:6px}
     $('#kpiDl').textContent = fmt(d.downloads); $('#kpiDlLbl').textContent = 'downloads · ' + d.title;
   });
 
-  /* ---------- Abg-kun (character art, commissioned) ---------- */
+  /* ---------- Ahbangkun character art (commissioned) ---------- */
   {
     const A = 'vtuber/abg-kun.webp', B = 'vtuber/abg-kun-noglasses.webp', img = $('#pzImg'), tg = $('#pzToggle');
     if (img && tg) {
@@ -1701,7 +1701,7 @@ footer.fine .credits p{margin-top:6px}
       });
       $('#pzArt').addEventListener('click', () => {
         const big = (img.getAttribute('src') || A).replace('.webp', '-big.webp');
-        if (window.__ahbOpenOne) window.__ahbOpenOne(big, 1407, 2000, 'Abg-kun · art by <a href="https://www.tiktok.com/@maruu_yuh" target="_blank" rel="noopener">@maruu_yuh</a>');
+        if (window.__ahbOpenOne) window.__ahbOpenOne(big, 1407, 2000, 'Ahbangkun · art by <a href="https://www.tiktok.com/@maruu_yuh" target="_blank" rel="noopener">@maruu_yuh</a>');
         else window.open(big, '_blank', 'noopener');
       });
     }
@@ -2855,7 +2855,7 @@ start();
     { id: 'webtoon', label: 'Comics', k: ['webtoon', 'comic', 'series', 'story', 'canvas', 'read', 'manga', 'episode'],
       a: () => `Three WEBTOON Canvas series: ${(C.webtoons || []).map(w => `<b>${esc(w.title)}</b> (${esc((w.genre || '').toLowerCase())})`).join(', ')}. You can read them right here. Ask me about one by name!` + acts(go('webtoon')) },
     { id: 'art', label: 'Art', k: ['art', 'drawing', 'draw', 'fan art', 'fanart', 'illustration', 'sketch', 'paint', 'vtuber', 'oc', 'original character'],
-      a: () => `Fan art of anime, VTubers and tokusatsu, posted on ${link(L.twitter, 'X')} and ${link(L.instagram, 'Instagram')}. (No original characters, it's all fan art.) The Art page collects them.` + acts(go('art')) },
+      a: () => `Fan art of anime, VTubers and tokusatsu, posted on ${link(L.twitter, 'X')} and ${link(L.instagram, 'Instagram')}. The Art page collects them. My own character art, commissioned from @maruu_yuh, is on the About page.` + acts(go('art')) },
     { id: 'fandom', label: 'Favourites', k: ['favorite', 'favourite', 'fav', 'like', 'fandom', 'kamen rider', 'ultraman', 'sentai', 'tokusatsu', 'anime', 'gundam', 'one piece', 'kaiju', 'kagurabachi', 'ryukendo', 'ichi the witch', 'suka', 'love'],
       a: () => `Favourite fandoms: Kamen Rider, Ultraman, Super Sentai, Gundam, One Piece, Kaiju No. 8, Kagurabachi, Ryukendo and Ichi the Witch. Tokusatsu is the big one! 🦗` },
     { id: 'skills', label: 'Skills', k: ['skill', 'can he', 'animation', 'animate', '2d', 'coding', 'code', 'storyboard', 'good at', 'talent'],
@@ -3145,7 +3145,7 @@ for (const [id, link] of [['cmSign', null], ['homeSign', '.idwrap .shop-sign']])
       i => `${esc(ART[i].date)} · <a href="${esc(ART[i].url)}" target="_blank" rel="noopener">view on ${ART[i].from === 'IG' ? 'Instagram' : 'X'}</a>`))
       .catch(() => { b.dispatchEvent(new CustomEvent('ahb-fallback', { bubbles: true })); window.__ahbShowArt && window.__ahbShowArt(+b.dataset.i); });
   }, true);
-  window.__ahbOpenOne = (src, width, height, cap) => getPswp().then(P => open(P, [{ src, width, height, alt: 'Abg-kun' }], 0, () => cap)).catch(() => window.open(src, '_blank', 'noopener'));
+  window.__ahbOpenOne = (src, width, height, cap) => getPswp().then(P => open(P, [{ src, width, height, alt: 'Ahbangkun character art' }], 0, () => cap)).catch(() => window.open(src, '_blank', 'noopener'));
   document.addEventListener('click', e => {
     const im = e.target.closest && e.target.closest('#reader img'); if (!im || !im.naturalWidth) return;
     const all = [...im.parentElement.querySelectorAll('img')].filter(x => x.naturalWidth);
