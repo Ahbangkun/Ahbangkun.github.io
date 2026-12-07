@@ -862,9 +862,11 @@ body.is-comm-closed .cm-sign-css .w-closed,body.is-comm-closed .cm-sign-css .s-c
 /* page transition veil (shader adapted from HyperFrames by HeyGen, Apache 2.0) */
 #veil{position:fixed;inset:0;width:100vw;height:100vh;z-index:55;pointer-events:none;opacity:0;visibility:hidden}
 #veil.on{opacity:1;visibility:visible}
+.pager{transition:opacity .18s ease}
+.pager.fading{opacity:0}
 
 /* ===== open-source add-ons: Splitting.js titles, PhotoSwipe, confetti ===== */
-.split-me.splitting .char{display:inline-block;opacity:0;transform:translateY(.55em) rotate(6deg);transition:opacity .45s ease calc(var(--char-index)*28ms + .1s),transform .6s cubic-bezier(.2,.9,.3,1.35) calc(var(--char-index)*28ms + .1s)}
+.split-me.splitting .char{display:inline-block;opacity:0;transform:translateY(.15em);transition:opacity .35s ease calc(var(--char-index)*14ms),transform .35s ease calc(var(--char-index)*14ms)}
 .page.seen .split-me.splitting .char{opacity:1;transform:none}
 .split-me.splitting .whitespace{display:inline}
 @media (prefers-reduced-motion:reduce){.split-me.splitting .char{transition:none;opacity:1;transform:none}}
@@ -1782,8 +1784,13 @@ footer.fine .credits p{margin-top:6px}
   const go = i => {
     i = Math.max(0, Math.min(N - 1, i));
     const motionOk = !reduced && (!window.__ahbMotion || window.__ahbMotion());
-    if (motionOk && i !== idx && window.__ahbVeil && window.__ahbVeil(() => pager.scrollTo({ left: i * pager.clientWidth, behavior: 'instant' }))) return;
-    pager.scrollTo({ left: i * pager.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+    // calm page change: a quick soft fade instead of sliding or warping across pages
+    if (motionOk && i !== idx) {
+      pager.classList.add('fading');
+      setTimeout(() => { pager.scrollTo({ left: i * pager.clientWidth, behavior: 'instant' }); requestAnimationFrame(() => pager.classList.remove('fading')); }, 140);
+      return;
+    }
+    pager.scrollTo({ left: i * pager.clientWidth, behavior: 'instant' });
   };
   const update = () => {
     if (!pager.clientWidth) return;
