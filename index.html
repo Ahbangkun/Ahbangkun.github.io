@@ -179,8 +179,8 @@ return true;
 <img class="kv-blink hv-v" src="vtuber/blink-v.webp" alt="" /><img class="kv-blink hv-n" src="vtuber/blink-n.webp" alt="" loading="lazy" />
 </span>
 </button>
-<button type="button" class="kv-artist" data-artist aria-haspopup="dialog" aria-label="Character art by Maruu Murooma, open artist profile">
-<img src="vtuber/artist-maruu.webp" alt="" width="400" height="400" loading="lazy" /><span><small>Character art by</small>Maruu Murooma</span><i aria-hidden="true">✦</i>
+<button type="button" class="kv-artist" data-artist aria-haspopup="dialog" aria-label="Character commissioned from Maruu Murooma, open artist profile">
+<img src="vtuber/artist-maruu.webp" alt="" width="400" height="400" loading="lazy" /><span><small>Commissioned from</small>Maruu Murooma</span><i aria-hidden="true">✦</i>
 </button>
 <div class="kv-info reveal">
 <div class="eyebrow">3D Artist · Sarawak, Malaysia <span class="official-tag" title="This is the official website of @ahbangkun">✓ Official site</span></div>
@@ -818,7 +818,7 @@ tg.setAttribute('aria-pressed', off); tg.textContent = off ? 'Put the visor on' 
 });
 $('#pzArt').addEventListener('click', () => {
 const big = (img.getAttribute('src') || A).replace('-face.webp', '-big.webp');
-if (window.__ahbOpenOne) window.__ahbOpenOne(big, 1407, 2000, 'Ahbangkun · art by <a href="https://www.tiktok.com/@maruu_yuh" target="_blank" rel="noopener">@maruu_yuh</a>');
+if (window.__ahbOpenOne) window.__ahbOpenOne(big, 1407, 2000, 'Ahbangkun · commissioned from <a href="https://www.tiktok.com/@maruu_yuh" target="_blank" rel="noopener">@maruu_yuh</a>');
 else window.open(big, '_blank', 'noopener');
 });
 }
@@ -1651,7 +1651,7 @@ a: () => `On ${link(L.youtube, 'YouTube')} and ${link(L.instagram, 'Instagram')}
 { id: 'webtoon', label: 'Comics', k: ['webtoon', 'comic', 'series', 'story', 'canvas', 'read', 'manga', 'episode'],
 a: () => `Three WEBTOON Canvas series: ${(C.webtoons || []).map(w => `<b>${esc(w.title)}</b> (${esc((w.genre || '').toLowerCase())})`).join(', ')}. You can read them right here. Ask me about one by name!` + acts(go('webtoon')) },
 { id: 'art', label: 'Art', k: ['art', 'drawing', 'draw', 'fan art', 'fanart', 'illustration', 'sketch', 'paint', 'vtuber', 'oc', 'original character'],
-a: () => `Fan art of anime, VTubers and tokusatsu, posted on ${link(L.twitter, 'X')} and ${link(L.instagram, 'Instagram')}. The Art page collects them. My character art on the Home page was drawn by Maruu Murooma (@maruu_yuh); tap the credit on Home to see their profile card.` + acts(go('art')) },
+a: () => `Fan art of anime, VTubers and tokusatsu, posted on ${link(L.twitter, 'X')} and ${link(L.instagram, 'Instagram')}. The Art page collects them. I commissioned Maruu Murooma (@maruu_yuh) to draw my character on the Home page; tap the credit on Home to see their profile card.` + acts(go('art')) },
 { id: 'fandom', label: 'Favourites', k: ['favorite', 'favourite', 'fav', 'like', 'fandom', 'kamen rider', 'ultraman', 'sentai', 'tokusatsu', 'anime', 'gundam', 'one piece', 'kaiju', 'kagurabachi', 'ryukendo', 'ichi the witch', 'suka', 'love'],
 a: () => `Favourite fandoms: Kamen Rider, Ultraman, Super Sentai, Gundam, One Piece, Kaiju No. 8, Kagurabachi, Ryukendo and Ichi the Witch. Tokusatsu is the big one! 🦗` },
 { id: 'skills', label: 'Skills', k: ['skill', 'can he', 'animation', 'animate', '2d', 'coding', 'code', 'storyboard', 'good at', 'talent'],
@@ -2042,7 +2042,7 @@ art.replaceWith(wrap);
 tg.textContent = 'View full art'; tg.removeAttribute('aria-pressed');
 const fresh = tg.cloneNode(true); tg.replaceWith(fresh);
 fresh.addEventListener('click', () => {
-const big = 'vtuber/abg-kun-big.webp', cap = 'Ahbangkun · art by <a href="https://www.tiktok.com/@maruu_yuh" target="_blank" rel="noopener">@maruu_yuh</a>';
+const big = 'vtuber/abg-kun-big.webp', cap = 'Ahbangkun · commissioned from <a href="https://www.tiktok.com/@maruu_yuh" target="_blank" rel="noopener">@maruu_yuh</a>';
 window.__ahbOpenOne ? window.__ahbOpenOne(big, 1407, 2000, cap) : window.open(big, '_blank', 'noopener');
 });
 const hint = document.createElement('span'); hint.className = 'pz-hint'; hint.textContent = 'Drag the picture to lift the visor.';
@@ -2334,8 +2334,8 @@ b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !=
 </div>
 </div>
 <div class="ap-work">
-<img src="vtuber/abg-kun-face.webp" alt="Ahbangkun character art by Maruu Murooma" width="560" height="796" loading="lazy" />
-<p><b>Drew my character</b>The Ahbangkun art on this site is a commission by Maruu.</p>
+<img src="vtuber/abg-kun-face.webp" alt="Ahbangkun character, commissioned from Maruu Murooma" width="560" height="796" loading="lazy" />
+<p><b>I commissioned Maruu to draw my character</b>The Ahbangkun character on this site was drawn by Maruu as a commission.</p>
 </div>
 <div class="ap-btns">
 <a class="btn dark" href="https://www.tiktok.com/@maruu_yuh" target="_blank" rel="noopener">TikTok</a>
