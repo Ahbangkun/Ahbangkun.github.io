@@ -297,6 +297,15 @@ h2.title{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.1;margin
    04 TIKTOK
 ================================================================ */
 .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px}
+.newest{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 16px;padding:10px 16px 10px 10px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);text-align:left;cursor:pointer;font:inherit;color:inherit}
+.newest .nw-th{flex:none;width:64px;aspect-ratio:3/4;border-radius:12px;background:var(--sky) center/cover;position:relative}
+.newest .nw-th::after{content:"";position:absolute;inset:0;margin:auto;width:26px;height:26px;border-radius:50%;background:rgba(255,252,249,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6v12l10-6z' fill='%233b3548'/%3E%3C/svg%3E") center/14px no-repeat}
+.newest .nw-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.newest .nw-tag{align-self:flex-start;font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--pink);color:var(--ink)}
+.newest b{font-size:16px;line-height:1.25}
+.newest small{font-size:12px;color:var(--muted)}
+.newest:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(127,111,201,.2)}
+.newest{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
 .clip{position:relative;aspect-ratio:9/14;border-radius:16px;overflow:hidden;cursor:pointer;background:var(--c,var(--pink));border:1px solid var(--line);box-shadow:var(--shadow);text-align:left}
 .clip .img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .5s}
 .clip:hover .img{transform:scale(1.03)}
@@ -1100,8 +1109,8 @@ footer.fine .credits p{margin-top:6px}
       <h1 class="reveal"><span class="split-me">Ahbangkun</span><span class="sub">Blender 3D Artist &amp; <em>Digital Creator</em></span></h1>
       <p class="bio reveal">Tokusatsu and anime 3D models made in Blender: transformation belts, devices, weapons and characters from Kamen Rider, Ultraman and Super Sentai. Shared on TikTok, YouTube and Sketchfab, with low-poly 3D commissions by request.</p>
       <div class="stats reveal">
-        <div class="stat"><b>65.8K</b><span>TikTok followers</span></div>
-        <div class="stat"><b>1.7M</b><span>TikTok likes</span></div>
+        <div class="stat"><b>65.7K</b><span>TikTok followers</span></div>
+        <div class="stat"><b>1.8M</b><span>TikTok likes</span></div>
         <div class="stat"><b class="js-modelcount">82</b><span>3D models</span></div>
       </div>
       <div class="cta reveal">
@@ -1220,6 +1229,7 @@ footer.fine .credits p{margin-top:6px}
 <section class="page" id="tiktok" aria-label="TikTok">
   <div class="page-inner">
     <h2 class="title reveal split-me">Most-watched on TikTok</h2>
+    <button class="newest reveal" id="newest" hidden></button>
     <div class="clips reveal" id="clips"></div>
     <div class="under reveal">
       <span class="fine">Tap a video to play it here.</span>
@@ -1469,7 +1479,7 @@ footer.fine .credits p{margin-top:6px}
 <!-- ================================================================
      CONTENT CONFIG: edit everything here
 ================================================================ -->
-<script src="data.js?v=1aa07ff1"></script>
+<script src="data.js?v=7099a23a"></script>
 
 <!-- ================================================================
      UI SCRIPT
@@ -1661,6 +1671,13 @@ footer.fine .credits p{margin-top:6px}
   });
 
   /* ---------- TikTok clips + modal ---------- */
+  if (C.latest && C.latest.id) {
+    const nb = $('#newest'), L0 = C.latest;
+    nb.hidden = false; nb.setAttribute('aria-label', `Play my newest video: ${L0.title}`);
+    nb.innerHTML = `<span class="nw-th"></span><span class="nw-tx"><span class="nw-tag">Newest</span><b>${esc(L0.title)}</b><small>Just posted on TikTok</small></span>`;
+    window.__ahbLater('tiktok', () => { $('.nw-th', nb).style.backgroundImage = `url("tiktok/${L0.id}.jpg")`; });
+    nb.addEventListener('click', () => openClip(L0));
+  }
   const clips = $('#clips');
   C.clips.forEach((c, i) => {
     const b = document.createElement('button');
@@ -2795,7 +2812,7 @@ start();
       a: () => `There are ${liveModels()} 3D models on ${link(L.sketchfab, 'Sketchfab')}, most free to download. Popular ones: ${(C.models || []).slice(0, 4).map(m => esc(m.title)).join(', ')}. Ask me about any of them by name!` + acts(go('models')),
       more: () => `Some more: ${(C.models || []).slice(4, 10).map(m => esc(m.title)).join(', ')}.` + acts(link(L.sketchfab, 'All models on Sketchfab ↗')) },
     { id: 'tiktok', label: 'TikTok', k: ['tiktok', 'followers', 'viral', 'most viewed', 'popular video', 'famous', 'views', 'likes', 'best video'],
-      a: () => `On ${link(L.tiktok, 'TikTok')}: 65.8K followers and 1.7M likes. Top videos: ${(C.clips || []).slice(0, 3).map(c => `<b>${esc(c.title)}</b> (${esc(c.views)})`).join(', ')}.` + acts(go('tiktok')),
+      a: () => `On ${link(L.tiktok, 'TikTok')}: 65.7K followers and 1.8M likes. Top videos: ${(C.clips || []).slice(0, 3).map(c => `<b>${esc(c.title)}</b> (${esc(c.views)})`).join(', ')}.` + acts(go('tiktok')),
       more: () => `More popular TikToks: ${(C.clips || []).slice(3, 9).map(c => `${esc(c.title)} (${esc(c.views)})`).join(', ')}.` },
     { id: 'videos', label: 'Videos', k: ['youtube', 'video', 'gaming', 'game', 'pubg', 'gta', 'valheim', 'zomboid', 'montage', 'edit', 'editing', 'stream', 'live', 'play'],
       a: () => `On ${link(L.youtube, 'YouTube')} and ${link(L.instagram, 'Instagram')}: 3D animations, art and gaming videos, from PUBG montages to Valheim and Project Zomboid with friends.` + acts(go('videos')) },

@@ -161,6 +161,8 @@ window.CONFIG = {
     { uid:"950e86316a3941e9bfe715c800f2d780", title:"Fuusouken Hayate", fr:"Kamen Rider", views:818, downloads:73, likes:null, desc:"Transformation device and weapon of Kamen Rider Kenzan.", c:"var(--mint)" }
   ],
 
+  // newest TikTok, shown above the most-watched list (cover saved as tiktok/<id>.jpg)
+  latest: { id:"7716206528935595284", title:"Kamen Rider Datt", c:"var(--sky)" },
   clips: [
     { id:"7282407111328320775", title:"Kamen Rider Wizard",                views:"1.1M",   c:"var(--pink)" },
     { id:"7422849752791911687", title:"Kamen Rider Valen",                 views:"914.2K", c:"var(--lav)" },
