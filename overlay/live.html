@@ -45,7 +45,7 @@ a{color:#111}a:hover{color:#333}
 <div id="linkDot" title="TikFinity not connected" style="position: absolute; right: 8px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: #888; border: 2px solid #111; z-index: 9"></div>
   <div aria-hidden="true" style="position: absolute; inset: 0; clip-path: path(evenodd, 'M0 0H1920V1080H0Z M30 96V906H1470V96Z'); overflow: hidden">
   <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(135deg, #E6198C 0%, #C21283 55%, #7B2CF0 100%)"></div>
-    <div aria-hidden="true" style="position: absolute; left: 600px; top: -600px; width: 2200px; height: 2200px; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(123,44,240,0.55) 0 70px, transparent 70px 150px); animation: spin 90s linear infinite"></div>
+    <div aria-hidden="true" style="position: absolute; left: 600px; top: -600px; width: 2200px; height: 2200px; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(123,44,240,0.55) 0 70px, transparent 70px 150px)"></div>
     <div aria-hidden="true" class="ht" style="position: absolute; left: -100px; top: 560px; width: 900px; height: 700px; transform: rotate(-12deg); opacity: .35"></div>
     <div aria-hidden="true" class="ht" style="position: absolute; right: -120px; top: -120px; width: 760px; height: 520px; transform: rotate(10deg); opacity: .3"></div>
     <div aria-hidden="true" style="position: absolute; left: 980px; top: 760px; width: 1300px; height: 180px; background: #FFE600; transform: rotate(-14deg); box-shadow: 0 -14px 0 #111111, 0 14px 0 #111111"></div>
@@ -281,5 +281,8 @@ if (CFG.test) {
   fit(); addEventListener('resize',fit);
 })();
 </script>
-</body>
+<script id="shadowfix">
+document.querySelectorAll('[style*="drop-shadow(10px 10px 0 #111)"]').forEach(w=>{const c=w.firstElementChild;if(!c)return;const cp=c.style.clipPath;if(!cp)return;
+ w.style.filter='none';const s=document.createElement('div');s.style.cssText='position:absolute;inset:0;background:#111;transform:translate(10px,10px);clip-path:'+cp;w.insertBefore(s,c);});
+</script></body>
 </html>

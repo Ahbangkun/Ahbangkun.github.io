@@ -236,5 +236,8 @@ if (CFG.test) {
   }, 3500);
 }
 </script>
-</body>
+<script id="shadowfix">
+document.querySelectorAll('[style*="drop-shadow(10px 10px 0 #111)"]').forEach(w=>{const c=w.firstElementChild;if(!c)return;const cp=c.style.clipPath;if(!cp)return;
+ w.style.filter='none';const s=document.createElement('div');s.style.cssText='position:absolute;inset:0;background:#111;transform:translate(10px,10px);clip-path:'+cp;w.insertBefore(s,c);});
+</script></body>
 </html>
