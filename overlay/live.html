@@ -266,5 +266,20 @@ if (CFG.test) {
     let i=0; setInterval(()=>{add({nickname:N[i%N.length],uniqueId:N[i%N.length],comment:T[(i*3)%T.length],isModerator:i%7===0});i++},1400); }
 })();
 </script>
+<style id="npcss">.npbox{position:relative;overflow:hidden;padding:0!important}.npbox iframe{position:absolute;left:0;top:0;border:0;background:transparent;transform-origin:0 0;pointer-events:none}</style>
+<script id="npjs">
+(function(){
+  const P=new URLSearchParams(location.search); const url=P.get('np')||'https://widget.nowplaying.site/IaPki7UBmpCBqYNs';
+  if(url==='off') return;
+  const chip=[...document.querySelectorAll('.chip')].find(c=>/♪/.test(c.textContent)); if(!chip) return;
+  const box=chip.parentElement.querySelector('.mp.slot'); if(!box) return;
+  box.classList.add('npbox'); box.textContent='';
+  const VW=+(P.get('npw')||420), VH=+(P.get('nph')||110);
+  const f=document.createElement('iframe'); f.src=url; f.width=VW; f.height=VH; f.setAttribute('allowtransparency','true'); f.scrolling='no';
+  box.appendChild(f);
+  function fit(){const r=box.getBoundingClientRect(); const s=Math.min(r.width/VW,r.height/VH); f.style.transform='scale('+s+')'; f.style.left=((r.width-VW*s)/2)+'px'; f.style.top=((r.height-VH*s)/2)+'px';}
+  fit(); addEventListener('resize',fit);
+})();
+</script>
 </body>
 </html>
