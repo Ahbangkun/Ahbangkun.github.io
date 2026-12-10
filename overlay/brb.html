@@ -286,12 +286,16 @@ if (CFG.test) {
   const VW=+(P.get('npw')||700), VH=+(P.get('nph')||180);
   const f=document.createElement('iframe'); f.src=url; f.width=VW; f.height=VH; f.setAttribute('allowtransparency','true'); f.scrolling='no';
   box.appendChild(f);
-  function fit(){const r=box.getBoundingClientRect(); const s=Math.min(r.width/VW,r.height/VH); f.style.transform='scale('+s+')'; f.style.left=((r.width-VW*s)/2)+'px'; f.style.top=((r.height-VH*s)/2)+'px';}
+  function fit(){const r={width:box.clientWidth,height:box.clientHeight}; const s=Math.min(r.width/VW,r.height/VH); f.style.transform='scale('+s+')'; f.style.left=((r.width-VW*s)/2)+'px'; f.style.top=((r.height-VH*s)/2)+'px';}
   fit(); addEventListener('resize',fit);
 })();
 </script>
 <script id="shadowfix">
 document.querySelectorAll('[style*="drop-shadow(10px 10px 0 #111)"]').forEach(w=>{const c=w.firstElementChild;if(!c)return;const cp=c.style.clipPath;if(!cp)return;
  w.style.filter='none';const s=document.createElement('div');s.style.cssText='position:absolute;inset:0;background:#111;transform:translate(10px,10px);clip-path:'+cp;w.insertBefore(s,c);});
+</script><script id="autofit">
+(function(){const st=document.body.firstElementChild;if(!st)return;document.documentElement.style.overflow=document.body.style.overflow='hidden';document.body.style.margin='0';
+st.style.transformOrigin='0 0';function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=s===1?'':'scale('+s+')';}
+fit();addEventListener('resize',fit);})();
 </script></body>
 </html>

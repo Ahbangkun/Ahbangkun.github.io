@@ -269,5 +269,9 @@ if (CFG.test) {
 <script id="shadowfix">
 document.querySelectorAll('[style*="drop-shadow(10px 10px 0 #111)"]').forEach(w=>{const c=w.firstElementChild;if(!c)return;const cp=c.style.clipPath;if(!cp)return;
  w.style.filter='none';const s=document.createElement('div');s.style.cssText='position:absolute;inset:0;background:#111;transform:translate(10px,10px);clip-path:'+cp;w.insertBefore(s,c);});
+</script><script id="autofit">
+(function(){const st=document.body.firstElementChild;if(!st)return;document.documentElement.style.overflow=document.body.style.overflow='hidden';document.body.style.margin='0';
+st.style.transformOrigin='0 0';function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=s===1?'':'scale('+s+')';}
+fit();addEventListener('resize',fit);})();
 </script></body>
 </html>
