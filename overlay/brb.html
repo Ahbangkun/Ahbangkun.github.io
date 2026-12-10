@@ -92,7 +92,7 @@ a{color:#111}a:hover{color:#333}
     <div style="position: absolute; inset: 0; background: #FFFFFF; clip-path: polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)"></div>
     <div style="position: absolute; inset: 6px; background: #15131C; clip-path: polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%); padding: 18px 20px; box-sizing: border-box; display: flex; flex-direction: row; align-items: center; gap: 16px">
       <div class="chip" style="align-self: flex-start; background: #E6198C; padding: 6px 18px"><span class="dg" style="font-size: 20px; color: #FFFFFF">♪ NOW PLAYING</span></div>
-      <div class="mp slot" style="height: 52px; flex: 1;  display: flex; align-items: center; justify-content: center; font-size: 20px; color: rgba(255,255,255,0.4)"></div>
+      <div class="mp slot" style="height: 76px; flex: 1;  display: flex; align-items: center; justify-content: center; font-size: 20px; color: rgba(255,255,255,0.4)"></div>
     </div>
   </div>
   <div class="stk" style="left: 1250px; top: 90px; width: 210px; height: 210px; --r: -10deg; animation-delay: 0s; z-index: 4">
@@ -284,7 +284,7 @@ if (CFG.test) {
   const chip=[...document.querySelectorAll('.chip')].find(c=>/♪/.test(c.textContent)); if(!chip) return;
   const box=chip.parentElement.querySelector('.mp.slot'); if(!box) return;
   box.classList.add('npbox'); box.textContent='';
-  const VW=+(P.get('npw')||420), VH=+(P.get('nph')||110);
+  const VW=+(P.get('npw')||700), VH=+(P.get('nph')||180);
   const f=document.createElement('iframe'); f.src=url; f.width=VW; f.height=VH; f.setAttribute('allowtransparency','true'); f.scrolling='no';
   box.appendChild(f);
   function fit(){const r=box.getBoundingClientRect(); const s=Math.min(r.width/VW,r.height/VH); f.style.transform='scale('+s+')'; f.style.left=((r.width-VW*s)/2)+'px'; f.style.top=((r.height-VH*s)/2)+'px';}

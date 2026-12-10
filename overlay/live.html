@@ -74,12 +74,12 @@ a{color:#111}a:hover{color:#333}
       <div class="mp slot" style="flex: 1;  display: flex; align-items: center; justify-content: center; font-size: 20px; color: rgba(255,255,255,0.4)"></div>
     </div>
   </div>
-  <div aria-hidden="true" style="position: absolute; left: 1520.0px; top: 570.0px; width: 140px; height: 140px; border-radius: 50%; background: repeating-radial-gradient(circle, #151515 0 6px, #262626 6px 8px); box-shadow: inset 0 0 0 6px #000; animation: spin 6s linear infinite">
+  <div aria-hidden="true" style="display:none; position: absolute; left: 1520.0px; top: 570.0px; width: 140px; height: 140px; border-radius: 50%; background: repeating-radial-gradient(circle, #151515 0 6px, #262626 6px 8px); box-shadow: inset 0 0 0 6px #000; animation: spin 6s linear infinite">
     <div style="position: absolute; left: 18%; top: 10%; width: 22%; height: 8%; border-radius: 50%; background: rgba(255,255,255,0.12); transform: rotate(-30deg)"></div>
     <div style="position: absolute; left: 31%; top: 31%; width: 38%; height: 38%; border-radius: 50%; background: conic-gradient(#E6198C 0 25%, #7B2CF0 0 50%, #E6198C 0 75%, #7B2CF0 0)"></div>
   </div>
-  <div style="position: absolute; left: 1520.0px; top: 570.0px; width: 140px; height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2"></div>
-  <div style="position: absolute; left: 1680px; top: 580px; width: 210px; height: 130px; z-index: 3; filter: drop-shadow(10px 10px 0 #111)">
+  <div style="position: absolute; left: 1520.0px; top: 570.0px; width: 140px; height: 140px; display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 2"></div>
+  <div style="position: absolute; left: 1500px; top: 580px; width: 390px; height: 130px; z-index: 3; filter: drop-shadow(10px 10px 0 #111)">
     <div style="position: absolute; inset: 0; background: #FFFFFF; clip-path: polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)"></div>
     <div style="position: absolute; inset: 6px; background: #15131C; clip-path: polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%); padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
       <div class="chip" style="align-self: flex-start; background: #E6198C; padding: 6px 18px"><span class="dg" style="font-size: 16px; color: #FFFFFF">♪ BGM</span></div>
@@ -273,8 +273,8 @@ if (CFG.test) {
   if(url==='off') return;
   const chip=[...document.querySelectorAll('.chip')].find(c=>/♪/.test(c.textContent)); if(!chip) return;
   const box=chip.parentElement.querySelector('.mp.slot'); if(!box) return;
-  box.classList.add('npbox'); box.textContent='';
-  const VW=+(P.get('npw')||420), VH=+(P.get('nph')||110);
+  box.classList.add('npbox'); chip.style.display='none'; box.textContent='';
+  const VW=+(P.get('npw')||700), VH=+(P.get('nph')||180);
   const f=document.createElement('iframe'); f.src=url; f.width=VW; f.height=VH; f.setAttribute('allowtransparency','true'); f.scrolling='no';
   box.appendChild(f);
   function fit(){const r=box.getBoundingClientRect(); const s=Math.min(r.width/VW,r.height/VH); f.style.transform='scale('+s+')'; f.style.left=((r.width-VW*s)/2)+'px'; f.style.top=((r.height-VH*s)/2)+'px';}
