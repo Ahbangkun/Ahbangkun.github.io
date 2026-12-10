@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Ahbangkun · Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@800;900&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}#chat{position:absolute;inset:0;padding:16px!important}#chat .tx{background:rgba(21,19,28,.88)}</style>
+<script>const P=new URLSearchParams(location.search);const CFG={ws:P.get('ws')||'ws://localhost:21213',test:P.has('test')};</script>
+</head><body><div id="chat"></div><style id="chatcss">
+.chatbox{position:relative;overflow:hidden;display:flex!important;flex-direction:column;justify-content:flex-end!important;align-items:stretch!important;gap:10px;padding:10px 8px;color:#fff;
+ -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 70px);mask-image:linear-gradient(to bottom,transparent 0,#000 70px)}
+.cm{display:flex;gap:10px;align-items:flex-start;animation:cmin .35s cubic-bezier(.2,1.4,.4,1) both;will-change:transform}
+.cm .av{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid var(--c);background:#2a2733 center/cover;transform:rotate(-4deg)}
+.cm .bd{min-width:0;flex:1}
+.cm .nm{display:inline-block;font-family:'Dela Gothic One',sans-serif;font-size:16px;color:#111;background:var(--c);padding:2px 10px 3px;transform:skewX(-10deg);margin-bottom:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm .nm span{display:inline-block;transform:skewX(10deg)}
+.cm .tx{font-family:'M PLUS 1p',sans-serif;font-weight:800;font-size:21px;line-height:1.3;color:#fff;word-wrap:break-word;overflow-wrap:anywhere;background:rgba(255,255,255,.06);border-left:4px solid var(--c);padding:5px 10px 6px;border-radius:0 10px 10px 10px}
+.cm.mod .nm::after{content:" ★"}
+@keyframes cmin{from{opacity:0;transform:translateX(40px) scale(.9)}to{opacity:1;transform:none}}
+</style>
+<script id="chatjs">
+(function(){
+  const box=document.getElementById('chat');
+  if(!box) return;
+  box.classList.add('chatbox'); box.textContent='';
+  const COLS=['#FFE600','#19E6E6','#FF4FB0','#9B5CFF','#7CFF4F','#FF8A1F'];
+  const col=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return COLS[Math.abs(h)%COLS.length]};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const MAX=14;
+  function add(d){
+    const text=String(d.comment||'').trim(); if(!text) return;
+    const name=d.nickname||d.uniqueId||'viewer', pic=d.profilePictureUrl||(d.userDetails&&d.userDetails.profilePictureUrls&&d.userDetails.profilePictureUrls[0])||'';
+    const el=document.createElement('div'); el.className='cm'+(d.isModerator?' mod':'');
+    el.style.setProperty('--c',col(d.uniqueId||name));
+    el.innerHTML='<div class="av"'+(pic?' style="background-image:url(&quot;'+esc(pic)+'&quot;)"':'')+'></div><div class="bd"><div class="nm"><span>'+esc(name)+'</span></div><div class="tx">'+esc(text.slice(0,200))+'</div></div>';
+    box.appendChild(el);
+    while(box.children.length>MAX) box.firstElementChild.remove();
+    while(box.children.length>1 && box.scrollHeight>box.clientHeight+2) box.firstElementChild.remove();
+  }
+  (function connect(){let ws;try{ws=new WebSocket(CFG.ws)}catch(e){return setTimeout(connect,5000)}
+    ws.onclose=()=>setTimeout(connect,5000); ws.onerror=()=>{try{ws.close()}catch(e){}};
+    ws.onmessage=m=>{let j;try{j=JSON.parse(m.data)}catch(e){return} if(j.event==='chat'){try{add(j.data||{})}catch(e){}}};})();
+  if(CFG.test){ const N=['sakura_draws','kenji.exe','mochi','ryu_ryu','ahb_fan01','neko-chan'],T=['first time here!! love the art 🔥','what brush is that?','ARGH the shading is so good','hi from KL 👋','when is the next webtoon chapter?','wkwkwk','that visor tho 😎','can you draw my cat next'];
+    let i=0; setInterval(()=>{add({nickname:N[i%N.length],uniqueId:N[i%N.length],comment:T[(i*3)%T.length],isModerator:i%7===0});i++},1400); }
+})();
+</script>
+</body></html>
