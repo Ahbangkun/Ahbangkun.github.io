@@ -72,7 +72,7 @@ const CFG = {
   minutes: +(Q.get('minutes') || 0),              // countdown length
   heart: (Q.get('heart') || 'Heart Me').toLowerCase(),   // the Fan Club gift
   art: Q.get('art') !== '0',                             // art=0 hides the character (VTube / veadotube model instead)
-  next: Q.get('next') || '[DAY · TIME]',                 // next stream, shown on the ending screen
+  next: Q.get('next') || "Follow so you won\u2019t miss it ♥",                 // next stream, shown on the ending screen
   poseEvery: +(Q.get('pose') || 20),                     // seconds between automatic pose changes
   test: Q.get('test') === '1',                           // test=1 plays fake viewer events for previewing
   debug: Q.get('debug') === '1'                          // debug=1 shows the TikFinity connection light
