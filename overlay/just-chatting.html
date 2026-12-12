@@ -473,7 +473,7 @@ if (CFG.test) {
     for(const w of [...W.values()]){
       if(now-w.seen>LIFE){remove(w);continue;}
       if(w.pause>0){w.pause--; w.el.classList.remove('walk');}
-      else{ w.el.classList.add('walk'); w.x+=w.dir*w.sp*2;
+      else{ w.el.classList.add('walk'); w.x+=w.dir*w.sp*3.2;
         if(w.x<0){w.x=0;w.dir=1} if(w.x>LW-50){w.x=LW-50;w.dir=-1}
         if(Math.random()<.008){w.pause=20+(Math.random()*60|0)} if(Math.random()<.004){w.dir*=-1} }
       w.el.classList.toggle('flip',w.dir<0);
