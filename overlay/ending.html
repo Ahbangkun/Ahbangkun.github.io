@@ -15,7 +15,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transpa
 .stk{position:absolute;display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;border:3px solid #111;border-radius:10px;padding:4px 14px;box-shadow:0 0 0 4px #fff,6px 6px 0 4px #111;white-space:nowrap}
 .tag{display:inline-flex;align-items:center;gap:8px;border:3px solid #111;border-radius:10px;padding:2px 12px}
 .big{-webkit-text-stroke:4px #111;paint-order:stroke fill;text-shadow:6px 6px 0 #111,11px 11px 0 #2BE38A}
-.grid{background:#fff linear-gradient(rgba(15,169,104,.16) 1.5px,transparent 1.5px) 0 0/22px 22px,linear-gradient(90deg,rgba(15,169,104,.16) 1.5px,transparent 1.5px) 0 0/22px 22px!important}
+.grid{background:linear-gradient(rgba(15,169,104,.16) 1.5px,transparent 1.5px) 0 0/22px 22px,linear-gradient(90deg,rgba(15,169,104,.16) 1.5px,transparent 1.5px) 0 0/22px 22px,#fff!important}
 .bub{position:absolute;box-sizing:border-box;background:#fff;border:4px solid #111;border-radius:40px;box-shadow:6px 6px 0 #111;padding:16px 26px;font-size:24px;line-height:1.35;z-index:9;text-align:center}
 .bub::after{content:'';position:absolute;width:26px;height:26px;background:#fff;border-right:4px solid #111;border-bottom:4px solid #111;bottom:-17px;transform:rotate(45deg)}
 .bub.r::after{right:60px}.bub.l::after{left:60px}
@@ -47,30 +47,48 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transpa
 </style></head><body>
 <div class="root">
 <div id="linkDot" style="position:absolute;right:8px;top:8px;width:10px;height:10px;border-radius:50%;background:#888;z-index:30"></div>
+<style>
+.side{position:absolute;left:0;top:0;width:560px;height:1000px;box-sizing:border-box;border:5px solid #111;border-left:0;border-top:0;border-radius:0 0 46px 0;
+ background:linear-gradient(rgba(15,169,104,.18) 1.5px,transparent 1.5px) 0 0/24px 24px,linear-gradient(90deg,rgba(15,169,104,.18) 1.5px,transparent 1.5px) 0 0/24px 24px,#fff;
+ box-shadow:8px 8px 0 #111;z-index:6}
+.gbox{position:absolute;box-sizing:border-box;background:#fff;border:4px solid #111;border-radius:26px;box-shadow:6px 6px 0 #111}
+.gtab{position:absolute;left:50%;transform:translateX(-50%);top:-20px;background:#111;color:#fff;border-radius:14px 14px 0 0;padding:4px 22px;font-family:'Dela Gothic One',sans-serif;font-size:17px;white-space:nowrap}
+.pill{display:flex;align-items:center;gap:12px;height:50px;box-sizing:border-box;background:#111;color:#fff;border:4px solid #111;border-radius:26px;padding:0 20px 0 4px;box-shadow:0 0 0 4px #fff,5px 5px 0 4px #111;font-family:'Dela Gothic One',sans-serif;font-size:18px;white-space:nowrap}
+.pill i{font-style:normal;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #111;font-size:16px;color:#111}
+.rbtn{position:absolute;width:96px;height:96px;border-radius:50%;box-sizing:border-box;background:#fff;border:4px solid #111;box-shadow:5px 5px 0 #111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:'Dela Gothic One',sans-serif;z-index:8}
+.rbtn b{font-size:30px;line-height:1;font-weight:400}.rbtn span{font-size:13px;background:#111;color:#fff;border-radius:8px;padding:1px 7px}
+.badge{position:absolute;z-index:9;text-align:center}
+.badge .jp{font-family:'Dela Gothic One',sans-serif;font-size:110px;line-height:1;color:#fff;-webkit-text-stroke:5px #111;paint-order:stroke fill;text-shadow:7px 7px 0 #FF2A3D,12px 12px 0 #111}
+.badge .en{display:inline-block;margin-top:-6px;background:#FFE600;border:4px solid #111;border-radius:14px;padding:2px 18px;font-family:'Dela Gothic One',sans-serif;font-size:30px;box-shadow:5px 5px 0 #111;transform:rotate(-3deg)}
+.vout{position:absolute;left:4px;top:40px;writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Dela Gothic One',sans-serif;font-size:58px;color:transparent;-webkit-text-stroke:2px rgba(17,17,17,.22);white-space:nowrap;z-index:7}
+</style>
 <svg aria-hidden="true" style="position:absolute;inset:0" viewBox="0 0 1920 1080" preserveAspectRatio="none"><rect width="1920" height="1080" fill="#F6F1E8"/><polygon points="0,610 1000,180 1160,250 0,900" fill="#FF2A3D"/><polygon points="0,930 1180,300 1215,320 0,975" fill="#111"/><polygon points="1240,1080 1920,330 1920,560 1470,1080" fill="#12B870"/><polygon points="1430,1080 1920,620 1920,660 1480,1080" fill="#FFE600"/><polygon points="1350,0 1920,0 1920,180 1520,0" fill="#111"/><polygon points="560,1080 760,820 800,840 640,1080" fill="#FFE600" stroke="#111" stroke-width="4"/><polygon points="300,0 420,0 260,240 200,220" fill="#12B870" stroke="#111" stroke-width="4"/><text x="960" y="1010" text-anchor="middle" font-family="Dela Gothic One" font-size="250" fill="none" stroke="#111" stroke-width="3" opacity=".16" transform="rotate(-7 960 900)">AHBANGKUN</text><text x="980" y="330" text-anchor="middle" font-family="Dela Gothic One" font-size="160" fill="none" stroke="#111" stroke-width="2.5" opacity=".1" transform="rotate(-7 960 300)">配信中 LIVE</text><path d="M1500 150l40-60 10 40 40-50" fill="none" stroke="#FF2A3D" stroke-width="8" stroke-linejoin="round"/><path d="M110 300l40-60 10 40 40-50" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round"/></svg>
 <div class="bg" style="background:radial-gradient(circle,rgba(17,17,17,.14) 1.7px,transparent 2.2px) 0 0/18px 18px;opacity:.9"></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 72% 55%,rgba(17,17,17,.05) 0 1deg,transparent 1deg 5deg)"></div>
 <div class="chk" style="right:0;top:84px;width:24px;height:960px;opacity:.9"></div>
-<div style="position:absolute;left:32px;top:22px;width:1856px;height:58px;box-sizing:border-box;background:#fff;border:4px solid #111;border-radius:16px;box-shadow:6px 6px 0 #111;display:flex;align-items:center;gap:16px;padding:0 10px 0 8px;z-index:6"><span class="tag dg" style="background:#FF2A3D;font-size:20px">live</span><span class="dg" style="font-size:18px;display:flex;align-items:center;gap:8px"><span class="blink" style="width:12px;height:12px;border-radius:50%;background:#FF2E4D;border:2px solid #111"></span>STREAM END</span><span style="flex:1;height:10px;border-radius:6px;background:repeating-linear-gradient(90deg,#111 0 3px,transparent 3px 9px);opacity:.25"></span><span class="dg" style="font-size:22px;letter-spacing:.04em">AHBANGKUN<span style="color:#0FA968"> CHANNEL</span></span><span class="chk" style="position:relative;display:inline-block;width:72px;height:24px;border:3px solid #111;border-radius:6px"></span><span style="width:30px;height:30px;border-radius:50%;background:#2BE38A;border:3px solid #111;display:inline-flex;align-items:center;justify-content:center;font:900 15px 'M PLUS 1p';color:#111">–</span><span style="width:30px;height:30px;border-radius:50%;background:#FFE600;border:3px solid #111;display:inline-flex;align-items:center;justify-content:center;font:900 15px 'M PLUS 1p';color:#111">○</span><span style="width:30px;height:30px;border-radius:50%;background:#FF5A5A;border:3px solid #111;display:inline-flex;align-items:center;justify-content:center;font:900 15px 'M PLUS 1p';color:#111">✕</span></div>
-<div class="focus" style="left:60px;top:130px;width:1160px;height:360px;border-radius:30px;box-shadow:0 0 0 6px #fff,12px 12px 0 6px #111;transform:rotate(-1.5deg)"></div>
-<div class="dg big" style="position:absolute;left:100px;top:150px;font-size:140px;line-height:1;color:#FFE600;transform:rotate(-3deg);z-index:4">THANKS</div>
-<div class="dg big" style="position:absolute;left:220px;top:300px;font-size:110px;line-height:1;color:#fff;transform:rotate(-3deg);z-index:4;white-space:nowrap">FOR WATCHING!</div>
-<div class="stk dg wob" style="left:900px;top:110px;background:#FFE600;color:#111;font-size:32px;transform:rotate(8deg);--r:8deg;z-index:7">おつかれ!</div>
-<div class="card" style="left:80px;top:580px;width:520px;height:200px;padding:20px 24px;z-index:6;display:flex;flex-direction:column;justify-content:center;gap:8px"><span class="tag dg" style="background:#FF2A3D;font-size:18px;align-self:flex-start">♥ HEART ME TODAY</span><span class="dg num big" style="font-size:96px;line-height:1;color:#FF2A3D"><span data-b="count"></span> ♥</span></div>
-<div class="card" style="left:640px;top:580px;width:560px;height:200px;padding:20px 24px;z-index:6;display:flex;flex-direction:column;justify-content:center;gap:12px;background:#FFE600"><span class="tag dg" style="background:#fff;font-size:18px;align-self:flex-start">NEXT STREAM</span><span class="dg" style="font-size:52px;line-height:1.05" data-b="next"></span></div>
-<div class="stk dg wob" style="left:90px;top:840px;background:#fff;color:#111;font-size:18px;transform:rotate(-2deg);--r:-2deg;z-index:7"><span style="color:#0FA968">TIKTOK</span> @ahbangkun</div>
-<div class="stk dg wob" style="left:380px;top:840px;background:#fff;color:#111;font-size:18px;transform:rotate(2deg);--r:2deg;z-index:7"><span style="color:#0FA968">YOUTUBE</span> @ahbangkun665</div>
-<div class="stk dg wob" style="left:670px;top:840px;background:#fff;color:#111;font-size:18px;transform:rotate(-1deg);--r:-1deg;z-index:7"><span style="color:#0FA968">X</span> @Ahbangkun</div>
-<div class="stk dg wob" style="left:960px;top:840px;background:#fff;color:#111;font-size:18px;transform:rotate(1deg);--r:1deg;z-index:7"><span style="color:#0FA968">DISCORD</span> Ahbangkun's Hideout</div>
-<div class="tape" style="left:600px;top:930px;width:600px;height:28px;transform:rotate(2deg);z-index:7"></div>
-<svg aria-hidden="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:3;pointer-events:none" viewBox="0 0 1920 1080"><polygon points="1930,520 1832,555 1916,616 1813,622 1876,704 1775,680 1813,777 1722,726 1731,829 1659,755 1638,857 1590,765 1542,857 1521,755 1449,829 1458,726 1367,777 1405,680 1304,704 1367,622 1264,616 1348,555 1250,520 1348,485 1264,424 1367,418 1304,336 1405,360 1367,263 1458,314 1449,211 1521,285 1542,183 1590,275 1638,183 1659,285 1731,211 1722,314 1813,263 1775,360 1876,336 1813,418 1916,424 1832,485" fill="#FFE600" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg>
-<div data-art class="bob" style="position:absolute;left:1270px;top:130px;width:620px;z-index:5"><img id="art" class="cut" data-pose="2" src="img/ahbangkun-wink.png" alt="Ahbangkun" style="width:620px;display:block;animation:swapin .4s ease-out"></div>
-<div class="bub r wob" style="left:1230px;top:92px;width:340px;--r:-2deg"><span id="bubt">Thanks for hanging out!</span></div>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:4;pointer-events:none" viewBox="0 0 1920 1080"><polygon points="1579,495 1454,539 1561,617 1429,625 1510,730 1381,700 1429,823 1314,758 1325,890 1233,795 1207,925 1145,807 1083,925 1057,795 965,890 976,758 861,823 909,700 780,730 861,625 729,617 836,539 711,495 836,451 729,373 861,365 780,260 909,290 861,167 976,232 965,100 1057,195 1083,65 1145,183 1207,65 1233,195 1325,100 1314,232 1429,167 1381,290 1510,260 1429,365 1561,373 1454,451" fill="#FFE600" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg>
+<div class="side"></div>
+<div class="vout">Stream : 01 Ahbangkun Channel</div>
+<div style="position:absolute;left:80px;top:28px;display:flex;align-items:center;gap:16px;z-index:8"><div style="width:96px;height:96px;border-radius:50%;border:4px solid #111;box-shadow:0 0 0 5px #FF2A3D,4px 4px 0 5px #111;background:url(img/avatar.png) center/cover"></div><div><div style="display:flex;align-items:center;gap:10px;border-bottom:3px solid #111;padding-bottom:4px"><span class="dg" style="font-size:30px">ahbangkun</span><span style="font-size:22px">✎</span></div><div style="display:flex;gap:8px;margin-top:8px"><span class="tag dg" style="background:#FF2A3D;color:#fff;font-size:15px"><span class="blink">●</span>&nbsp;OFFLINE</span><span class="tag dg" style="background:#FFE600;font-size:15px">Lv.MAX</span></div></div></div>
+<svg class="wob" aria-hidden="true" style="position:absolute;z-index:8;left:470px;top:40px;width:40px;height:40px;animation-delay:0s" viewBox="0 0 40 40"><path d="M20 0C22 14 26 18 40 20 26 22 22 26 20 40 18 26 14 22 0 20 14 18 18 14 20 0z" fill="#2BE38A" stroke="#111" stroke-width="2.5"/></svg>
+<div style="position:absolute;left:80px;top:156px;width:430px;z-index:8"><div class="dg" style="font-size:18px;display:flex;align-items:center;gap:8px"><span style="color:#FF2A3D;font-size:26px">♥</span>ファンクラブ <span style="font-size:14px;color:#666">HEART ME</span></div><div style="margin-top:6px;height:30px;border:4px solid #111;border-radius:18px;background:#fff;overflow:hidden;box-shadow:4px 4px 0 #111"><div data-w="hpPct" style="width:0%;height:100%;background:repeating-linear-gradient(45deg,#FF2A3D 0 12px,#ff5a66 12px 24px);transition:width .6s"></div></div></div>
+<div class="gbox" style="left:70px;top:262px;width:450px;height:104px;z-index:8;display:flex;align-items:center;gap:16px;padding:0 20px"><div class="gtab">ミッション</div><div style="width:44px;height:52px;flex:none;border:3px solid #111;border-radius:8px;background:#FFE600;display:flex;align-items:center;justify-content:center;font-size:24px">✎</div><div class="dg" style="font-size:20px;line-height:1.3"><span style="color:#666;font-size:16px">NEXT STREAM</span><br><span data-b="next"></span></div></div>
+<div class="gbox" style="left:70px;top:408px;width:450px;height:370px;z-index:8;background:#161616;overflow:visible"><div class="gtab" style="background:#FF2A3D">コメント COMMENT</div><div style="position:absolute;inset:0;border-radius:22px;overflow:hidden"><div data-chat class="mp slot" style="position:absolute;left:12px;right:12px;top:20px;bottom:10px"></div></div></div>
+<div class="gbox" style="left:70px;top:818px;width:450px;height:150px;z-index:8;overflow:visible;padding:14px"><div class="gtab" style="background:#12B870">イベント ♪ NOW PLAYING</div><div data-np class="mp slot" style="position:absolute;left:14px;right:14px;top:18px;bottom:14px;border-radius:16px;background:#161616"></div></div>
+<div class="stk dg wob" style="left:440px;top:790px;background:#FF2A3D;color:#fff;font-size:16px;transform:rotate(10deg);--r:10deg;z-index:9">BGM</div>
+<div style="position:absolute;left:1010px;top:22px;display:flex;gap:22px;z-index:9"><div class="pill"><i style="background:#12B870">♪</i>TIKTOK @ahbangkun</div><div class="pill"><i style="background:#FF2A3D">▶</i>YT @ahbangkun665</div><div class="pill"><i style="background:#FFE600">✕</i>X @Ahbangkun</div></div>
+<div class="rbtn" style="left:1806px;top:110px"><b style="color:#FF2A3D;-webkit-text-stroke:2px #111">♥</b><span>フォロー</span></div>
+<div class="rbtn" style="left:1806px;top:228px"><b style="color:#FFE600;-webkit-text-stroke:2px #111">🎁</b><span>ギフト</span></div>
+<div class="rbtn" style="left:1806px;top:346px"><b style="color:#12B870;-webkit-text-stroke:2px #111">✉</b><span>Discord</span></div>
+<div data-art class="bob" style="position:absolute;left:760px;top:110px;width:700px;z-index:5"><img id="art" class="cut" data-pose="2" src="img/ahbangkun-wink.png" alt="Ahbangkun" style="width:700px;display:block;animation:swapin .4s ease-out"></div>
+<div class="bub l wob" style="left:1330px;top:330px;width:360px;--r:-2deg"><span id="bubt">Thanks for hanging out!</span></div>
 <script>(function(){const L=["Thanks for hanging out!", "おつかれさま!", "See you next stream ♥", "Follow so you don't miss it!"];let i=0;setInterval(()=>{i=(i+1)%L.length;const s=document.getElementById("bubt");s.textContent=L[i];s.style.animation="none";void s.offsetWidth;s.style.animation=""},7000)})();</script>
-<div class="flt" aria-hidden="true" style="position:absolute;left:1230px;top:500px;font-size:60px;color:#FF2A3D;--r:-10deg;animation-delay:0s;-webkit-text-stroke:3px #111;paint-order:stroke fill;line-height:1">♪</div>
-<svg class="wob" aria-hidden="true" style="position:absolute;left:1240px;top:160px;width:44px;height:44px;animation-delay:0s" viewBox="0 0 40 40"><path d="M20 0C22 14 26 18 40 20 26 22 22 26 20 40 18 26 14 22 0 20 14 18 18 14 20 0z" fill="#fff" stroke="#111" stroke-width="2.5"/></svg>
-<svg class="wob" aria-hidden="true" style="position:absolute;left:70px;top:540px;width:32px;height:32px;animation-delay:0.6s" viewBox="0 0 40 40"><path d="M20 0C22 14 26 18 40 20 26 22 22 26 20 40 18 26 14 22 0 20 14 18 18 14 20 0z" fill="#FFE600" stroke="#111" stroke-width="2.5"/></svg>
-<div class="tabs"><div class="">STARTING</div><div class="">LIVE</div><div class="">JUST CHATTING</div><div class="">BRB</div><div class="on">ENDING</div></div>
+<div class="badge wob" style="left:1420px;top:700px;--r:-4deg"><div class="jp">おつかれ</div><div class="en">Thanks for watching!</div></div>
+<div class="flt" aria-hidden="true" style="position:absolute;left:640px;top:760px;font-size:60px;color:#FF2A3D;--r:-10deg;animation-delay:0s;-webkit-text-stroke:3px #111;paint-order:stroke fill;line-height:1">♪</div>
+<div class="flt" aria-hidden="true" style="position:absolute;left:1700px;top:520px;font-size:50px;color:#12B870;--r:12deg;animation-delay:1.4s;-webkit-text-stroke:3px #111;paint-order:stroke fill;line-height:1">♪</div>
+<svg class="wob" aria-hidden="true" style="position:absolute;left:700px;top:600px;width:40px;height:40px;animation-delay:0.3s" viewBox="0 0 40 40"><path d="M20 0C22 14 26 18 40 20 26 22 22 26 20 40 18 26 14 22 0 20 14 18 18 14 20 0z" fill="#fff" stroke="#111" stroke-width="2.5"/></svg>
+<svg class="wob" aria-hidden="true" style="position:absolute;left:1350px;top:640px;width:32px;height:32px;animation-delay:1s" viewBox="0 0 40 40"><path d="M20 0C22 14 26 18 40 20 26 22 22 26 20 40 18 26 14 22 0 20 14 18 18 14 20 0z" fill="#FFE600" stroke="#111" stroke-width="2.5"/></svg>
+<div class="tabs" style="left:600px;right:30px"><div class="">STARTING</div><div class="">LIVE</div><div class="">JUST CHATTING</div><div class="">BRB</div><div class="on">ENDING</div></div>
 <div id="toast"><span id="toastKind"></span><img id="toastImg" alt=""><span id="toastText"></span></div>
 </div>
 <script>
@@ -105,7 +123,7 @@ function topGifter() { let b = '', v = 0; for (const [k, d] of Object.entries(S.
 function render() {
   const total = CFG.minutes * 60, s = S.secs, u = S.up;
   const V = {
-    clock: s > 0 ? p2(Math.floor(s / 60)) + ':' + p2(s % 60) : '',
+    clock: s > 0 ? p2(Math.floor(s / 60)) + ':' + p2(s % 60) : 'NOW!',
     pct: Math.round((total - s) / total * 100) + '%',
     uptime: p2(Math.floor(u / 3600)) + ':' + p2(Math.floor(u / 60) % 60) + ':' + p2(u % 60),
     count: S.count, goal: CFG.goal, hpPct: Math.min(100, Math.round(S.count / CFG.goal * 100)) + '%',
@@ -202,6 +220,57 @@ if (CFG.test) {
     onEvent('like', { likeCount: 5 + (Math.random() * 30 | 0) }); onEvent('roomUser', { viewerCount: 20 + (Math.random() * 40 | 0) });
   }, 3500);
 }
+</script>
+<style id="npcss">.npbox{position:relative;overflow:hidden;padding:0!important}.npbox iframe{position:absolute;left:0;top:0;border:0;background:transparent;transform-origin:0 0;pointer-events:none}</style>
+<script id="npjs">
+(function(){
+  const P=new URLSearchParams(location.search); const url=P.get('np')||'https://widget.nowplaying.site/IaPki7UBmpCBqYNs';
+  if(url==='off') return;
+  const box=document.querySelector('[data-np]'); if(!box) return;
+  box.classList.add('npbox'); box.textContent='';
+  const VW=+(P.get('npw')||700), VH=+(P.get('nph')||180);
+  const f=document.createElement('iframe'); f.src=url; f.width=VW; f.height=VH; f.setAttribute('allowtransparency','true'); f.scrolling='no';
+  box.appendChild(f);
+  function fit(){const r={width:box.clientWidth,height:box.clientHeight}; const s=Math.min(r.width/VW,r.height/VH); f.style.transform='scale('+s+')'; f.style.left=((r.width-VW*s)/2)+'px'; f.style.top=((r.height-VH*s)/2)+'px';}
+  fit(); addEventListener('resize',fit);
+})();
+</script>
+<style id="chatcss">
+.chatbox{position:relative;overflow:hidden;display:flex!important;flex-direction:column;justify-content:flex-end!important;align-items:stretch!important;gap:10px;padding:10px 8px;color:#fff;
+ -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 70px);mask-image:linear-gradient(to bottom,transparent 0,#000 70px)}
+.cm{display:flex;gap:10px;align-items:flex-start;animation:cmin .35s cubic-bezier(.2,1.4,.4,1) both;will-change:transform}
+.cm .av{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid var(--c);background:#2a2733 center/cover;transform:rotate(-4deg)}
+.cm .bd{min-width:0;flex:1}
+.cm .nm{display:inline-block;font-family:'Dela Gothic One',sans-serif;font-size:16px;color:#111;background:var(--c);padding:2px 10px 3px;transform:skewX(-10deg);margin-bottom:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm .nm span{display:inline-block;transform:skewX(10deg)}
+.cm .tx{font-family:'M PLUS 1p',sans-serif;font-weight:800;font-size:21px;line-height:1.3;color:#fff;word-wrap:break-word;overflow-wrap:anywhere;background:rgba(255,255,255,.06);border-left:4px solid var(--c);padding:5px 10px 6px;border-radius:0 10px 10px 10px}
+.cm.mod .nm::after{content:" ★"}
+@keyframes cmin{from{opacity:0;transform:translateX(40px) scale(.9)}to{opacity:1;transform:none}}
+</style>
+<script id="chatjs">
+(function(){
+  const box=document.querySelector('[data-chat]');
+  if(!box) return;
+  box.classList.add('chatbox'); box.textContent='';
+  const COLS=['#FF4B4B','#3FCF8E','#FFB23F','#F1ECE2','#FF8A5C','#9FE3C2'];
+  const col=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return COLS[Math.abs(h)%COLS.length]};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const MAX=14;
+  function add(d){
+    const text=String(d.comment||'').trim(); if(!text) return;
+    const name=d.nickname||d.uniqueId||'viewer', pic=d.profilePictureUrl||(d.userDetails&&d.userDetails.profilePictureUrls&&d.userDetails.profilePictureUrls[0])||'';
+    const el=document.createElement('div'); el.className='cm'+(d.isModerator?' mod':'');
+    el.style.setProperty('--c',col(d.uniqueId||name));
+    el.innerHTML='<div class="av"'+(pic?' style="background-image:url(&quot;'+esc(pic)+'&quot;)"':'')+'></div><div class="bd"><div class="nm"><span>'+esc(name)+'</span></div><div class="tx">'+esc(text.slice(0,200))+'</div></div>';
+    box.appendChild(el);
+    while(box.children.length>MAX) box.firstElementChild.remove();
+    while(box.children.length>1 && box.scrollHeight>box.clientHeight+2) box.firstElementChild.remove();
+  }
+  const orig=onEvent;
+  onEvent=function(ev,d){ if(ev==='chat'){ try{add(d||{})}catch(e){} return; } return orig.apply(this,arguments); };
+  if(CFG.test){ const N=['sakura_draws','kenji.exe','mochi','ryu_ryu','ahb_fan01','neko-chan'],T=['first time here!! love the art 🔥','what brush is that?','ARGH the shading is so good','hi from KL 👋','when is the next webtoon chapter?','wkwkwk','that visor tho 😎','can you draw my cat next'];
+    let i=0; setInterval(()=>{add({nickname:N[i%N.length],uniqueId:N[i%N.length],comment:T[(i*3)%T.length],isModerator:i%7===0});i++},1400); }
+})();
 </script>
 <script id="autofit">
 (function(){const st=document.body.firstElementChild;if(!st)return;document.documentElement.style.overflow=document.body.style.overflow='hidden';document.body.style.margin='0';
