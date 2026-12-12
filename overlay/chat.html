@@ -162,4 +162,4 @@
     let i=0; setInterval(()=>{add({nickname:N[i%N.length],uniqueId:N[i%N.length],comment:T[(i*3)%T.length],isModerator:i%7===0});i++},1400); }
 })();
 </script>
-</body></html>
+<script id="autoupd">(function(){var v=null;function chk(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){if(!t)return;t=t.trim();if(v===null){v=t;return;}if(t!==v){location.reload();}}).catch(function(){});}chk();setInterval(chk,60000);})();</script></body></html>

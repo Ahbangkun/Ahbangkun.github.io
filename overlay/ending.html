@@ -307,6 +307,7 @@ if (CFG.test) {
     el.style.setProperty('--c',col(d.uniqueId||name));
     el.innerHTML='<div class="av"'+(pic?' style="background-image:url(&quot;'+esc(pic)+'&quot;)"':'')+'></div><div class="bd"><div class="nm"><span>'+esc(name)+'</span></div><div class="tx"><b class="l1"></b><b class="l2"></b><b class="l3"></b><span></span><i></i></div></div>';
     box.appendChild(el);
+    if(window.ahbTTS) try{ahbTTS(name,text)}catch(e){}
     (function(){const P=['polygon(5% 10%,30% 2%,66% 8%,100% 0,96% 55%,100% 100%,60% 92%,24% 100%,6% 90%,6% 64%,0 46%,6% 40%)', 'polygon(6% 0,45% 6%,100% 2%,97% 40%,100% 92%,55% 100%,10% 94%,6% 66%,0 52%,6% 44%)', 'polygon(4% 6%,52% 0,100% 8%,95% 50%,98% 100%,40% 94%,7% 100%,6% 62%,0 40%,7% 36%)'];el.style.setProperty('--poly',P[Math.random()*P.length|0]);el.style.setProperty('--rot',((Math.random()*5-2.5).toFixed(1))+'deg');
       const tier=window.ahbTier?ahbTier(d):'follower'; el.classList.add(tier); if(window.ahbRainbow&&ahbRainbow(d)) el.classList.add('rb');
       if(tier==='guest'){ el.classList.add('vg'); }
@@ -556,6 +557,7 @@ if (CFG.test) {
     if(TTS.q.length>=5) TTS.q.shift();
     TTS.q.push(name+' says, '+msg); ttsNext();
   }
+  window.ahbTTS=ttsSay;
   if(ttsOK()){
     const start=()=>{TTS.on=true;speechSynthesis.getVoices();ttsNext();};
     if(navigator.locks&&navigator.locks.request){ navigator.locks.request('ahb-tts',()=>new Promise(()=>start())).catch(()=>start()); }
@@ -585,7 +587,7 @@ if (CFG.test) {
     d=d||{};
     try{
       const nm=nameOf(d), short=nm.length>18?nm.slice(0,17)+'…':nm;
-      if(ev==='chat'){ if(!(window.ahbBad&&ahbBad(d.comment||''))){ const w=spawn(d); if(w&&window.ahbTier&&ahbTier(d)==='fan') makeFan(w.el); say(w,d.comment||''); ttsSay(nm,d.comment||''); } }
+      if(ev==='chat'){ if(!(window.ahbBad&&ahbBad(d.comment||''))){ const w=spawn(d); if(w&&window.ahbTier&&ahbTier(d)==='fan') makeFan(w.el); say(w,d.comment||''); } }
       else if(ev==='like'){ likeRain(d); }
       else if(ev==='member'){ spawn(d); }
       else if(ev==='gift'){
@@ -618,4 +620,4 @@ d.style.overflow=b.style.overflow='hidden';b.style.margin='0';d.style.width=b.st
 st.style.transformOrigin='0 0';st.style.position='absolute';st.style.left='0';st.style.top='0';
 function fit(){const w=innerWidth||1920,h=innerHeight||1080,s=Math.min(w/1920,h/1080);st.style.transform=Math.abs(s-1)<0.001?'':'scale('+s+')';}
 fit();addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,500);setTimeout(fit,2000);})();
-</script></body></html>
+</script><script id="autoupd">(function(){var v=null;function chk(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){if(!t)return;t=t.trim();if(v===null){v=t;return;}if(t!==v){location.reload();}}).catch(function(){});}chk();setInterval(chk,60000);})();</script></body></html>
