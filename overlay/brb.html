@@ -1,113 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
-<head><meta name="robots" content="noindex">
-<meta charset="utf-8">
-<meta name="viewport" content="width=1920, height=1080">
-<title>Pop · Be Right Back · stream</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@800;900&display=swap">
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=1920, height=1080">
+<title>Ahbangkun · Be Right Back</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@800;900&display=swap" rel="stylesheet">
 <style>
-body{margin:0}
-a{color:#111}a:hover{color:#333}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes eq{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-@keyframes wob{0%,100%{transform:rotate(var(--r)) scale(1)}50%{transform:rotate(var(--r)) scale(1.07)}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes slide{from{background-position:0 0}to{background-position:120px 0}}
-@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-16px) rotate(calc(var(--r) + 8deg))}}
-@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-@keyframes popin{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}10%{transform:translate(-50%,-50%) scale(1.12) rotate(3deg);opacity:1}18%,86%{transform:translate(-50%,-50%) scale(1) rotate(-3deg);opacity:1}100%{transform:translate(-50%,-50%) scale(.7);opacity:0}}
-@keyframes swapin{0%{opacity:0;transform:translateX(30px)}100%{opacity:1;transform:translateX(0)}}
-.btnreset{border:none;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:inherit}
-.btnreset:active{transform:translate(2px,2px)}
-.dg{font-family:'Dela Gothic One',sans-serif}
-.mp{font-family:'M PLUS 1p',sans-serif;font-weight:900}
-.chip{display:inline-block;transform:skewX(-14deg);box-shadow:6px 6px 0 #111}
-.chip>span{display:inline-block;transform:skewX(14deg)}
-.cut{filter:drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(18px 14px 0 #19E6E6)}
-.ht{background-image:radial-gradient(rgba(17,17,17,.28) 2.5px,transparent 3px);background-size:16px 16px}
-.stk{position:absolute;animation:wob 2.2s ease-in-out infinite}
-.fl{position:absolute;animation:float 4s ease-in-out infinite}
-</style>
-<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent}</style>
-<style>
-#toast{position:absolute;left:50%;top:118px;transform:translate(-50%,-160%);z-index:20;display:flex;align-items:stretch;filter:drop-shadow(8px 8px 0 #111);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .3s,visibility .45s}
-#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
-#toast .tk{background:#FFE600;color:#111;font-family:'M PLUS 1p',sans-serif;font-weight:900;font-size:22px;padding:14px 22px;display:flex;align-items:center;gap:10px;clip-path:polygon(0 0,100% 0,92% 100%,0 100%)}
-#toast .tb{background:#111;color:#fff;font-family:'Dela Gothic One',sans-serif;font-size:30px;padding:12px 34px 12px 26px;margin-left:-14px;display:flex;align-items:center;gap:14px;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);max-width:900px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#toast img{width:44px;height:44px;object-fit:contain}
-.slot{border:0 !important;background:rgba(255,255,255,.03);color:transparent !important}
-</style>
-<style id="perf">.cut{will-change:transform;transform:translateZ(0)}[style*="animation"]{will-change:transform}</style></head>
-<body>
-<div style="width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #E6198C; color: #111111">
-<div id="linkDot" title="TikFinity not connected" style="position: absolute; right: 8px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: #888; border: 2px solid #111; z-index: 9"></div>
-  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(135deg, #E6198C 0%, #C21283 55%, #7B2CF0 100%)"></div>
-  <div aria-hidden="true" style="position: absolute; left: -140px; top: -680px; width: 2200px; height: 2200px; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(123,44,240,0.55) 0 70px, transparent 70px 150px)"></div>
-  <div aria-hidden="true" class="ht" style="position: absolute; left: -100px; top: 560px; width: 900px; height: 700px; transform: rotate(-12deg); opacity: .35"></div>
-  <div aria-hidden="true" class="ht" style="position: absolute; right: -120px; top: -120px; width: 760px; height: 520px; transform: rotate(10deg); opacity: .3"></div>
-  <div aria-hidden="true" style="position: absolute; left: 980px; top: 760px; width: 1300px; height: 180px; background: #FFE600; transform: rotate(-14deg); box-shadow: 0 -14px 0 #111111, 0 14px 0 #111111"></div>
-  <div aria-hidden="true" style="position: absolute; left: -200px; top: -60px; width: 900px; height: 90px; background: #A6FF00; transform: rotate(-14deg); opacity: .9"></div>
-  <div aria-hidden="true" class="fl" style="left: 140px; top: 120px; width: 60px; height: 52px; background: #19E6E6; clip-path: polygon(50% 0,100% 100%,0 100%); --r: -12deg; animation-delay: 0.0s"></div>
-  <div aria-hidden="true" class="fl" style="left: 620px; top: 70px; width: 34px; height: 34px; border-radius: 50%; background: #FFE600; --r: 0deg; animation-delay: -0.6s"></div>
-  <div aria-hidden="true" class="fl" style="left: 1180px; top: 90px; width: 90px; height: 30px; background: #FFFFFF; clip-path: polygon(0 60%,20% 0,40% 60%,60% 0,80% 60%,100% 0,100% 40%,80% 100%,60% 40%,40% 100%,20% 40%,0 100%); --r: 20deg; animation-delay: -1.2s"></div>
-  <div aria-hidden="true" class="fl" style="left: 1760px; top: 260px; width: 60px; height: 52px; background: #A6FF00; clip-path: polygon(50% 0,100% 100%,0 100%); --r: 30deg; animation-delay: -1.8s"></div>
-  <div aria-hidden="true" class="fl" style="left: 90px; top: 470px; width: 70px; height: 110px; background: #19E6E6; clip-path: polygon(40% 0,100% 0,62% 42%,95% 42%,20% 100%,40% 55%,5% 55%); --r: -10deg; animation-delay: -2.4s"></div>
-  <div aria-hidden="true" class="fl" style="left: 1840px; top: 620px; width: 34px; height: 34px; border-radius: 50%; background: #19E6E6; --r: 0deg; animation-delay: -3.0s"></div>
-  <div aria-hidden="true" style="position: absolute; left: 0px; top: 300px; width: 640px; height: 260px; display: flex; align-items: center; gap: 7px; ">
-    <div style="flex: 1; height: 30%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.35s ease-in-out 0.0s infinite alternate"></div><div style="flex: 1; height: 77%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.55s ease-in-out -0.7s infinite alternate"></div><div style="flex: 1; height: 54%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.75s ease-in-out -0.4s infinite alternate"></div><div style="flex: 1; height: 31%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.5s ease-in-out -0.1s infinite alternate"></div><div style="flex: 1; height: 78%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.7s ease-in-out -0.8s infinite alternate"></div><div style="flex: 1; height: 55%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.44999999999999996s ease-in-out -0.5s infinite alternate"></div><div style="flex: 1; height: 32%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.6499999999999999s ease-in-out -0.2s infinite alternate"></div><div style="flex: 1; height: 79%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.39999999999999997s ease-in-out -0.9s infinite alternate"></div><div style="flex: 1; height: 56%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.6s ease-in-out -0.6s infinite alternate"></div><div style="flex: 1; height: 33%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.35s ease-in-out -0.3s infinite alternate"></div><div style="flex: 1; height: 80%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.55s ease-in-out 0.0s infinite alternate"></div><div style="flex: 1; height: 57%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.75s ease-in-out -0.7s infinite alternate"></div><div style="flex: 1; height: 34%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.5s ease-in-out -0.4s infinite alternate"></div><div style="flex: 1; height: 81%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.7s ease-in-out -0.1s infinite alternate"></div><div style="flex: 1; height: 58%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.44999999999999996s ease-in-out -0.8s infinite alternate"></div><div style="flex: 1; height: 35%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.6499999999999999s ease-in-out -0.5s infinite alternate"></div><div style="flex: 1; height: 82%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.39999999999999997s ease-in-out -0.2s infinite alternate"></div><div style="flex: 1; height: 59%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.6s ease-in-out -0.9s infinite alternate"></div><div style="flex: 1; height: 36%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.35s ease-in-out -0.6s infinite alternate"></div><div style="flex: 1; height: 83%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.55s ease-in-out -0.3s infinite alternate"></div><div style="flex: 1; height: 60%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.75s ease-in-out 0.0s infinite alternate"></div><div style="flex: 1; height: 37%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.5s ease-in-out -0.7s infinite alternate"></div><div style="flex: 1; height: 84%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.7s ease-in-out -0.4s infinite alternate"></div><div style="flex: 1; height: 61%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.44999999999999996s ease-in-out -0.1s infinite alternate"></div><div style="flex: 1; height: 38%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.6499999999999999s ease-in-out -0.8s infinite alternate"></div><div style="flex: 1; height: 85%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.39999999999999997s ease-in-out -0.5s infinite alternate"></div><div style="flex: 1; height: 62%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.6s ease-in-out -0.2s infinite alternate"></div><div style="flex: 1; height: 39%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.35s ease-in-out -0.9s infinite alternate"></div><div style="flex: 1; height: 86%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.55s ease-in-out -0.6s infinite alternate"></div><div style="flex: 1; height: 63%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.75s ease-in-out -0.3s infinite alternate"></div><div style="flex: 1; height: 40%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.5s ease-in-out 0.0s infinite alternate"></div><div style="flex: 1; height: 87%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.7s ease-in-out -0.7s infinite alternate"></div><div style="flex: 1; height: 64%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.44999999999999996s ease-in-out -0.4s infinite alternate"></div><div style="flex: 1; height: 41%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.6499999999999999s ease-in-out -0.1s infinite alternate"></div>
-  </div>
-  <div aria-hidden="true" style="position: absolute; left: 1280px; top: 300px; width: 640px; height: 260px; display: flex; align-items: center; gap: 7px; flex-direction: row-reverse;">
-    <div style="flex: 1; height: 30%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.35s ease-in-out 0.0s infinite alternate"></div><div style="flex: 1; height: 77%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.55s ease-in-out -0.7s infinite alternate"></div><div style="flex: 1; height: 54%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.75s ease-in-out -0.4s infinite alternate"></div><div style="flex: 1; height: 31%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.5s ease-in-out -0.1s infinite alternate"></div><div style="flex: 1; height: 78%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.7s ease-in-out -0.8s infinite alternate"></div><div style="flex: 1; height: 55%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.44999999999999996s ease-in-out -0.5s infinite alternate"></div><div style="flex: 1; height: 32%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.6499999999999999s ease-in-out -0.2s infinite alternate"></div><div style="flex: 1; height: 79%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.39999999999999997s ease-in-out -0.9s infinite alternate"></div><div style="flex: 1; height: 56%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.6s ease-in-out -0.6s infinite alternate"></div><div style="flex: 1; height: 33%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.35s ease-in-out -0.3s infinite alternate"></div><div style="flex: 1; height: 80%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.55s ease-in-out 0.0s infinite alternate"></div><div style="flex: 1; height: 57%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.75s ease-in-out -0.7s infinite alternate"></div><div style="flex: 1; height: 34%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.5s ease-in-out -0.4s infinite alternate"></div><div style="flex: 1; height: 81%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.7s ease-in-out -0.1s infinite alternate"></div><div style="flex: 1; height: 58%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.44999999999999996s ease-in-out -0.8s infinite alternate"></div><div style="flex: 1; height: 35%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.6499999999999999s ease-in-out -0.5s infinite alternate"></div><div style="flex: 1; height: 82%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.39999999999999997s ease-in-out -0.2s infinite alternate"></div><div style="flex: 1; height: 59%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.6s ease-in-out -0.9s infinite alternate"></div><div style="flex: 1; height: 36%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.35s ease-in-out -0.6s infinite alternate"></div><div style="flex: 1; height: 83%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.55s ease-in-out -0.3s infinite alternate"></div><div style="flex: 1; height: 60%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.75s ease-in-out 0.0s infinite alternate"></div><div style="flex: 1; height: 37%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.5s ease-in-out -0.7s infinite alternate"></div><div style="flex: 1; height: 84%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.7s ease-in-out -0.4s infinite alternate"></div><div style="flex: 1; height: 61%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.44999999999999996s ease-in-out -0.1s infinite alternate"></div><div style="flex: 1; height: 38%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.6499999999999999s ease-in-out -0.8s infinite alternate"></div><div style="flex: 1; height: 85%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.39999999999999997s ease-in-out -0.5s infinite alternate"></div><div style="flex: 1; height: 62%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.6s ease-in-out -0.2s infinite alternate"></div><div style="flex: 1; height: 39%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.35s ease-in-out -0.9s infinite alternate"></div><div style="flex: 1; height: 86%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.55s ease-in-out -0.6s infinite alternate"></div><div style="flex: 1; height: 63%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.75s ease-in-out -0.3s infinite alternate"></div><div style="flex: 1; height: 40%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.5s ease-in-out 0.0s infinite alternate"></div><div style="flex: 1; height: 87%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.7s ease-in-out -0.7s infinite alternate"></div><div style="flex: 1; height: 64%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.44999999999999996s ease-in-out -0.4s infinite alternate"></div><div style="flex: 1; height: 41%; background: #19E6E6; border-radius: 3px; box-shadow: 3px 3px 0 #111; animation: eq 0.6499999999999999s ease-in-out -0.1s infinite alternate"></div>
-  </div>
-  <div aria-hidden="true" style="position: absolute; left: 650.0px; top: 100.0px; width: 620.0px; height: 620.0px; background: #A6FF00; clip-path: polygon(100.0% 50.0%,91.6% 56.0%,98.0% 64.1%,88.2% 67.4%,92.1% 77.0%,81.7% 77.5%,82.7% 87.8%,72.7% 85.3%,70.8% 95.5%,61.8% 90.3%,57.1% 99.5%,50.0% 92.0%,42.9% 99.5%,38.2% 90.3%,29.2% 95.5%,27.3% 85.3%,17.3% 87.8%,18.3% 77.5%,7.9% 77.0%,11.8% 67.4%,2.0% 64.1%,8.4% 56.0%,0.0% 50.0%,8.4% 44.0%,2.0% 35.9%,11.8% 32.6%,7.9% 23.0%,18.3% 22.5%,17.3% 12.2%,27.3% 14.7%,29.2% 4.5%,38.2% 9.7%,42.9% 0.5%,50.0% 8.0%,57.1% 0.5%,61.8% 9.7%,70.8% 4.5%,72.7% 14.7%,82.7% 12.2%,81.7% 22.5%,92.1% 23.0%,88.2% 32.6%,98.0% 35.9%,91.6% 44.0%); animation: spin 30s linear infinite"></div>
-  <div aria-hidden="true" style="position: absolute; left: 680.0px; top: 130.0px; width: 560.0px; height: 560.0px; border-radius: 50%; background: #19E6E6; box-shadow: 0 0 0 10px #111111"></div>
-  <div aria-hidden="true" style="position: absolute; left: 710.0px; top: 160.0px; width: 500px; height: 500px; border-radius: 50%; background: repeating-radial-gradient(circle, #151515 0 6px, #262626 6px 8px); box-shadow: inset 0 0 0 6px #000; animation: spin 6s linear infinite">
-    <div style="position: absolute; left: 18%; top: 10%; width: 22%; height: 8%; border-radius: 50%; background: rgba(255,255,255,0.12); transform: rotate(-30deg)"></div>
-    <div style="position: absolute; left: 31%; top: 31%; width: 38%; height: 38%; border-radius: 50%; background: conic-gradient(#E6198C 0 25%, #7B2CF0 0 50%, #E6198C 0 75%, #7B2CF0 0)"></div>
-  </div>
-  <div style="position: absolute; left: 710.0px; top: 160.0px; width: 500px; height: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2"><div class="dg" style="font-size: 92px; line-height: .9; color: #FFE600; -webkit-text-stroke: 4px #111111; text-shadow: 6px 6px 0 #E6198C; transform: rotate(-8deg)">BREAK</div><div class="dg" style="font-size: 104px; line-height: .9; color: #E6198C; -webkit-text-stroke: 4px #111111; text-shadow: 6px 6px 0 #FFE600; transform: rotate(-8deg) translateX(40px)">TIME!</div><div class="mp" style="font-size: 30px; color: #FFE600; margin-top: 12px; transform: rotate(-8deg) translateX(90px)">休憩中 ★ BE RIGHT BACK</div></div>
-  <div aria-hidden="true" style="position: absolute; left: 1150px; top: 70px; width: 26px; height: 250px; background: #FFFFFF; border: 5px solid #111111; border-radius: 14px; transform: rotate(28deg); transform-origin: top; z-index: 2"></div>
-  <div class="chip" style="position: absolute; left: 40px; top: 40px; background: #FFE600; padding: 10px 26px 10px 20px; z-index: 3"><span class="mp" style="font-size: 30px; color: #111111">◆ 休憩 <span style="font-size: 18px">BREAK TIME</span></span></div>
-  <div style="position: absolute; right: 40px; top: 40px; display: flex; gap: 16px; z-index: 3">
-    <div class="dg" style="display: flex; align-items: center; gap: 12px; background: #111111; color: #FFFFFF; border: 3px solid #FFFFFF; border-radius: 40px; padding: 6px 18px 6px 8px; font-size: 22px"><span style="width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; color: #111111; display: flex; align-items: center; justify-content: center; font-size: 16px">♥</span>HEART ME</div>
-    <div class="dg" style="display: flex; align-items: center; gap: 12px; background: #111111; color: #FFFFFF; border: 3px solid #FFFFFF; border-radius: 40px; padding: 6px 18px 6px 8px; font-size: 22px"><span style="width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; color: #111111; display: flex; align-items: center; justify-content: center; font-size: 16px">@</span>ahbangkun</div>
-  </div>
-  <div style="position: absolute; left: 960px; top: 720px; transform: translateX(-50%); display: flex; align-items: center; gap: 18px; z-index: 4">
-    <div class="dg" style="font-size: 96px; line-height: 1; color: #FFFFFF; -webkit-text-stroke: 5px #111111; text-shadow: 8px 8px 0 #111111;  text-align: center; animation: pulse 1s ease-in-out infinite; white-space: nowrap">BE RIGHT BACK</div>
-  </div>
-  
-  <div data-art style="position: absolute; left: 1440px; top: 470px; width: 470px; animation: bob 3s ease-in-out infinite; z-index: 2">
-      <img id="art" data-pose="2" class="cut" src="img/ahbangkun-wink.png" alt="Ahbangkun" style="width: 470px; display: block; animation: swapin .35s ease-out"></div>
-  <div style="position: absolute; left: 40px; top: 560px; width: 420px; height: 380px; z-index: 3; filter: drop-shadow(10px 10px 0 #111)">
-    <div style="position: absolute; inset: 0; background: #FFFFFF; clip-path: polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%)"></div>
-    <div style="position: absolute; inset: 6px; background: #15131C; clip-path: polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%); padding: 18px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
-      <div class="chip" style="align-self: flex-start; background: #7B2CF0; padding: 6px 18px"><span class="dg" style="font-size: 20px; color: #FFFFFF">CHAT</span></div>
-      <div class="mp slot" style="flex: 1;  display: flex; align-items: center; justify-content: center; font-size: 20px; color: rgba(255,255,255,0.4)"></div>
-    </div>
-  </div>
-  <div style="position: absolute; left: 560px; top: 906px; width: 800px; height: 104px; z-index: 3; filter: drop-shadow(10px 10px 0 #111)">
-    <div style="position: absolute; inset: 0; background: #FFFFFF; clip-path: polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)"></div>
-    <div style="position: absolute; inset: 6px; background: #15131C; clip-path: polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%); padding: 18px 20px; box-sizing: border-box; display: flex; flex-direction: row; align-items: center; gap: 16px">
-      <div class="chip" style="align-self: flex-start; background: #E6198C; padding: 6px 18px"><span class="dg" style="font-size: 20px; color: #FFFFFF">♪ NOW PLAYING</span></div>
-      <div class="mp slot" style="height: 76px; flex: 1;  display: flex; align-items: center; justify-content: center; font-size: 20px; color: rgba(255,255,255,0.4)"></div>
-    </div>
-  </div>
-  <div class="stk" style="left: 1250px; top: 90px; width: 210px; height: 210px; --r: -10deg; animation-delay: 0s; z-index: 4">
-    <div style="position: absolute; inset: 0; background: #111111; clip-path: polygon(100.0% 50.0%,85.1% 58.0%,95.0% 71.7%,78.1% 72.4%,81.2% 89.1%,65.6% 82.4%,61.1% 98.7%,50.0% 86.0%,38.9% 98.7%,34.4% 82.4%,18.8% 89.1%,21.9% 72.4%,5.0% 71.7%,14.9% 58.0%,0.0% 50.0%,14.9% 42.0%,5.0% 28.3%,21.9% 27.6%,18.8% 10.9%,34.4% 17.6%,38.9% 1.3%,50.0% 14.0%,61.1% 1.3%,65.6% 17.6%,81.2% 10.9%,78.1% 27.6%,95.0% 28.3%,85.1% 42.0%); transform: translate(7px,7px)"></div>
-    <div class="dg" style="position: absolute; inset: 0; background: #FFE600; clip-path: polygon(100.0% 50.0%,85.1% 58.0%,95.0% 71.7%,78.1% 72.4%,81.2% 89.1%,65.6% 82.4%,61.1% 98.7%,50.0% 86.0%,38.9% 98.7%,34.4% 82.4%,18.8% 89.1%,21.9% 72.4%,5.0% 71.7%,14.9% 58.0%,0.0% 50.0%,14.9% 42.0%,5.0% 28.3%,21.9% 27.6%,18.8% 10.9%,34.4% 17.6%,38.9% 1.3%,50.0% 14.0%,61.1% 1.3%,65.6% 17.6%,81.2% 10.9%,78.1% 27.6%,95.0% 28.3%,85.1% 42.0%); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 30px; line-height: 1.05; color: #111111">すぐ<br>戻る!</div>
-  </div>
-  <div class="stk" style="left: 520px; top: 120px; width: 180px; height: 180px; --r: 12deg; animation-delay: 0.5s; z-index: 4">
-    <div style="position: absolute; inset: 0; background: #111111; clip-path: polygon(100.0% 50.0%,85.1% 58.0%,95.0% 71.7%,78.1% 72.4%,81.2% 89.1%,65.6% 82.4%,61.1% 98.7%,50.0% 86.0%,38.9% 98.7%,34.4% 82.4%,18.8% 89.1%,21.9% 72.4%,5.0% 71.7%,14.9% 58.0%,0.0% 50.0%,14.9% 42.0%,5.0% 28.3%,21.9% 27.6%,18.8% 10.9%,34.4% 17.6%,38.9% 1.3%,50.0% 14.0%,61.1% 1.3%,65.6% 17.6%,81.2% 10.9%,78.1% 27.6%,95.0% 28.3%,85.1% 42.0%); transform: translate(7px,7px)"></div>
-    <div class="dg" style="position: absolute; inset: 0; background: #19E6E6; clip-path: polygon(100.0% 50.0%,85.1% 58.0%,95.0% 71.7%,78.1% 72.4%,81.2% 89.1%,65.6% 82.4%,61.1% 98.7%,50.0% 86.0%,38.9% 98.7%,34.4% 82.4%,18.8% 89.1%,21.9% 72.4%,5.0% 71.7%,14.9% 58.0%,0.0% 50.0%,14.9% 42.0%,5.0% 28.3%,21.9% 27.6%,18.8% 10.9%,34.4% 17.6%,38.9% 1.3%,50.0% 14.0%,61.1% 1.3%,65.6% 17.6%,81.2% 10.9%,78.1% 27.6%,95.0% 28.3%,85.1% 42.0%); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 40px; line-height: 1.05; color: #111111">BRB</div>
-  </div>
-  <div class="dg" style="position: absolute; left: 1290px; top: 610px; font-size: 52px; line-height: 1; color: #FFE600; -webkit-text-stroke: 4px #111111; text-shadow: 7px 7px 0 #111111; transform: rotate(-8deg); z-index: 4; white-space: nowrap">ちょっと待ってね</div>
-  <div style="position: absolute; left: -40px; width: 2000px; top: 1022px; height: 58px; background: #111111; transform: rotate(0deg); border-top: 5px solid #FFE600; border-bottom: 5px solid #FFE600; display: flex; align-items: center; overflow: hidden; z-index: 4">
-    <div class="mp" style="display: flex; white-space: nowrap; font-size: 28px; color: #FFFFFF; animation: marquee 32s linear infinite"><span style="padding-right: 40px">TIKTOK @ahbangkun ★ YOUTUBE @ahbangkun665 ★ X @Ahbangkun ★ DISCORD Ahbangkun's Hideout ★ HEART ME でファンクラブに参加! ★ TIKTOK @ahbangkun ★ YOUTUBE @ahbangkun665 ★ X @Ahbangkun ★ DISCORD Ahbangkun's Hideout ★ HEART ME でファンクラブに参加! ★ </span><span style="padding-right: 40px">TIKTOK @ahbangkun ★ YOUTUBE @ahbangkun665 ★ X @Ahbangkun ★ DISCORD Ahbangkun's Hideout ★ HEART ME でファンクラブに参加! ★ TIKTOK @ahbangkun ★ YOUTUBE @ahbangkun665 ★ X @Ahbangkun ★ DISCORD Ahbangkun's Hideout ★ HEART ME でファンクラブに参加! ★ </span></div>
-  </div>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+.root{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:'M PLUS 1p',sans-serif;font-weight:800;color:#111}
+.dg{font-family:'Dela Gothic One',sans-serif;font-weight:400}
+.bg{position:absolute;inset:0;background:radial-gradient(circle,rgba(17,17,17,.13) 1.7px,transparent 2.2px) 0 0/18px 18px,linear-gradient(115deg,#B8F227 0 58%,#A6E01A 58% 100%)}
+.chk{position:absolute;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/24px 24px}
+.tape{position:absolute;background:repeating-linear-gradient(45deg,#111 0 14px,#FFE14A 14px 28px);border:3px solid #111;box-shadow:0 0 0 4px #fff}
+.frm{position:absolute;box-sizing:border-box;border:5px solid #111;border-radius:26px;box-shadow:0 0 0 6px #fff,10px 10px 0 6px #111}
+.pnl{position:absolute;box-sizing:border-box;background:#1A2410;border:5px solid #111;border-radius:24px;box-shadow:0 0 0 6px #fff,10px 10px 0 6px #111;overflow:hidden}
+.card{position:absolute;box-sizing:border-box;background:#fff;border:4px solid #111;border-radius:20px;box-shadow:8px 8px 0 #111}
+.stk{position:absolute;display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;border:3px solid #111;border-radius:10px;padding:4px 14px;box-shadow:0 0 0 4px #fff,6px 6px 0 4px #111;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:8px;border:3px solid #111;border-radius:10px;padding:2px 12px}
+.big{-webkit-text-stroke:4px #111;paint-order:stroke fill;text-shadow:0 0 0 #fff,5px 5px 0 #111}
+.lbl{font-size:15px;letter-spacing:.14em;color:rgba(17,17,17,.6)}
+.num{font-variant-numeric:tabular-nums}
+.bar{height:16px;border:3px solid #111;border-radius:10px;background:#fff;overflow:hidden}
+.bar>div{height:100%;background:repeating-linear-gradient(45deg,#FF5FB0 0 10px,#ff86c4 10px 20px);transition:width .6s ease}
+.cut{filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(12px 10px 0 #111);will-change:transform;transform:translateZ(0)}
+.bob{animation:bob 4s ease-in-out infinite;will-change:transform}
+.wob{animation:wob 3.6s ease-in-out infinite;will-change:transform}
+.flt{animation:flt 5s ease-in-out infinite;will-change:transform}
+.blink{animation:blink 1.2s steps(2) infinite}
+.slot{position:relative}
+.focus{position:absolute;overflow:hidden;box-sizing:border-box;border:5px solid #111;background:repeating-conic-gradient(from 0deg at 50% 50%,#111 0 1.2deg,#fff 1.2deg 7deg)}
+.mq{position:absolute;left:0;right:0;height:44px;background:#111;overflow:hidden;border-top:4px solid #fff}
+.mq>div{position:absolute;white-space:nowrap;top:6px;font-size:24px;color:#B8F227;animation:mq 40s linear infinite;will-change:transform}
+#toast{display:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes wob{0%,100%{transform:rotate(var(--r,0deg))}50%{transform:rotate(calc(var(--r,0deg) + 5deg))}}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+@keyframes blink{50%{opacity:0}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes swapin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+</style></head><body>
+<div class="root">
+<div id="linkDot" style="position:absolute;right:8px;top:8px;width:10px;height:10px;border-radius:50%;background:#888;z-index:30"></div>
+<div class="bg"></div>
+<svg aria-hidden="true" style="position:absolute;left:-120px;top:640px;width:560px;height:560px;opacity:1;transform:rotate(10deg)" viewBox="0 0 200 200"><path d="M100 18c14 0 18 20 30 24s30-10 38 2-8 26 0 38 24 14 20 30-26 10-30 24 4 34-12 40-24-16-38-14-22 26-38 18-2-28-14-36-34 0-38-16 18-20 20-34-18-24-8-36 30 4 40-6 4-30 16-34z" fill="#9FD61C"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:1500px;top:-160px;width:520px;height:520px;opacity:1;transform:rotate(-20deg)" viewBox="0 0 200 200"><path d="M100 18c14 0 18 20 30 24s30-10 38 2-8 26 0 38 24 14 20 30-26 10-30 24 4 34-12 40-24-16-38-14-22 26-38 18-2-28-14-36-34 0-38-16 18-20 20-34-18-24-8-36 30 4 40-6 4-30 16-34z" fill="#C9F94A"/></svg>
+<div class="chk" style="right:0;top:84px;width:24px;height:960px;opacity:.9"></div>
+<div style="position:absolute;left:32px;top:22px;width:1856px;height:58px;box-sizing:border-box;background:#fff;border:4px solid #111;border-radius:16px;box-shadow:6px 6px 0 #111;display:flex;align-items:center;gap:16px;padding:0 10px 0 8px;z-index:6"><span class="tag dg" style="background:#B8F227;font-size:20px">live</span><span class="dg" style="font-size:18px;display:flex;align-items:center;gap:8px"><span class="blink" style="width:12px;height:12px;border-radius:50%;background:#FF2E4D;border:2px solid #111"></span>BREAK TIME</span><span class="num dg" style="font-size:18px;color:#555" data-b="uptime"></span><span style="flex:1;height:10px;border-radius:6px;background:repeating-linear-gradient(90deg,#111 0 3px,transparent 3px 9px);opacity:.25"></span><span class="dg" style="font-size:22px;letter-spacing:.04em">AHBANGKUN<span style="color:#7DB300"> CHANNEL</span></span><span class="chk" style="position:relative;display:inline-block;width:72px;height:24px;border:3px solid #111;border-radius:6px"></span><span style="width:30px;height:30px;border-radius:50%;background:#2FE0E6;border:3px solid #111;display:inline-flex;align-items:center;justify-content:center;font:900 15px 'M PLUS 1p';color:#111">–</span><span style="width:30px;height:30px;border-radius:50%;background:#FFE14A;border:3px solid #111;display:inline-flex;align-items:center;justify-content:center;font:900 15px 'M PLUS 1p';color:#111">○</span><span style="width:30px;height:30px;border-radius:50%;background:#FF5A5A;border:3px solid #111;display:inline-flex;align-items:center;justify-content:center;font:900 15px 'M PLUS 1p';color:#111">✕</span></div>
+<div class="focus" style="left:60px;top:130px;width:1120px;height:340px;border-radius:30px;box-shadow:0 0 0 6px #fff,12px 12px 0 6px #111;transform:rotate(-1.5deg)"></div>
+<div class="dg big" style="position:absolute;left:110px;top:150px;font-size:148px;line-height:1;color:#DBFF6B;transform:rotate(-3deg);z-index:4;white-space:nowrap">BE RIGHT</div>
+<div class="dg big" style="position:absolute;left:300px;top:300px;font-size:148px;line-height:1;color:#fff;transform:rotate(-3deg);z-index:4;white-space:nowrap">BACK!</div>
+<div class="stk dg wob" style="left:860px;top:112px;background:#FFE14A;color:#111;font-size:30px;transform:rotate(8deg);--r:8deg;z-index:7">すぐ戻る!</div>
+<div class="tape" style="left:40px;top:462px;width:520px;height:28px;transform:rotate(-2deg);z-index:7"></div>
+<div class="dg big" style="position:absolute;left:70px;top:550px;font-size:54px;color:#DBFF6B;z-index:7;transform:rotate(-3deg);letter-spacing:.02em">COMMENT</div>
+<div class="stk dg wob" style="left:410px;top:566px;background:#FF8A1F;color:#111;font-size:17px;transform:rotate(6deg);--r:6deg;z-index:8">NO.1</div>
+<div class="pnl" style="left:60px;top:590px;width:470px;height:400px;z-index:6"><svg aria-hidden="true" style="position:absolute;left:260px;top:170px;width:260px;height:260px;opacity:1;transform:rotate(20deg)" viewBox="0 0 200 200"><path d="M100 18c14 0 18 20 30 24s30-10 38 2-8 26 0 38 24 14 20 30-26 10-30 24 4 34-12 40-24-16-38-14-22 26-38 18-2-28-14-36-34 0-38-16 18-20 20-34-18-24-8-36 30 4 40-6 4-30 16-34z" fill="#24331A"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:-60px;top:40px;width:200px;height:200px;opacity:1;transform:rotate(-30deg)" viewBox="0 0 200 200"><path d="M100 18c14 0 18 20 30 24s30-10 38 2-8 26 0 38 24 14 20 30-26 10-30 24 4 34-12 40-24-16-38-14-22 26-38 18-2-28-14-36-34 0-38-16 18-20 20-34-18-24-8-36 30 4 40-6 4-30 16-34z" fill="#22301A"/></svg>
+<div style="position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 18px;font-size:14px;color:#B8F227;letter-spacing:.12em"><span>■ LIVING</span></div><div data-chat class="mp slot" style="position:absolute;left:14px;right:14px;top:46px;bottom:52px"></div><div style="position:absolute;left:14px;right:14px;bottom:12px;height:30px;border:2px solid #B8F227;border-radius:16px;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:14px;color:#B8F227"><span>⌕</span><span style="letter-spacing:.2em">♥♥♥♥♥</span><span style="flex:1"></span><span style="opacity:.7">MESSAGE</span></div></div>
+<div class="card" style="left:580px;top:560px;width:660px;height:150px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;z-index:6;background:#fff"><div style="display:flex;align-items:center;gap:10px"><span class="tag dg" style="background:#FF5FB0;font-size:16px">♪ SONG</span><span class="tag dg" style="background:#2FE0E6;font-size:16px">NOW PLAYING</span><span style="flex:1;height:6px;background:repeating-linear-gradient(90deg,#111 0 6px,transparent 6px 12px);opacity:.3"></span></div><div data-np class="mp slot" style="flex:1;border-radius:12px;background:#1A2410"></div></div>
+<div class="stk dg wob" style="left:590px;top:760px;background:#fff;color:#111;font-size:19px;transform:rotate(-2deg);--r:-2deg;z-index:7"><span style="color:#7DB300">TIKTOK</span> @ahbangkun</div>
+<div class="stk dg wob" style="left:920px;top:760px;background:#fff;color:#111;font-size:19px;transform:rotate(2deg);--r:2deg;z-index:7"><span style="color:#7DB300">YOUTUBE</span> @ahbangkun665</div>
+<div class="stk dg wob" style="left:590px;top:836px;background:#fff;color:#111;font-size:19px;transform:rotate(1deg);--r:1deg;z-index:7"><span style="color:#7DB300">X</span> @Ahbangkun</div>
+<div class="stk dg wob" style="left:920px;top:836px;background:#fff;color:#111;font-size:19px;transform:rotate(-1deg);--r:-1deg;z-index:7"><span style="color:#7DB300">DISCORD</span> Ahbangkun's Hideout</div>
+<div class="wob" aria-hidden="true" style="position:absolute;z-index:7;left:1140px;top:930px;--r:-8deg;display:flex;gap:4px;padding:6px;background:#fff;border:3px solid #111;border-radius:14px;box-shadow:4px 4px 0 #111"><span style="width:23px;height:23px;border-radius:50%;background:#fff;border:3px solid #111;display:flex;align-items:center;justify-content:center"><span style="width:11px;height:11px;border-radius:50%;background:#111"></span></span><span style="width:23px;height:23px;border-radius:50%;background:#fff;border:3px solid #111;display:flex;align-items:center;justify-content:center"><span style="width:11px;height:11px;border-radius:50%;background:#111"></span></span></div>
+<div data-art class="bob" style="position:absolute;left:1250px;top:120px;width:640px;z-index:5"><img id="art" class="cut" data-pose="2" src="img/ahbangkun-wink.png" alt="Ahbangkun" style="width:640px;display:block;animation:swapin .4s ease-out"></div>
+<div class="flt" aria-hidden="true" style="position:absolute;left:1200px;top:470px;font-size:60px;color:#2FE0E6;--r:-10deg;animation-delay:0s;-webkit-text-stroke:3px #111;paint-order:stroke fill;line-height:1">♪</div>
+<div class="flt" aria-hidden="true" style="position:absolute;left:1840px;top:180px;font-size:50px;color:#FFE14A;--r:12deg;animation-delay:1.4s;-webkit-text-stroke:3px #111;paint-order:stroke fill;line-height:1">♪</div>
+<svg class="wob" aria-hidden="true" style="position:absolute;left:1210px;top:150px;width:44px;height:44px;animation-delay:0s" viewBox="0 0 40 40"><path d="M20 0C22 14 26 18 40 20 26 22 22 26 20 40 18 26 14 22 0 20 14 18 18 14 20 0z" fill="#fff" stroke="#111" stroke-width="2.5"/></svg>
+<svg class="wob" aria-hidden="true" style="position:absolute;left:560px;top:520px;width:30px;height:30px;animation-delay:0.8s" viewBox="0 0 40 40"><path d="M20 0C22 14 26 18 40 20 26 22 22 26 20 40 18 26 14 22 0 20 14 18 18 14 20 0z" fill="#FFE14A" stroke="#111" stroke-width="2.5"/></svg>
+<div class="mq dg" style="top:1036px;z-index:8"><div>TIKTOK @ahbangkun  ★  YOUTUBE @ahbangkun665  ★  X @Ahbangkun  ★  DISCORD Ahbangkun's Hideout  ★  HEART ME でファンクラブに参加!  ★  TIKTOK @ahbangkun  ★  YOUTUBE @ahbangkun665  ★  X @Ahbangkun  ★  DISCORD Ahbangkun's Hideout  ★  HEART ME でファンクラブに参加!  ★  TIKTOK @ahbangkun  ★  YOUTUBE @ahbangkun665  ★  X @Ahbangkun  ★  DISCORD Ahbangkun's Hideout  ★  HEART ME でファンクラブに参加!  ★  TIKTOK @ahbangkun  ★  YOUTUBE @ahbangkun665  ★  X @Ahbangkun  ★  DISCORD Ahbangkun's Hideout  ★  HEART ME でファンクラブに参加!  ★  TIKTOK @ahbangkun  ★  YOUTUBE @ahbangkun665  ★  X @Ahbangkun  ★  DISCORD Ahbangkun's Hideout  ★  HEART ME でファンクラブに参加!  ★  TIKTOK @ahbangkun  ★  YOUTUBE @ahbangkun665  ★  X @Ahbangkun  ★  DISCORD Ahbangkun's Hideout  ★  HEART ME でファンクラブに参加!  ★  TIKTOK @ahbangkun  ★  YOUTUBE @ahbangkun665  ★  X @Ahbangkun  ★  DISCORD Ahbangkun's Hideout  ★  HEART ME でファンクラブに参加!  ★  TIKTOK @ahbangkun  ★  YOUTUBE @ahbangkun665  ★  X @Ahbangkun  ★  DISCORD Ahbangkun's Hideout  ★  HEART ME でファンクラブに参加!  ★  </div></div>
+<div id="toast"><span id="toastKind"></span><img id="toastImg" alt=""><span id="toastText"></span></div>
 </div>
-<div id="toast" aria-live="polite"><div class="tk" id="toastKind">NEW FOLLOWER</div><div class="tb"><img id="toastImg" alt="" style="display:none"><span id="toastText"></span></div></div>
 <script>
 'use strict';
 // ===== settings (add to the page address, e.g. live.html?goal=30&next=Sat%209PM) =====
@@ -115,7 +74,7 @@ const Q = new URLSearchParams(location.search);
 const CFG = {
   ws: Q.get('ws') || 'ws://localhost:21213',             // TikFinity desktop app
   goal: +(Q.get('goal') || 50),                          // Heart Me goal per stream
-  minutes: +(Q.get('minutes') || 3),              // countdown length
+  minutes: +(Q.get('minutes') || 0),              // countdown length
   heart: (Q.get('heart') || 'Heart Me').toLowerCase(),   // the Fan Club gift
   art: Q.get('art') !== '0',                             // art=0 hides the character (VTube / veadotube model instead)
   next: Q.get('next') || '[DAY · TIME]',                 // next stream, shown on the ending screen
@@ -140,7 +99,7 @@ function topGifter() { let b = '', v = 0; for (const [k, d] of Object.entries(S.
 function render() {
   const total = CFG.minutes * 60, s = S.secs, u = S.up;
   const V = {
-    clock: s > 0 ? p2(Math.floor(s / 60)) + ':' + p2(s % 60) : 'BACK NOW!',
+    clock: s > 0 ? p2(Math.floor(s / 60)) + ':' + p2(s % 60) : 'NOW!',
     pct: Math.round((total - s) / total * 100) + '%',
     uptime: p2(Math.floor(u / 3600)) + ':' + p2(Math.floor(u / 60) % 60) + ':' + p2(u % 60),
     count: S.count, goal: CFG.goal, hpPct: Math.min(100, Math.round(S.count / CFG.goal * 100)) + '%',
@@ -238,6 +197,20 @@ if (CFG.test) {
   }, 3500);
 }
 </script>
+<style id="npcss">.npbox{position:relative;overflow:hidden;padding:0!important}.npbox iframe{position:absolute;left:0;top:0;border:0;background:transparent;transform-origin:0 0;pointer-events:none}</style>
+<script id="npjs">
+(function(){
+  const P=new URLSearchParams(location.search); const url=P.get('np')||'https://widget.nowplaying.site/IaPki7UBmpCBqYNs';
+  if(url==='off') return;
+  const box=document.querySelector('[data-np]'); if(!box) return;
+  box.classList.add('npbox'); box.textContent='';
+  const VW=+(P.get('npw')||700), VH=+(P.get('nph')||180);
+  const f=document.createElement('iframe'); f.src=url; f.width=VW; f.height=VH; f.setAttribute('allowtransparency','true'); f.scrolling='no';
+  box.appendChild(f);
+  function fit(){const r={width:box.clientWidth,height:box.clientHeight}; const s=Math.min(r.width/VW,r.height/VH); f.style.transform='scale('+s+')'; f.style.left=((r.width-VW*s)/2)+'px'; f.style.top=((r.height-VH*s)/2)+'px';}
+  fit(); addEventListener('resize',fit);
+})();
+</script>
 <style id="chatcss">
 .chatbox{position:relative;overflow:hidden;display:flex!important;flex-direction:column;justify-content:flex-end!important;align-items:stretch!important;gap:10px;padding:10px 8px;color:#fff;
  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 70px);mask-image:linear-gradient(to bottom,transparent 0,#000 70px)}
@@ -252,10 +225,10 @@ if (CFG.test) {
 </style>
 <script id="chatjs">
 (function(){
-  const box=[...document.querySelectorAll('.chip')].find(c=>/^(LIVE )?CHAT$/.test(c.textContent.trim()))?.nextElementSibling;
+  const box=document.querySelector('[data-chat]');
   if(!box) return;
   box.classList.add('chatbox'); box.textContent='';
-  const COLS=['#FFE600','#19E6E6','#FF4FB0','#9B5CFF','#7CFF4F','#FF8A1F'];
+  const COLS=['#B8F227','#2FE0E6','#FF5FB0','#FFE14A','#FF8A1F','#C9A8FF'];
   const col=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return COLS[Math.abs(h)%COLS.length]};
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const MAX=14;
@@ -275,27 +248,8 @@ if (CFG.test) {
     let i=0; setInterval(()=>{add({nickname:N[i%N.length],uniqueId:N[i%N.length],comment:T[(i*3)%T.length],isModerator:i%7===0});i++},1400); }
 })();
 </script>
-<style id="npcss">.npbox{position:relative;overflow:hidden;padding:0!important}.npbox iframe{position:absolute;left:0;top:0;border:0;background:transparent;transform-origin:0 0;pointer-events:none}</style>
-<script id="npjs">
-(function(){
-  const P=new URLSearchParams(location.search); const url=P.get('np')||'https://widget.nowplaying.site/IaPki7UBmpCBqYNs';
-  if(url==='off') return;
-  const chip=[...document.querySelectorAll('.chip')].find(c=>/♪/.test(c.textContent)); if(!chip) return;
-  const box=chip.parentElement.querySelector('.mp.slot'); if(!box) return;
-  box.classList.add('npbox'); box.textContent='';
-  const VW=+(P.get('npw')||700), VH=+(P.get('nph')||180);
-  const f=document.createElement('iframe'); f.src=url; f.width=VW; f.height=VH; f.setAttribute('allowtransparency','true'); f.scrolling='no';
-  box.appendChild(f);
-  function fit(){const r={width:box.clientWidth,height:box.clientHeight}; const s=Math.min(r.width/VW,r.height/VH); f.style.transform='scale('+s+')'; f.style.left=((r.width-VW*s)/2)+'px'; f.style.top=((r.height-VH*s)/2)+'px';}
-  fit(); addEventListener('resize',fit);
-})();
-</script>
-<script id="shadowfix">
-document.querySelectorAll('[style*="drop-shadow(10px 10px 0 #111)"]').forEach(w=>{const c=w.firstElementChild;if(!c)return;const cp=c.style.clipPath;if(!cp)return;
- w.style.filter='none';const s=document.createElement('div');s.style.cssText='position:absolute;inset:0;background:#111;transform:translate(10px,10px);clip-path:'+cp;w.insertBefore(s,c);});
-</script><script id="autofit">
+<script id="autofit">
 (function(){const st=document.body.firstElementChild;if(!st)return;document.documentElement.style.overflow=document.body.style.overflow='hidden';document.body.style.margin='0';
 st.style.transformOrigin='0 0';function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=s===1?'':'scale('+s+')';}
 fit();addEventListener('resize',fit);})();
-</script></body>
-</html>
+</script></body></html>

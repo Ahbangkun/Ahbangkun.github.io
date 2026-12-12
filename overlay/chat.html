@@ -19,7 +19,7 @@
   const box=document.getElementById('chat');
   if(!box) return;
   box.classList.add('chatbox'); box.textContent='';
-  const COLS=['#FFE600','#19E6E6','#FF4FB0','#9B5CFF','#7CFF4F','#FF8A1F'];
+  const COLS=['#B8F227','#2FE0E6','#FF5FB0','#FFE14A','#FF8A1F','#C9A8FF'];
   const col=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return COLS[Math.abs(h)%COLS.length]};
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const MAX=14;
