@@ -99,6 +99,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transpa
   <div style="position: absolute; left: 40px; right: 40px; top: 26px; display: flex; align-items: center; gap: 16px; z-index: 3">
     <div class="px" style="font-size: 20px; text-shadow: 3px 3px 0 #FF2A3D">AHBANGKUN</div>
     <div style="flex: 1; height: 3px; background: linear-gradient(90deg, #FF2A3D, #FF8A1F, transparent)"></div>
+    <div id="ahbClock" class="px">--:--</div>
     <div aria-hidden="true" style="width: 150px; height: 34px; background: repeating-linear-gradient(90deg, #fff 0 3px, transparent 3px 6px, #fff 6px 7px, transparent 7px 11px); opacity: .8"></div>
     <div class="px" style="font-size: 13px; display: flex; align-items: center; gap: 10px; background: rgba(8,6,12,0.85); border: 2px solid #FF2A3D; padding: 8px 12px"><span style="width: 12px; height: 12px; background: #FF2A3D; box-shadow: 0 0 10px #FF2A3D; animation: blink 1s steps(1) infinite"></span>BREAK</div>
   </div>
@@ -397,6 +398,11 @@ if (CFG.test) {
 #fxAlert .t{font-family:VT323,monospace;font-size:40px;line-height:1;margin-top:8px;color:#fff;white-space:nowrap;max-width:560px;overflow:hidden;text-overflow:ellipsis}
 @keyframes alin{from{opacity:0;transform:translate(-50%,-30px)}to{opacity:1;transform:translateX(-50%)}}
 @keyframes alout{to{opacity:0;transform:translate(-50%,-30px)}}
+
+.lh{position:absolute;width:22px;height:20px;pointer-events:none;animation:lrise 2.2s steps(11) forwards;z-index:21}
+.lh::before{content:'';position:absolute;inset:0;background:var(--h);clip-path:polygon(20% 0,40% 0,50% 15%,60% 0,80% 0,100% 20%,100% 45%,50% 100%,0 45%,0 20%);image-rendering:pixelated}
+@keyframes lrise{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1;transform:translate(var(--dx),-20px) scale(1)}100%{opacity:0;transform:translate(calc(var(--dx)*-1),-170px) scale(.8)}}
+#ahbClock{font-family:'Press Start 2P',monospace;font-size:13px;background:rgba(8,6,12,.85);border:2px solid #22D37A;padding:8px 12px;white-space:nowrap}
 </style>
 <script id="fxjs">
 (function(){
@@ -443,6 +449,60 @@ if (CFG.test) {
     }
   },50);
 
+
+  // ---------- like rain ----------
+  let hearts=0;
+  const HC=['#FF2A3D','#FF8A1F','#22D37A','#FFB54A','#ff7a85'];
+  function likeRain(d){
+    if(!laneEl||P.get('likes')==='0') return;
+    const w=(d.uniqueId||d.nickname)?spawn(d):null; const n=Math.min(5,Math.max(1,+d.likeCount||1));
+    for(let k=0;k<n;k++){
+      if(hearts>=45) return; hearts++;
+      const h=document.createElement('div'); h.className='lh';
+      const x=(w?w.x+12:Math.random()*(laneEl.clientWidth-30))+(Math.random()*24-12);
+      h.style.left=x+'px'; h.style.bottom=(70+Math.random()*10)+'px';
+      h.style.setProperty('--h',HC[(Math.random()*HC.length)|0]); h.style.setProperty('--dx',(Math.random()*30-15|0)+'px');
+      h.style.animationDelay=(k*0.18)+'s';
+      laneEl.appendChild(h); setTimeout(()=>{h.remove();hearts--;},2600+k*180);
+    }
+  }
+
+  // ---------- Malaysia clock ----------
+  (function(){
+    const el=document.getElementById('ahbClock'); if(!el) return;
+    const fmt=new Intl.DateTimeFormat('en-MY',{timeZone:'Asia/Kuala_Lumpur',hour:'numeric',minute:'2-digit',hour12:true,weekday:'short'});
+    const tick=()=>{const p=fmt.formatToParts(new Date()),g=t=>(p.find(x=>x.type===t)||{}).value||'';el.textContent=g('weekday').toUpperCase()+' '+g('hour')+':'+g('minute')+' '+g('dayPeriod').toUpperCase()+' MYT';};
+    tick(); setInterval(tick,5000);
+  })();
+
+  // ---------- text-to-speech for chat (only one overlay page speaks at a time) ----------
+  const TTS={q:[],on:false,last:0};
+  function ttsOK(){return 'speechSynthesis' in window && P.get('tts')!=='0';}
+  function pickVoice(text){
+    const vs=speechSynthesis.getVoices(); if(!vs.length) return null;
+    const lang=/[\u3040-\u30ff]/.test(text)?'ja':/[\uac00-\ud7af]/.test(text)?'ko':/[\u4e00-\u9fff]/.test(text)?'zh':/\b(saya|awak|kau|tak|nak|boleh|terima kasih|apa|ni)\b/i.test(text)?'ms':'en';
+    return vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang))||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en'))||vs[0];
+  }
+  function ttsNext(){
+    if(!TTS.on||speechSynthesis.speaking) return; const it=TTS.q.shift(); if(!it) return;
+    const u=new SpeechSynthesisUtterance(it); const v=pickVoice(it); if(v){u.voice=v;u.lang=v.lang;}
+    u.rate=+(P.get('ttsrate')||1.05); u.volume=Math.min(1,+(P.get('ttsvol')||1)); u.onend=u.onerror=()=>setTimeout(ttsNext,250);
+    speechSynthesis.speak(u);
+  }
+  function ttsSay(name,msg){
+    if(!ttsOK()||!TTS.on) return;
+    msg=String(msg||'').replace(/https?:\/\/\S+/g,'').replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF]/gu,'').trim();
+    if(!msg||msg.startsWith('!')||msg.length>150||!/\p{L}/u.test(msg)) return;
+    if(TTS.q.length>=5) TTS.q.shift();
+    TTS.q.push(name+' says, '+msg); ttsNext();
+  }
+  if(ttsOK()){
+    const start=()=>{TTS.on=true;speechSynthesis.getVoices();ttsNext();};
+    if(navigator.locks&&navigator.locks.request){ navigator.locks.request('ahb-tts',()=>new Promise(()=>start())).catch(()=>start()); }
+    else start();
+    if(speechSynthesis.onvoiceschanged!==undefined) speechSynthesis.onvoiceschanged=()=>{};
+  }
+
   // ---------- alerts: new follower / gift ----------
   const box=document.createElement('div'); box.id='fxAlert'; box.className='nw';
   box.innerHTML='<div class="in"><div class="row"><div class="ic" id="fxIc">★</div><div><div class="k" id="fxK"></div><div class="t" id="fxT"></div></div></div></div>';
@@ -465,7 +525,8 @@ if (CFG.test) {
     d=d||{};
     try{
       const nm=nameOf(d), short=nm.length>18?nm.slice(0,17)+'…':nm;
-      if(ev==='chat'){ if(!(window.ahbBad&&ahbBad(d.comment||''))){ const w=spawn(d); say(w,d.comment||''); } }
+      if(ev==='chat'){ if(!(window.ahbBad&&ahbBad(d.comment||''))){ const w=spawn(d); say(w,d.comment||''); ttsSay(nm,d.comment||''); } }
+      else if(ev==='like'){ likeRain(d); }
       else if(ev==='member'){ spawn(d); }
       else if(ev==='gift'){
         if(!(d.giftType===1&&!d.repeatEnd)){
