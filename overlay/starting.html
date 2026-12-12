@@ -73,8 +73,8 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transpa
       <div class="cr" style="transform: rotateX(180deg)"><div class="fc" style="background: #8f4307; transform: rotateY(0deg) translateZ(100px) rotateX(35.26deg)"></div><div class="fc" style="background: #5c2b04; transform: rotateY(90deg) translateZ(100px) rotateX(35.26deg)"></div><div class="fc" style="background: #3a1b02; transform: rotateY(180deg) translateZ(100px) rotateX(35.26deg)"></div><div class="fc" style="background: #6e3505; transform: rotateY(270deg) translateZ(100px) rotateX(35.26deg)"></div></div>
     </div>
   </div>
-  <div data-art style="position: absolute; left: 900px; top: 120px; width: 600px; animation: bob 1.6s steps(2) infinite; ">
-    <img id="art" class="rim" data-pose="0" src="img/px-grin.png" alt="Ahbangkun" style="width: 600px; display: block; image-rendering: pixelated; animation: swapin .35s steps(3)">
+  <div data-art style="position: absolute; left: 900px; top: 120px; width: 600px; animation: bob 4s ease-in-out infinite; ">
+    <img id="art" class="rim" data-pose="0" src="img/ahbangkun-grin.png" alt="Ahbangkun" style="width: 600px; display: block; animation: swapin .35s ease-out">
   </div>
   <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
     <div style="position: absolute; bottom: -20px; left: 0%; width: 6px; height: 6px; background: #FF2A3D; box-shadow: 0 0 10px #FF2A3D; animation: rise 7s linear 0.0s infinite"></div>
@@ -155,7 +155,7 @@ const CFG = {
   debug: Q.get('debug') === '1'                          // debug=1 shows the TikFinity connection light
   , alerts: Q.get('alerts') === '1'                       // pop-up notifications are OFF; alerts=1 turns them back on
 };
-const POSES = ['img/px-grin.png', 'img/px-visor.png', 'img/px-wink.png'], ALTS = ['Ahbangkun grinning', 'Ahbangkun with red visor', 'Ahbangkun winking'];
+const POSES = ['img/ahbangkun-grin.png', 'img/ahbangkun-visor.png', 'img/ahbangkun-wink.png'], ALTS = ['Ahbangkun grinning', 'Ahbangkun with red visor', 'Ahbangkun winking'];
 const today = new Date().toDateString();
 let saved = {}; try { saved = JSON.parse(localStorage.getItem('ahb_stream') || '{}'); } catch (e) {}
 if (saved.day !== today) saved = { day: today, count: 0, likes: 0, follows: 0, top: {}, latest: '' };   // fresh stats every new day
