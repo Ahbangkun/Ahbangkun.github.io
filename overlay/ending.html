@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Ahbangkun · Ending</title>
-</head>
-<body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Noto+Sans+JP:wght@900&family=Dela+Gothic+One&family=M+PLUS+1p:wght@800;900&display=swap">
 <style>
 body{margin:0}
@@ -40,6 +38,8 @@ a{color:#fff}a:hover{color:#ddd}
 .fc{position:absolute;left:0;top:-73px;width:200px;height:173px;clip-path:polygon(50% 0,100% 100%,0 100%);transform-origin:50% 100%}
 .rim{filter:drop-shadow(-7px 0 0 #22D37A) drop-shadow(7px 0 0 #FF2A3D) drop-shadow(0 0 28px rgba(255,138,31,.55))}
 html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent}#toast{display:none}.slot{position:relative}.rim{will-change:transform;transform:translateZ(0)}</style>
+</head>
+<body>
 <div class="root" style="width: 1920px; height: 1080px; position: relative; overflow: hidden; color: #fff">
 <div id="linkDot" style="position:absolute;right:8px;top:8px;width:10px;height:10px;border-radius:50%;background:#888;z-index:30"></div>
   <img aria-hidden="true" alt="" src="img/lowpoly-green.svg" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; animation: drift 28s ease-in-out infinite alternate">
@@ -451,7 +451,9 @@ if (CFG.test) {
 })();
 </script>
 <script id="autofit">
-(function(){const st=document.body.firstElementChild;if(!st)return;document.documentElement.style.overflow=document.body.style.overflow='hidden';document.body.style.margin='0';
-st.style.transformOrigin='0 0';function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=s===1?'':'scale('+s+')';}
-fit();addEventListener('resize',fit);})();
+(function(){const st=document.querySelector('.root');if(!st)return;const d=document.documentElement,b=document.body;
+d.style.overflow=b.style.overflow='hidden';b.style.margin='0';d.style.width=b.style.width='100%';d.style.height=b.style.height='100%';
+st.style.transformOrigin='0 0';st.style.position='absolute';st.style.left='0';st.style.top='0';
+function fit(){const w=innerWidth||1920,h=innerHeight||1080,s=Math.min(w/1920,h/1080);st.style.transform=Math.abs(s-1)<0.001?'':'scale('+s+')';}
+fit();addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,500);setTimeout(fit,2000);})();
 </script></body></html>
