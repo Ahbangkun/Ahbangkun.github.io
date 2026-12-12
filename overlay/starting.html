@@ -313,6 +313,24 @@ if (CFG.test) {
 .cm .bd{min-width:0;flex:1}
 .cm.mod .nm::after{content:" ★"}
 @keyframes cmin{from{opacity:0;transform:translateX(40px) scale(.9)}to{opacity:1;transform:none}}
+
+.cm.guest .tx{font-size:21px;color:#d8d8d8;padding:9px 20px 10px 28px}
+.cm.guest .tx b.l1{background:#3a3a40;transform:translate(4px,4px)}
+.cm.guest .tx b.l2{background:#8c8c94;inset:-3px -4px -3px -4px}
+.cm.guest .tx b.l3{background:#1c1c21}
+.cm.guest .nm{background:#4a4a52;color:#e6e6e6;box-shadow:3px 3px 0 #222;font-size:15px}
+.cm.guest .av{border-color:#8c8c94;box-shadow:3px 3px 0 #3a3a40;width:38px;height:38px;filter:grayscale(.6)}
+.cm.vg{animation:cmFade .4s ease-out both}
+@keyframes cmFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cm.fan .tx{font-size:25px;color:#fff;padding:13px 28px 15px 36px}
+.cm.fan .tx b.l1{background:#FF2A3D;transform:translate(8px,8px)}
+.cm.fan .tx b.l2{background:#FFC24A;inset:-6px -7px -6px -7px}
+.cm.fan .tx b.l3{background:linear-gradient(135deg,#8a0014 0%,#2a0006 70%)}
+.cm.fan .tx b.l4{position:absolute;inset:0;clip-path:var(--poly);z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,220,150,.55) 45%,transparent 60%) -150% 0/250% 100% no-repeat;animation:fanShine 2.8s ease-in-out .5s infinite}
+.cm.fan .nm{background:#FF2A3D;color:#fff;box-shadow:4px 4px 0 #FFC24A}
+.cm.fan .nm::before{content:'♥ FAN';display:inline-block;transform:skewX(12deg);background:#FFC24A;color:#111;font-size:12px;padding:1px 6px;margin-right:8px;vertical-align:2px}
+.cm.fan .av{border-color:#FFC24A;box-shadow:5px 5px 0 #FF2A3D,0 0 18px rgba(255,194,74,.7)}
+@keyframes fanShine{0%{background-position:-150% 0}60%,100%{background-position:250% 0}}
 </style>
 <script id="chatjs">
 (function(){
@@ -331,7 +349,10 @@ if (CFG.test) {
     el.innerHTML='<div class="av"'+(pic?' style="background-image:url(&quot;'+esc(pic)+'&quot;)"':'')+'></div><div class="bd"><div class="nm"><span>'+esc(name)+'</span></div><div class="tx"><b class="l1"></b><b class="l2"></b><b class="l3"></b><span></span><i></i></div></div>';
     box.appendChild(el);
     (function(){const P=['polygon(5% 10%,30% 2%,66% 8%,100% 0,96% 55%,100% 100%,60% 92%,24% 100%,6% 90%,6% 64%,0 46%,6% 40%)', 'polygon(6% 0,45% 6%,100% 2%,97% 40%,100% 92%,55% 100%,10% 94%,6% 66%,0 52%,6% 44%)', 'polygon(4% 6%,52% 0,100% 8%,95% 50%,98% 100%,40% 94%,7% 100%,6% 62%,0 40%,7% 36%)'];el.style.setProperty('--poly',P[Math.random()*P.length|0]);el.style.setProperty('--rot',((Math.random()*5-2.5).toFixed(1))+'deg');
-      el.classList.add('v'+(Math.random()*4|0)); if(Math.random()<.5) el.classList.add('shake');})();
+      const tier=window.ahbTier?ahbTier(d):'follower'; el.classList.add(tier);
+      if(tier==='guest'){ el.classList.add('vg'); }
+      else if(tier==='fan'){ el.classList.add('v0','shake'); const l4=document.createElement('b'); l4.className='l4'; el.querySelector('.tx').insertBefore(l4, el.querySelector('.tx span')); }
+      else { el.classList.add('v'+(Math.random()*4|0)); if(Math.random()<.5) el.classList.add('shake'); } })();
     (function(){const full=Array.from(text.slice(0,200)),sp=el.querySelector('.tx span'),cur=el.querySelector('.tx i');let k=0;
       const step=Math.max(1,Math.ceil(full.length/40));const t=setInterval(()=>{k+=step;sp.textContent=full.slice(0,k).join('');
       if(k>=full.length){clearInterval(t);cur&&cur.remove();}},30);})();
@@ -390,6 +411,21 @@ if (CFG.test) {
   window.ahbBad = bad;
   window.ahbName = n => bad(n) ? 'viewer' : n;
 })();
+
+// ---- viewer tiers: fan club (Heart Me / fan badge) > follower > guest (not following) ----
+(function(){
+  let fans={}; try{fans=JSON.parse(localStorage.getItem('ahb_fans')||'{}')}catch(e){}
+  const idOf=d=>String(d.uniqueId||d.userId||d.nickname||'');
+  window.ahbAddFan=d=>{const id=idOf(d); if(!id) return; fans[id]=Date.now(); try{localStorage.setItem('ahb_fans',JSON.stringify(fans))}catch(e){}};
+  window.ahbFanLv=d=>+(d.teamMemberLevel||d.fanTicketCount&&0||0)||0;
+  window.ahbTier=d=>{
+    d=d||{};
+    const badges=JSON.stringify(d.userBadges||d.badges||'').toLowerCase();
+    if((+d.teamMemberLevel>0)||fans[idOf(d)]||badges.includes('fans')||badges.includes('fan_club')||badges.includes('fanclub')) return 'fan';
+    if(d.followRole===0||d.followRole==='0'||d.isFollower===false) return 'guest';
+    return 'follower';
+  };
+})();
 </script>
 <style id="fxcss">
 #fxLane{position:absolute;pointer-events:none;z-index:20;overflow:visible}
@@ -432,6 +468,16 @@ if (CFG.test) {
 .lh::before{content:'';position:absolute;inset:0;background:var(--h);clip-path:polygon(20% 0,40% 0,50% 15%,60% 0,80% 0,100% 20%,100% 45%,50% 100%,0 45%,0 20%);image-rendering:pixelated}
 @keyframes lrise{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1;transform:translate(var(--dx),-20px) scale(1)}100%{opacity:0;transform:translate(calc(var(--dx)*-1),-170px) scale(.8)}}
 #ahbClock{font-family:'Press Start 2P',monospace;font-size:13px;background:rgba(8,6,12,.85);border:2px solid #22D37A;padding:8px 12px;white-space:nowrap}
+
+.wk.t-guest{transform-origin:bottom center}
+.wk.t-guest .sp{transform:scale(.82);transform-origin:bottom center}
+.wk.t-guest .nm{color:#bdbdbd;font-size:19px;bottom:64px}
+.wk.t-guest .wfc{filter:grayscale(.7)}
+.wk.t-fan .sp{filter:drop-shadow(0 0 6px rgba(255,194,74,.9))}
+.wk.t-fan .nm{color:#FFC24A;bottom:96px}
+.wk.t-fan .crown{position:absolute;left:8px;top:-22px;width:28px;height:18px;background:#FFC24A;border:3px solid #000;border-bottom-width:4px;clip-path:polygon(0 100%,0 20%,25% 55%,50% 0,75% 55%,100% 20%,100% 100%);animation:crownBob 1.2s steps(2) infinite}
+.wk.t-fan .hb{position:absolute;left:30px;top:28px;width:16px;height:14px;background:#FF2A3D;clip-path:polygon(20% 0,40% 0,50% 15%,60% 0,80% 0,100% 20%,100% 45%,50% 100%,0 45%,0 20%)}
+@keyframes crownBob{50%{transform:translateY(-3px)}}
 </style>
 <script id="fxjs">
 (function(){
@@ -457,11 +503,16 @@ if (CFG.test) {
     const nm=nameOf(d), pic=picOf(d);
     el.style.setProperty('--c',col(id));
     el.innerHTML='<div class="nm">'+esc(nm)+'</div><div class="sp"><div class="wfc">'+(pic?'<i style="background-image:url(&quot;'+esc(pic)+'&quot;)"></i>':'<b>'+esc(nm.charAt(0).toUpperCase())+'</b>')+'</div><div class="wbd"></div><div class="lg a"></div><div class="lg b"></div></div>';
+    const tier=window.ahbTier?ahbTier(d):'follower'; el.classList.add('t-'+tier);
+    if(tier==='guest') el.style.setProperty('--c','#9a9aa2');
+    if(tier==='fan') makeFan(el);
     laneEl.appendChild(el);
     const LW=laneEl.clientWidth;
     w={el,x:Math.random()*(LW-60),dir:Math.random()<.5?-1:1,sp:.6+Math.random()*1.1,pause:0,seen:Date.now(),born:Date.now()};
     W.set(id,w); return w;
   }
+  function makeFan(el){ if(el.querySelector('.crown')) return; el.classList.remove('t-guest','t-follower'); el.classList.add('t-fan'); el.style.setProperty('--c','#FF2A3D');
+    const sp=el.querySelector('.sp'); const c=document.createElement('div'); c.className='crown'; sp.appendChild(c); const h=document.createElement('div'); h.className='hb'; sp.appendChild(h); }
   function remove(w){for(const [k,v] of W) if(v===w) W.delete(k); w.el.classList.add('bye'); setTimeout(()=>w.el.remove(),700);}
   function say(w,text){
     if(!w)return; const old=w.el.querySelector('.bb'); if(old) old.remove(); clearTimeout(w.bt); clearInterval(w.ti);
@@ -560,13 +611,14 @@ if (CFG.test) {
     d=d||{};
     try{
       const nm=nameOf(d), short=nm.length>18?nm.slice(0,17)+'…':nm;
-      if(ev==='chat'){ if(!(window.ahbBad&&ahbBad(d.comment||''))){ const w=spawn(d); say(w,d.comment||''); ttsSay(nm,d.comment||''); } }
+      if(ev==='chat'){ if(!(window.ahbBad&&ahbBad(d.comment||''))){ const w=spawn(d); if(w&&window.ahbTier&&ahbTier(d)==='fan') makeFan(w.el); say(w,d.comment||''); ttsSay(nm,d.comment||''); } }
       else if(ev==='like'){ likeRain(d); }
       else if(ev==='member'){ spawn(d); }
       else if(ev==='gift'){
         if(!(d.giftType===1&&!d.repeatEnd)){
           const n=+d.repeatCount||1, g=String(d.giftName||'Gift');
-          const w=spawn(d); jump(w,d.giftPictureUrl||'');
+          if(g.toLowerCase()===(P.get('heart')||'heart me').toLowerCase()&&window.ahbAddFan){ ahbAddFan(d); }
+          const w=spawn(d); if(w&&window.ahbTier&&ahbTier(d)==='fan') makeFan(w.el); jump(w,d.giftPictureUrl||'');
           alertPush({k:'🎁 GIFT RECEIVED', t:'@'+short+' · '+g+(n>1?' ×'+n:''), img:d.giftPictureUrl||'', icon:'🎁', bg:'#FF8A1F'});
           last('fxLastGift','@'+short+' · '+g+(n>1?' ×'+n:''));
         }
