@@ -75,6 +75,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transpa
   </div>
   <div data-art style="position: absolute; left: 900px; top: 120px; width: 600px; animation: bob 4s ease-in-out infinite; will-change: transform; ">
     <img id="art" class="rim" data-pose="2" src="img/ahbangkun-wink.png" alt="Ahbangkun" style="width: 600px; display: block; animation: swapin .35s ease-out">
+    <iframe class="fugi" title="Ahbangkun talking avatar" data-w="600" style="display: none; position: absolute; border: 0; background: transparent; pointer-events: none; width: 720px; height: 720px; left: -60px; top: 132px; filter: drop-shadow(-6px 0 0 #22D37A) drop-shadow(6px 0 0 #FF2A3D)" allowtransparency="true" scrolling="no"></iframe>
   </div>
   <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
     <div style="position: absolute; bottom: -20px; left: 0%; width: 6px; height: 6px; background: #FF2A3D; box-shadow: 0 0 10px #FF2A3D; will-change: transform; animation: rise 7s linear 0.0s infinite"></div>
@@ -125,6 +126,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transpa
   <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none;  background: repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0 2px, transparent 2px 4px)"></div>
   <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none;  background: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,0.6) 100%)"></div>
 <div id="fxLane" style="left: 20px; width: 1880px; top: 896px; height: 80px"></div>
+<script id="fugijs">(function(){var P=new URLSearchParams(location.search);if(P.get('fugi')==='0')return;var u=P.get('fugiurl')||'https://reactive.fugi.tech/basic/480747939212558347';document.querySelectorAll('[data-art]').forEach(function(a){var f=a.querySelector('iframe.fugi'),i=a.querySelector('#art');if(!f)return;f.src=u;f.style.display='block';if(i)i.style.visibility='hidden';});})();</script>
 <div id="toast"><span id="toastKind"></span><img id="toastImg" alt=""><span id="toastText"></span></div>
 </div>
 <script>
