@@ -794,10 +794,30 @@ if (CFG.test) {
 })();
 </script>
 <style id="ahbLogoCss">
-#ahbLogo{position:absolute;z-index:8;pointer-events:none}
-#ahbLogo img{display:block;width:100%;height:auto;transform-origin:50% 60%;animation:ahbLogoIn .9s cubic-bezier(.2,1.6,.4,1) both, ahbLogoBob 4.5s ease-in-out 1s infinite}
+#ahbLogo{position:absolute;z-index:8;pointer-events:none;aspect-ratio:640/389}
+#ahbLogo .lg{position:absolute;inset:0;transform-origin:50% 60%;animation:ahbLogoIn .9s cubic-bezier(.2,1.6,.4,1) both}
+#ahbLogo .fl{position:absolute;inset:0;animation:ahbLogoBob 4.5s ease-in-out 1s infinite}
+#ahbLogo img{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform}
 @keyframes ahbLogoIn{0%{transform:scale(.2) rotate(-12deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(0)}}
-@keyframes ahbLogoBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-1deg)}}
+@keyframes ahbLogoBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2.5%) rotate(-1deg)}}
+#ahbLogo .wL{transform-origin:50.0% 57.74%;animation:ahbFlapL 3.2s ease-in-out infinite}
+#ahbLogo .wR{transform-origin:50.0% 57.74%;animation:ahbFlapR 3.2s ease-in-out infinite}
+@keyframes ahbFlapL{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(7deg)}72%{transform:rotate(-3deg)}78%{transform:rotate(6deg)}84%{transform:rotate(0)}}
+@keyframes ahbFlapR{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(-7deg)}72%{transform:rotate(3deg)}78%{transform:rotate(-6deg)}84%{transform:rotate(0)}}
+#ahbLogo .aL{transform-origin:48.45% 29.45%;animation:ahbAntL 2.4s ease-in-out infinite}
+#ahbLogo .aR{transform-origin:51.55% 29.45%;animation:ahbAntR 2.4s ease-in-out .3s infinite}
+@keyframes ahbAntL{0%,100%{transform:rotate(0)}30%{transform:rotate(-9deg)}55%{transform:rotate(5deg)}75%{transform:rotate(-3deg)}}
+@keyframes ahbAntR{0%,100%{transform:rotate(0)}30%{transform:rotate(9deg)}55%{transform:rotate(-5deg)}75%{transform:rotate(3deg)}}
+#ahbLogo .sL{transform-origin:41.12% 35.39%;animation:ahbSpin 3s linear infinite}
+#ahbLogo .sR{transform-origin:58.88% 35.39%;animation:ahbSpin 3s linear infinite reverse}
+@keyframes ahbSpin{to{transform:rotate(360deg)}}
+#ahbLogo .th{transform-origin:49.29% 83.05%;animation:ahbChomp 3.8s ease-in-out 1.5s infinite}
+@keyframes ahbChomp{0%,70%,100%{transform:scale(1,1)}74%{transform:scale(1.08,.86)}78%{transform:scale(.96,1.06)}82%{transform:scale(1.05,.9)}86%{transform:scale(1,1)}}
+#ahbLogo .sh{position:absolute;inset:0;-webkit-mask:url(img/logo/visor.webp) center/100% 100%;mask:url(img/logo/visor.webp) center/100% 100%;overflow:hidden}
+#ahbLogo .sh::before{content:'';position:absolute;top:0;bottom:0;width:18%;left:-30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95) 45%,rgba(255,255,255,.95) 55%,transparent);animation:ahbShine 3.6s ease-in-out infinite}
+@keyframes ahbShine{0%,55%{left:-30%}85%,100%{left:110%}}
+#ahbLogo .sp{animation:ahbTw 1.8s ease-in-out infinite}
+@keyframes ahbTw{0%,100%{opacity:1;filter:brightness(1)}50%{opacity:.55;filter:brightness(1.4)}}
 </style>
 <script id="ahbLogoJs">(function(){
 var root=document.querySelector('.root'); if(!root) return;
@@ -807,9 +827,9 @@ var spot={'live':{l:14,t:2,w:236},'just-chatting':{l:22,t:4,w:262}}[page];
 if(!spot) return;
 if(page==='just-chatting'||page==='live'){var bar=root.querySelector('.hw');if(bar&&/Ahbangkun/.test(bar.textContent)){bar.style.visibility='hidden';var s=bar.nextElementSibling;if(s&&s.tagName.toLowerCase()==='svg')s.style.visibility='hidden';}}
 var d=document.createElement('div');d.id='ahbLogo';d.style.left=spot.l+'px';d.style.top=spot.t+'px';d.style.width=spot.w+'px';
-d.innerHTML='<img src="img/logo-ahbangkun.webp" alt="Ahbangkun logo" onerror="this.onerror=null;this.src=\'img/logo-ahbangkun.png\'">';
+d.innerHTML='<div class="lg"><div class="fl"><img class="wL" src="img/logo/wingsL.webp" alt=""><img class="wR" src="img/logo/wingsR.webp" alt=""><img class="aL" src="img/logo/antL.webp" alt=""><img class="aR" src="img/logo/antR.webp" alt=""><img class="" src="img/logo/legsL.webp" alt=""><img class="" src="img/logo/legsR.webp" alt=""><img class="" src="img/logo/scarf.webp" alt=""><img class="" src="img/logo/letters.webp" alt=""><img class="th" src="img/logo/teeth.webp" alt=""><img class="" src="img/logo/eyes.webp" alt=""><img class="sL" src="img/logo/spiralL.webp" alt=""><img class="sR" src="img/logo/spiralR.webp" alt=""><img class="" src="img/logo/visor.webp" alt=""><div class="sh"></div><img class="" src="img/logo/tag.webp" alt=""><img class="sp" src="img/logo/spark.webp" alt=""></div></div>';
 root.appendChild(d);
-function replay(){var i=d.querySelector('img');i.style.animation='none';void i.offsetWidth;i.style.animation='';}
+function replay(){var i=d.querySelector('.lg');i.style.animation='none';void i.offsetWidth;i.style.animation='';}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)replay();});
 window.addEventListener('obsSourceVisibleChanged',function(e){if(e.detail&&e.detail.visible)replay();});
 var last=performance.now();(function f(t){if(t-last>800)replay();last=t;requestAnimationFrame(f);})(last);
@@ -820,4 +840,4 @@ d.style.overflow=b.style.overflow='hidden';b.style.margin='0';d.style.width=b.st
 st.style.transformOrigin='0 0';st.style.position='absolute';st.style.left='0';st.style.top='0';
 function fit(){const w=innerWidth||1920,h=innerHeight||1080,s=Math.min(w/1920,h/1080);st.style.transform=Math.abs(s-1)<0.001?'':'scale('+s+')';}
 fit();addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,500);setTimeout(fit,2000);})();
-</script><script id="autoupd">(function(){var v=null;function chk(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){if(!t)return;t=t.trim();if(v===null){v=t;return;}if(t!==v){location.reload();}}).catch(function(){});}chk();setInterval(chk,60000);})();</script></body></html>
+</script><script id="autoupd">(function(){var v=null;function chk(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){if(!t)return;t=t.trim();if(v===null){v=t;return;}if(t!==v){location.reload();}}).catch(function(){});}chk();setInterval(chk,60000);})();</script><script src="spotify-color.js"></script></body></html>

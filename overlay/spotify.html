@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahbangkun overlay · Connect Spotify</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#1b1c21;color:#ece7da;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:28px;margin:0 0 4px}
+.sub{color:#a9a39a;margin:0 0 28px}
+.card{background:#25262d;border:2px solid #3a3b44;border-radius:16px;padding:20px 22px;margin:0 0 18px}
+.card h2{font-size:18px;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+.n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#d9894a;color:#1b1c21;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
+ol{margin:6px 0 0;padding-left:22px} li{margin:4px 0}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:#1b1c21;border:1px solid #3a3b44;border-radius:8px;padding:2px 8px;word-break:break-all}
+input{width:100%;box-sizing:border-box;font:15px ui-monospace,Consolas,monospace;padding:12px 14px;border-radius:10px;border:2px solid #3a3b44;background:#1b1c21;color:#fff}
+button{font:700 15px system-ui,sans-serif;padding:11px 18px;border-radius:10px;border:0;background:#1ed760;color:#0b0b0b;cursor:pointer;margin-top:12px}
+button.sec{background:#3a3b44;color:#ece7da}
+a{color:#7fd4ff}
+.row{display:flex;gap:10px;align-items:center;margin:10px 0}
+.row .mono{flex:1;display:block;padding:8px 10px;max-height:64px;overflow:auto}
+.warn{color:#ffcf7a}
+.ok{color:#7ee2a0}
+#now{display:flex;gap:16px;align-items:center}
+#now img{width:96px;height:96px;border-radius:10px;background:#111;object-fit:cover}
+.sw{display:inline-block;width:46px;height:46px;border-radius:10px;border:2px solid #111;margin-right:6px}
+.hide{display:none}
+</style></head><body><main>
+<h1>Connect Spotify to your overlay</h1>
+<p class="sub">Your Live and Just Chatting scenes will take their colours from the album cover of the song that's playing. One-time setup, about 5 minutes.</p>
+
+<section class="card" id="s1">
+  <h2><span class="n">1</span>Make a Spotify app (free)</h2>
+  <ol>
+    <li>Open <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a> and log in with your Spotify Premium account.</li>
+    <li>Click <b>Create app</b>. Name: <code>Ahbangkun Overlay</code>. Description: anything.</li>
+    <li>Redirect URI: paste exactly <code id="ru"></code> and click <b>Add</b>.</li>
+    <li>Tick <b>Web API</b>, accept the terms, click <b>Save</b>.</li>
+    <li>Open the app's <b>Settings</b> and copy the <b>Client ID</b>.</li>
+  </ol>
+</section>
+
+<section class="card" id="s2">
+  <h2><span class="n">2</span>Paste the Client ID and connect</h2>
+  <input id="cid" placeholder="Client ID (32 letters and numbers)" autocomplete="off" spellcheck="false">
+  <button id="go">Connect Spotify</button>
+  <p id="err" class="warn"></p>
+</section>
+
+<section class="card hide" id="s3">
+  <h2><span class="n">3</span>Use these links in TikTok LIVE Studio</h2>
+  <p>In LIVE Studio, open your <b>Live</b> scene's overlay source and replace its link with the first one, then do the same for <b>Just Chatting</b>. These links contain your private Spotify key, so don't share them or show them on stream.</p>
+  <div class="row"><b style="width:120px">Live</b><span class="mono" id="l1"></span><button class="sec" data-c="l1">Copy</button></div>
+  <div class="row"><b style="width:120px">Just Chatting</b><span class="mono" id="l2"></span><button class="sec" data-c="l2">Copy</button></div>
+  <p class="sub" style="margin:10px 0 0">The login lasts about 6 months (Spotify's rule). When it expires, the overlay goes back to its normal colours and shows a small note; just come back here and connect again.</p>
+</section>
+
+<section class="card hide" id="s4">
+  <h2><span class="n">♪</span>Test: what the overlay sees right now</h2>
+  <div id="now"><img id="cov" alt=""><div><div id="tn">Play something on Spotify…</div><div id="pal" style="margin-top:8px"></div></div></div>
+</section>
+</main>
+<script>window.AHB_SP_CONNECT = 1;</script>
+<script src="spotify-color.js"></script>
+<script>
+(function () {
+  var RU = location.origin + location.pathname; document.getElementById('ru').textContent = RU;
+  var $ = function (i) { return document.getElementById(i); };
+  var b64u = function (buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  var saved = {}; try { saved = JSON.parse(localStorage.getItem('ahb_sp') || '{}'); } catch (e) {}
+  if (saved.c) $('cid').value = saved.c;
+
+  $('go').onclick = async function () {
+    var cid = $('cid').value.trim(); if (!/^[0-9a-f]{32}$/i.test(cid)) { $('err').textContent = 'That doesn\'t look like a Client ID (it should be 32 letters and numbers).'; return; }
+    var a = new Uint8Array(48); crypto.getRandomValues(a); var ver = b64u(a);
+    var ch = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ver)));
+    var st = b64u(crypto.getRandomValues(new Uint8Array(12)));
+    localStorage.setItem('ahb_sp_pkce', JSON.stringify({ v: ver, c: cid, s: st }));
+    location.href = 'https://accounts.spotify.com/authorize?' + new URLSearchParams({ response_type: 'code', client_id: cid, redirect_uri: RU,
+      scope: 'user-read-currently-playing user-read-playback-state', code_challenge_method: 'S256', code_challenge: ch, state: st });
+  };
+  document.querySelectorAll('[data-c]').forEach(function (b) { b.onclick = function () { navigator.clipboard.writeText($(b.dataset.c).textContent); b.textContent = 'Copied!'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }; });
+
+  function showLinks(c, r) {
+    var key = btoa(JSON.stringify({ c: c, r: r })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    var base = location.origin + location.pathname.replace(/spotify\.html$/, '');
+    $('l1').textContent = base + 'live.html?sp=' + key; $('l2').textContent = base + 'just-chatting.html?sp=' + key;
+    $('s3').classList.remove('hide'); $('s4').classList.remove('hide');
+  }
+  window.ahbSpOnUpdate = function (o) {
+    if (o.err) { $('tn').innerHTML = '<span class="warn">Spotify login expired or was removed. Connect again above.</span>'; return; }
+    if (o.idle) { $('tn').textContent = 'Nothing playing right now (the overlay uses its normal colours).'; $('pal').innerHTML = ''; $('cov').removeAttribute('src'); return; }
+    $('cov').src = o.img || ''; $('tn').innerHTML = '<b></b><br><span style="color:#a9a39a"></span>'; $('tn').querySelector('b').textContent = o.name || ''; $('tn').querySelector('span').textContent = o.artist || '';
+    $('pal').innerHTML = o.pal ? ['c1', 'c2', 'c3'].map(function (k) { return '<span class="sw" style="background:' + o.pal[k] + '"></span>'; }).join('') + '<div class="ok">These colours go to your overlay.</div>' : '<div class="sub">This cover is black/white or grey, so the overlay keeps its normal colours.</div>';
+  };
+
+  var q = new URLSearchParams(location.search);
+  if (q.get('error')) { $('err').textContent = 'Spotify said: ' + q.get('error') + '. Try again.'; history.replaceState(null, '', RU); }
+  if (q.get('code')) {
+    var pk = {}; try { pk = JSON.parse(localStorage.getItem('ahb_sp_pkce') || '{}'); } catch (e) {}
+    history.replaceState(null, '', RU);
+    if (!pk.v || q.get('state') !== pk.s) { $('err').textContent = 'The login didn\'t match. Click Connect Spotify again.'; return; }
+    fetch('https://accounts.spotify.com/api/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ grant_type: 'authorization_code', code: q.get('code'), redirect_uri: RU, client_id: pk.c, code_verifier: pk.v }) })
+      .then(function (r) { return r.json().then(function (j) { return [r.ok, j]; }); })
+      .then(function (x) {
+        localStorage.removeItem('ahb_sp_pkce');
+        if (!x[0] || !x[1].refresh_token) { $('err').textContent = 'Spotify refused the login (' + (x[1].error_description || x[1].error || 'unknown') + '). Check the Redirect URI matches exactly.'; return; }
+        var j = x[1];
+        localStorage.setItem('ahb_sp', JSON.stringify({ c: pk.c, r: j.refresh_token, r0: j.refresh_token, a: j.access_token, x: Date.now() + j.expires_in * 1000 }));
+        $('err').innerHTML = '<span class="ok">Connected!</span>';
+        showLinks(pk.c, j.refresh_token);
+        if (window.ahbSpPollNow) window.ahbSpPollNow();
+      }).catch(function () { $('err').textContent = 'Couldn\'t reach Spotify. Check your internet and try again.'; });
+  } else if (saved.r && !saved.dead) { showLinks(saved.c, saved.r0 || saved.r); }
+})();
+</script>
+</body></html>
