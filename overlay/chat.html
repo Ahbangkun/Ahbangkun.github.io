@@ -236,8 +236,8 @@
       else if(tier==='fan'){ el.classList.add('v0','shake'); const l4=document.createElement('b'); l4.className='l4'; el.querySelector('.tx').insertBefore(l4, el.querySelector('.tx span')); }
       else { el.classList.add('v'+(Math.random()*4|0)); if(Math.random()<.5) el.classList.add('shake'); } })();
     (function(){const sp=el.querySelector('.tx span'),cur=el.querySelector('.tx i');let k=0;
-      const step=Math.max(1,Math.ceil(toks.length/40));const t=setInterval(()=>{const end=Math.min(toks.length,k+step);for(;k<end;k++){const o=toks[k];if(o.img){const im=document.createElement('img');im.className='emo';im.alt='';im.src=o.img;sp.appendChild(im);}else sp.appendChild(document.createTextNode(o.c));}
-      if(k>=toks.length){clearInterval(t);cur&&cur.remove();}},30);})();
+      const step=Math.max(1,Math.ceil(toks.length/45));setTimeout(()=>{const t=setInterval(()=>{const end=Math.min(toks.length,k+step);for(;k<end;k++){const o=toks[k];if(o.img){const im=document.createElement('img');im.className='emo';im.alt='';im.src=o.img;sp.appendChild(im);}else sp.appendChild(document.createTextNode(o.c));}
+      if(k>=toks.length){clearInterval(t);setTimeout(()=>{cur&&cur.remove()},500);}},55);},260);})();
     if(sus){ el.classList.add('sus'); setTimeout(()=>cbBonk(el),450); }
     while(box.children.length>MAX) box.firstElementChild.remove();
     [...box.children].slice(0,-5).forEach(m=>m.classList.add('old'));
