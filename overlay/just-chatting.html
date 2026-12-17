@@ -526,6 +526,17 @@ if (CFG.test) {
 @keyframes grIn{0%{opacity:0;transform:translateX(-120%) rotate(-6deg)}70%{opacity:1;transform:translateX(6%) rotate(1deg)}100%{transform:none}}
 @keyframes grOut{to{opacity:0;transform:translateX(-110%)}}
 @keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}75%{transform:rotate(-12deg)}}
+
+.wk .bk{position:absolute;left:-30px;bottom:52px;width:90px;height:90px;transform-origin:85% 90%;animation:bkSwing .55s cubic-bezier(.5,0,.6,1.4) forwards;z-index:6;pointer-events:none}
+.wk .bk svg{width:100%;height:100%;overflow:visible}
+.wk.bonked .sp{animation:bkSquish .9s cubic-bezier(.3,1.6,.4,1) .22s both;transform-origin:50% 100%}
+.wk .bw{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);font-family:'Dela Gothic One','Press Start 2P',sans-serif;font-size:30px;color:#FFE14D;-webkit-text-stroke:3px #1B1B1D;paint-order:stroke fill;white-space:nowrap;animation:bkWord 1.4s cubic-bezier(.2,1.6,.4,1) .22s both;z-index:7;pointer-events:none}
+.wk .bs{position:absolute;left:50%;bottom:66px;width:56px;height:20px;margin-left:-28px;animation:bkSpin .6s linear .3s 4 both;pointer-events:none;z-index:7}
+.wk .bs i{position:absolute;font-style:normal;font-size:16px;line-height:1;color:#FFE14D;text-shadow:0 0 2px #000,0 0 2px #000}
+@keyframes bkSwing{0%{opacity:0;transform:rotate(-110deg) translateY(-30px)}20%{opacity:1}45%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(2deg);opacity:1}100%{transform:rotate(-40deg) translateY(-20px);opacity:0}}
+@keyframes bkSquish{0%{transform:scale(1,1)}10%{transform:scale(1.45,.45)}35%{transform:scale(.85,1.15)}55%{transform:scale(1.08,.94)}100%{transform:none}}
+@keyframes bkWord{0%{opacity:0;transform:translateX(-50%) scale(.3) rotate(-15deg)}25%{opacity:1;transform:translateX(-50%) scale(1.25) rotate(-8deg)}70%{opacity:1;transform:translateX(-50%) scale(1) rotate(-6deg)}100%{opacity:0;transform:translateX(-50%) translateY(-20px) scale(.9) rotate(-6deg)}}
+@keyframes bkSpin{from{transform:rotateY(0) rotate(0)}to{transform:rotate(360deg)}}
 </style>
 <script id="fxjs">
 (function(){
@@ -691,6 +702,33 @@ if (CFG.test) {
     setTimeout(gNext,2600);
   }
 
+
+  // ---------- !bonk command ----------
+  const HAMMER='<svg viewBox="0 0 64 64"><rect x="40" y="20" width="7" height="42" rx="3" fill="#C88A4A" stroke="#1B1B1D" stroke-width="3" transform="rotate(-30 43 40)"/><rect x="6" y="4" width="40" height="24" rx="7" fill="#FF2A48" stroke="#1B1B1D" stroke-width="3.5" transform="rotate(-30 26 16)"/><rect x="10" y="8" width="10" height="16" rx="3" fill="#fff" opacity=".45" transform="rotate(-30 26 16)"/></svg>';
+  const lastBonk=new Map();
+  function findW(q){ q=String(q||'').replace(/^@/,'').toLowerCase(); if(!q) return null;
+    for(const [k,w] of W){ const nm=(w.el.querySelector('.nm')||{}).textContent||''; if(String(k).toLowerCase()===q||nm.toLowerCase()===q) return w; }
+    for(const [k,w] of W){ const nm=((w.el.querySelector('.nm')||{}).textContent||'').toLowerCase(); if(nm.startsWith(q)||String(k).toLowerCase().startsWith(q)) return w; }
+    return null; }
+  function bonk(w,by){
+    if(!w) return; const el=w.el; if(el.classList.contains('bonked')) return;
+    w.pause=Math.max(w.pause,30); el.classList.add('bonked');
+    const h=document.createElement('div'); h.className='bk'; h.innerHTML=HAMMER; el.appendChild(h);
+    const t=document.createElement('div'); t.className='bw'; t.textContent=['BONK!','BONK!!','ボンク!','*bonk*'][(Math.random()*4)|0]; el.appendChild(t);
+    const st=document.createElement('div'); st.className='bs'; st.innerHTML='<i style="left:0;top:4px">★</i><i style="left:20px;top:0">✦</i><i style="left:40px;top:4px">★</i>'; el.appendChild(st);
+    setTimeout(()=>{h.remove();t.remove();st.remove();el.classList.remove('bonked');},2900);
+  }
+  window.ahbBonk=q=>bonk(findW(q));
+  function bonkCmd(d,txt){
+    if(P.get('bonk')==='0') return false;
+    const m=String(txt||'').trim().match(/^!bonk(?:\s+@?(\S+))?/i); if(!m) return false;
+    const id=idOf(d), now=Date.now(); if(now-(lastBonk.get(id)||0)<10000) return true; lastBonk.set(id,now);
+    let target=m[1]?findW(m[1]):null;
+    if(!target){ target=spawn(d); }
+    setTimeout(()=>bonk(target),target&&target.born&&now-target.born<300?400:0);
+    return true;
+  }
+
   // ---------- hook TikFinity events ----------
   const followSeen=new Set();
   const orig=onEvent;
@@ -698,6 +736,7 @@ if (CFG.test) {
     d=d||{};
     try{
       const nm=nameOf(d), short=nm.length>18?nm.slice(0,17)+'…':nm;
+      if(ev==='chat'&&/^\s*!bonk/i.test(d.comment||'')){ if(!(window.ahbBad&&ahbBad(d.comment||''))) bonkCmd(d,d.comment); return; }
       if(ev==='chat'){ if(!(window.ahbBad&&ahbBad(d.comment||''))){ const w=spawn(d); if(w&&window.ahbTier&&ahbTier(d)==='fan') makeFan(w.el); say(w,d.comment||''); } }
       else if(ev==='like'){ likeRain(d); }
       else if(ev==='member'){ spawn(d); greet(d); }
