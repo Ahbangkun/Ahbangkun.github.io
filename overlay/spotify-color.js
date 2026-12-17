@@ -68,8 +68,8 @@
   var dk = function (src, s, l) { return function (P) { return P.h1 == null ? src : hsl2hex(P.h1, s, l); }; };
   var night = { '#d9894a': function (P) { return P.c1; }, '#e0566a': function (P) { return P.c2; }, '#c9a94e': function (P) { return P.c3; },
     // background paper, boxes and panels: a dark tint of the cover's main colour (stays night-mode dark)
-    '#1b1c21': dk('#1b1c21', .32, .11), '#202127': dk('#202127', .28, .13), '#25262d': dk('#25262d', .26, .155),
-    '#26272e': dk('#26272e', .26, .16), '#2c2d35': dk('#2c2d35', .24, .19) };
+    '#1b1c21': dk('#1b1c21', .26, .085), '#202127': dk('#202127', .22, .105), '#25262d': dk('#25262d', .2, .125),
+    '#26272e': dk('#26272e', .2, .13), '#2c2d35': dk('#2c2d35', .18, .155) };
   var MAPS = {
     'live': night, 'just-chatting': night,
     'starting': { '#e6decf': function (P) { return hsl2hex(P.h1, .32, .87); }, '#d8cdb8': function (P) { return hsl2hex(P.h1, .3, .79); },
