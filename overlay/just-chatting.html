@@ -508,6 +508,20 @@ if (CFG.test) {
 @keyframes abSpin{to{transform:rotate(360deg)}}
 @keyframes skPop{to{transform:scale(1) rotate(var(--sr))}}
 @keyframes skBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+#ahbGreet{position:absolute;left:40px;top:100px;width:520px;z-index:38;pointer-events:none;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.gr{position:relative;display:flex;align-items:center;gap:12px;max-width:100%;box-sizing:border-box;padding:7px 20px 8px 8px;border-radius:999px;border:3.5px solid #1B1B1D;background:var(--bg);color:var(--fg);box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ring),4px 5px 0 7px rgba(0,0,0,.3);font-family:'M PLUS 1p',sans-serif;font-weight:900;font-size:22px;white-space:nowrap;animation:grIn .5s cubic-bezier(.2,1.5,.4,1) both;will-change:transform}
+.gr.out{animation:grOut .4s ease-in forwards}
+.gr .gp{flex:none;width:42px;height:42px;border-radius:50%;border:3px solid #1B1B1D;background:#2a2733 center/cover;display:flex;align-items:center;justify-content:center;font-family:'Dela Gothic One',sans-serif;font-size:20px;color:#fff}
+.gr .gw{display:inline-block;animation:wave 1s ease-in-out 2;transform-origin:70% 80%}
+.gr .gn{font-family:'Dela Gothic One',sans-serif;font-weight:400;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.gr.guest{--bg:linear-gradient(100deg,#F4F1EA,#E4DFD4);--fg:#4d4a45;--ring:#C9C3B6}
+.gr.follower{--bg:radial-gradient(circle,rgba(255,255,255,.35) 1.6px,transparent 2px) 0 0/11px 11px,linear-gradient(100deg,#FFB54A,#FF8A1F);--fg:#1B1B1D;--ring:#FF8A1F}
+.gr.fan{--bg:radial-gradient(circle,rgba(255,255,255,.22) 1.6px,transparent 2px) 0 0/11px 11px,linear-gradient(100deg,#FF4A5E,#C8102E);--fg:#fff;--ring:#FFC24A}
+.gr.more{--bg:#1B1B1D;--fg:#fff;--ring:#2BD37E;font-size:18px;padding:6px 18px}
+@keyframes grIn{0%{opacity:0;transform:translateX(-120%) rotate(-6deg)}70%{opacity:1;transform:translateX(6%) rotate(1deg)}100%{transform:none}}
+@keyframes grOut{to{opacity:0;transform:translateX(-110%)}}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}75%{transform:rotate(-12deg)}}
 </style>
 <script id="fxjs">
 (function(){
@@ -649,6 +663,30 @@ if (CFG.test) {
   }
   const last=(id,txt)=>{const e=document.getElementById(id); if(e) e.textContent=txt;};
 
+
+  // ---------- greet viewers who join ----------
+  const gbox=document.createElement('div'); gbox.id='ahbGreet'; root.appendChild(gbox);
+  const GQ=[], greeted=new Set(); let gBusy=false, gExtra=0;
+  const GL={guest:['welcome','hi','welcome in'],follower:['welcome back','hey','yo'],fan:['♥ welcome back','♥ look who\'s here','♥ hiii']};
+  function greet(d){
+    if(P.get('greet')==='0') return;
+    const id=idOf(d); if(!id||greeted.has(id)) return; greeted.add(id);
+    if(GQ.length>=4){ gExtra++; return; }
+    GQ.push(d); if(!gBusy) gNext();
+  }
+  function gShow(el,ms){ gbox.appendChild(el); while(gbox.children.length>3) gbox.firstElementChild.remove(); setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),450);},ms); }
+  function gNext(){
+    const d=GQ.shift();
+    if(!d){ if(gExtra>0){ const m=document.createElement('div'); m.className='gr more'; m.textContent='+'+gExtra+' more joined — welcome all! 👋'; gExtra=0; gShow(m,5000);} gBusy=false; return; }
+    gBusy=true;
+    const tier=window.ahbTier?ahbTier(d):'follower', nm=nameOf(d), pic=picOf(d), L=GL[tier]||GL.follower, line=L[(Math.random()*L.length)|0];
+    const el=document.createElement('div'); el.className='gr '+tier;
+    el.innerHTML='<span class="gp"'+(pic?' style="background-image:url(&quot;'+esc(pic)+'&quot;)"':'')+'>'+(pic?'':esc(nm.charAt(0).toUpperCase()))+'</span><span class="gw">👋</span><span>'+esc(line)+',</span><span class="gn">'+esc(nm)+'</span>';
+    gShow(el,6000);
+    const w=W.get(idOf(d)); if(w) jump(w);
+    setTimeout(gNext,2600);
+  }
+
   // ---------- hook TikFinity events ----------
   const followSeen=new Set();
   const orig=onEvent;
@@ -658,7 +696,7 @@ if (CFG.test) {
       const nm=nameOf(d), short=nm.length>18?nm.slice(0,17)+'…':nm;
       if(ev==='chat'){ if(!(window.ahbBad&&ahbBad(d.comment||''))){ const w=spawn(d); if(w&&window.ahbTier&&ahbTier(d)==='fan') makeFan(w.el); say(w,d.comment||''); } }
       else if(ev==='like'){ likeRain(d); }
-      else if(ev==='member'){ spawn(d); }
+      else if(ev==='member'){ spawn(d); greet(d); }
       else if(ev==='gift'){
         if(!(d.giftType===1&&!d.repeatEnd)){
           const n=+d.repeatCount||1, g=String(d.giftName||'Gift');
