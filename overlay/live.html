@@ -481,6 +481,34 @@ if (CFG.test) {
 .wk.rb .sp{filter:drop-shadow(0 0 5px #ffe14d)}
 @keyframes rbFlow{from{background-position:0 0}to{background-position:300% 0}}
 @keyframes rbGlow{0%{filter:drop-shadow(0 0 6px #ff2a3d)}25%{filter:drop-shadow(0 0 6px #ffe14d)}50%{filter:drop-shadow(0 0 6px #22d37a)}75%{filter:drop-shadow(0 0 6px #2ef2ff)}100%{filter:drop-shadow(0 0 6px #ff2a3d)}}
+
+#ahbAlert{position:absolute;left:50%;top:110px;width:640px;margin-left:-320px;height:170px;z-index:40;pointer-events:none;display:none}
+#ahbAlert.on,#ahbAlert.off{display:block}
+#ahbAlert .ab{position:absolute;left:170px;top:-80px;width:300px;height:300px;border-radius:50%;background:repeating-conic-gradient(var(--bc) 0 9deg,transparent 9deg 18deg);opacity:.0;will-change:transform}
+#ahbAlert.on .ab{animation:abIn .5s ease-out .1s forwards,abSpin 8s linear infinite}
+#ahbAlert .ac{position:absolute;inset:0;box-sizing:border-box;border-radius:28px;border:4px solid #1B1B1D;background:var(--bg);box-shadow:0 0 0 5px #fff,0 0 0 10px var(--ring),8px 10px 0 10px rgba(0,0,0,.35);display:flex;align-items:center;gap:22px;padding:22px 30px 18px 26px;transform:scale(0);will-change:transform}
+#ahbAlert.on .ac{animation:acIn .55s cubic-bezier(.2,1.6,.4,1) forwards}
+#ahbAlert.off .ac{transform:scale(1);animation:acOut .45s ease-in forwards}
+#ahbAlert .ap{position:absolute;left:50%;top:-24px;transform:translateX(-50%) rotate(-3deg);background:#1B1B1D;color:var(--pc);font-family:'Dela Gothic One',sans-serif;font-size:22px;letter-spacing:.06em;padding:4px 22px 6px;border-radius:999px;border:3px solid #fff;white-space:nowrap}
+#ahbAlert .ai{flex:none;width:104px;height:104px;border-radius:50%;background:#fff;border:4px solid #1B1B1D;box-shadow:0 0 0 4px #fff,5px 6px 0 4px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#ahbAlert .ai img{width:84px;height:84px;object-fit:contain}
+#ahbAlert .ai span{width:100%;height:100%;background:#2a2733 center/cover}
+#ahbAlert .ai b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:50px;color:#1B1B1D}
+#ahbAlert .at{min-width:0;flex:1}
+#ahbAlert .an2{font-family:'Dela Gothic One',sans-serif;font-size:50px;line-height:1.05;color:#fff;-webkit-text-stroke:3px #1B1B1D;paint-order:stroke fill;text-shadow:4px 4px 0 #1B1B1D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ahbAlert .as{margin-top:8px;display:inline-block;background:#fff;color:#1B1B1D;font-family:'M PLUS 1p',sans-serif;font-weight:900;font-size:21px;padding:2px 14px 4px;border-radius:12px;border:3px solid #1B1B1D;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ahbAlert .ask{position:absolute;transform:scale(0) rotate(var(--sr));will-change:transform}
+#ahbAlert .ask svg{width:100%;height:100%;display:block;overflow:visible}
+#ahbAlert.on .ask{animation:skPop .45s cubic-bezier(.2,1.8,.4,1) forwards,skBob 1.6s ease-in-out infinite}
+#ahbAlert.off .ask{animation:none;transform:scale(0)}
+#ahbAlert.k-follow{--bg:radial-gradient(circle,rgba(255,255,255,.3) 1.8px,transparent 2.2px) 0 0/13px 13px,linear-gradient(100deg,#2BD37E,#0F8A4D);--ring:#FF8A1F;--pc:#2BD37E;--bc:rgba(255,225,77,.55)}
+#ahbAlert.k-gift{--bg:radial-gradient(circle,rgba(255,255,255,.25) 1.8px,transparent 2.2px) 0 0/13px 13px,linear-gradient(100deg,#FF4A5E,#C8102E);--ring:#FFC24A;--pc:#FFC24A;--bc:rgba(255,194,74,.6)}
+@keyframes acIn{0%{transform:scale(.2) rotate(-12deg)}70%{transform:scale(1.07) rotate(2deg)}100%{transform:scale(1) rotate(-1deg)}}
+@keyframes acOut{to{transform:scale(.3) rotate(8deg);opacity:0}}
+@keyframes abIn{to{opacity:1}}
+@keyframes abSpin{to{transform:rotate(360deg)}}
+@keyframes skPop{to{transform:scale(1) rotate(var(--sr))}}
+@keyframes skBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
 </style>
 <script id="fxjs">
 (function(){
@@ -595,17 +623,30 @@ if (CFG.test) {
   }
 
   // ---------- alerts: new follower / gift ----------
-  const box=document.createElement('div'); box.id='fxAlert'; box.className='nw';
-  box.innerHTML='<div class="in"><div class="row"><div class="ic" id="fxIc">★</div><div><div class="k" id="fxK"></div><div class="t" id="fxT"></div></div></div></div>';
+  const box=document.createElement('div'); box.id='ahbAlert';
   root.appendChild(box);
+  const SK=(function(){const K='#1B1B1D',w=p=>'<svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">'+p+'</g><g stroke="'+K+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">'+p+'</g></svg>';
+    return {star:c=>w('<path d="M20 4l4.6 9.8 10.4 1.2-7.7 7.2 2.1 10.4L20 27.4l-9.4 5.2 2.1-10.4L5 15l10.4-1.2z" fill="'+c+'"/>'),
+      spark:c=>w('<path d="M20 3C21.5 15 25 18.5 37 20 25 21.5 21.5 25 20 37 18.5 25 15 21.5 3 20 15 18.5 18.5 15 20 3z" fill="'+c+'"/>'),
+      heart:c=>w('<path d="M20 34C9 26 4 20 4 13a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 7-5 13-16 21z" fill="'+c+'"/>'),
+      spiral:c=>w('<circle cx="20" cy="20" r="15" fill="'+c+'"/><path d="M20 20a2.5 2.5 0 0 1 5 0 5 5 0 0 1-10 0 7.5 7.5 0 0 1 15 0 10 10 0 0 1-20 0" fill="none"/>'),
+      crown:c=>w('<path d="M5 30V12l8 7 7-11 7 11 8-7v18z" fill="'+c+'"/><circle cx="20" cy="22" r="2.5" fill="#FF2A48"/>'),
+      gift:c=>w('<rect x="6" y="16" width="28" height="18" rx="2" fill="'+c+'"/><rect x="4" y="11" width="32" height="7" rx="2" fill="'+c+'"/><path d="M20 11v23M20 11c-3-7-11-6-8 0M20 11c3-7 11-6 8 0" fill="none"/>'),
+      antenna:c=>w('<path d="M12 30C14 18 20 10 31 7" fill="none"/><circle cx="11" cy="31" r="6" fill="'+c+'"/>')};})();
   const Q=[]; let busy=false;
   function alertPush(a){ if(P.get('alerts')==='0') return; if(Q.length<20) Q.push(a); if(!busy) nextA(); }
   function nextA(){
     const a=Q.shift(); if(!a){busy=false;return;} busy=true;
-    document.getElementById('fxK').textContent=a.k; document.getElementById('fxT').textContent=a.t;
-    const ic=document.getElementById('fxIc'); ic.style.background=a.bg; ic.innerHTML=a.img?'<img alt="" src="'+esc(a.img)+'">':a.icon;
-    box.className='nw on';
-    setTimeout(()=>{box.className='nw off'; setTimeout(()=>{box.className='nw';nextA();},450);},4200);
+    const g=a.kind==='gift';
+    const st=g?[['gift','#FFC24A',-40,-30,64,-14],['crown','#FFC24A',560,-34,58,12],['spark','#fff',600,92,40,0],['heart','#FF2A48',-30,104,46,-10],['star','#FFE14D',250,150,36,8]]
+              :[['star','#FFE14D',-36,-30,60,-12],['spiral','#FF8A1F',566,-30,56,10],['antenna','#FF2A48',600,96,46,0],['spark','#fff',-28,104,42,0],['heart','#FF2A48',260,150,34,-8]];
+    box.className='k-'+(g?'gift':'follow');
+    box.innerHTML='<div class="ab"></div><div class="ac"><div class="ap">'+esc(a.k)+'</div>'
+      +'<div class="ai">'+(a.img?'<img alt="" src="'+esc(a.img)+'">':(a.pic?'<span style="background-image:url(&quot;'+esc(a.pic)+'&quot;)"></span>':'<b>'+esc(a.icon||'★')+'</b>'))+'</div>'
+      +'<div class="at"><div class="an2">'+esc(a.name||'')+'</div><div class="as">'+esc(a.sub||'')+'</div></div></div>'
+      +st.map((x,i)=>'<div class="ask" style="left:'+x[2]+'px;top:'+x[3]+'px;width:'+x[4]+'px;height:'+x[4]+'px;--sr:'+x[5]+'deg;animation-delay:'+(0.25+i*0.07)+'s,'+(0.8+i*0.2)+'s">'+SK[x[0]](x[1])+'</div>').join('');
+    void box.offsetWidth; box.classList.add('on');
+    setTimeout(()=>{box.classList.remove('on');box.classList.add('off'); setTimeout(()=>{box.className='';box.innerHTML='';nextA();},500);},4600);
   }
   const last=(id,txt)=>{const e=document.getElementById(id); if(e) e.textContent=txt;};
 
@@ -625,14 +666,14 @@ if (CFG.test) {
           if(g.toLowerCase()===(P.get('heart')||'heart me').toLowerCase()&&window.ahbAddFan){ ahbAddFan(d); }
           if(window.ahbAddGifter) ahbAddGifter(d);
           const w=spawn(d); if(w&&window.ahbTier&&ahbTier(d)==='fan') makeFan(w.el); if(w) w.el.classList.add('rb'); jump(w,d.giftPictureUrl||'');
-          alertPush({k:'🎁 GIFT RECEIVED', t:'@'+short+' · '+g+(n>1?' ×'+n:''), img:d.giftPictureUrl||'', icon:'🎁', bg:'#FF8A1F'});
+          alertPush({kind:'gift', k:'GIFT RECEIVED!', name:short, sub:'sent '+g+(n>1?' ×'+n:'')+' — thank you!', img:d.giftPictureUrl||'', icon:'🎁'});
           last('fxLastGift','@'+short+' · '+g+(n>1?' ×'+n:''));
         }
       }
       else if(ev==='follow'||(ev==='social'&&String(d.displayType||'').includes('follow'))){
         if(!followSeen.has(nm)){ followSeen.add(nm);
           const w=spawn(d); jump(w);
-          alertPush({k:'★ NEW FOLLOWER ★', t:'@'+short, icon:'★', bg:'#22D37A'});
+          alertPush({kind:'follow', k:'NEW FOLLOWER!', name:short, sub:'thanks for the follow ♥', pic:(d.profilePictureUrl||(d.userDetails&&d.userDetails.profilePictureUrls&&d.userDetails.profilePictureUrls[0])||''), icon:(short.charAt(0)||'★').toUpperCase()});
           last('fxLastFollow','@'+short);
         }
       }
