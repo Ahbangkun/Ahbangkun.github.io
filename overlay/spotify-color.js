@@ -52,7 +52,7 @@
           var dist = function (a, c) { var d = Math.abs(a - c) % 360; return d > 180 ? 360 - d : d; };
           var sec = null; for (var j = 1; j < sorted.length; j++) { var b2 = sorted[j].b; if (b2.w > tot * .06 && dist(hue(b2), h1) >= 40) { sec = b2; break; } }
           var h2 = sec ? hue(sec) : h1 + 38, s2 = sec ? sec.s / sec.w : s1;
-          res({ c1: hsl2hex(h1, clamp(s1, .45, .72), .6), c2: hsl2hex(h2, clamp(s2, .45, .72), .62), c3: hsl2hex(h1 + 18, clamp(s1 * .8, .38, .6), .58) });
+          res({ c1: hsl2hex(h1, clamp(s1, .45, .72), .6), c2: hsl2hex(h2, clamp(s2, .45, .72), .62), c3: hsl2hex(h1 + 18, clamp(s1 * .8, .38, .6), .58), h1: Math.round(h1), h2: Math.round(h2), s1: +s1.toFixed(2), s2: +s2.toFixed(2) });
         } catch (e) { rej(e); }
       };
       im.onerror = rej; im.src = url;
@@ -62,16 +62,36 @@
 
   // ---------- recolouring the layout ----------
   var root = document.querySelector('.root');
-  var DEF = { c1: '#d9894a', c2: '#e0566a', c3: '#c9a94e' };
-  var RX = /#d9894a|#e0566a|#c9a94e|(rgba?)\(\s*217,\s*137,\s*74|(rgba?)\(\s*224,\s*86,\s*106|(rgba?)\(\s*201,\s*169,\s*78/gi;
+  // which colours each scene recolours, and what each becomes (P = palette from the cover)
+  var page = (location.pathname.split('/').pop() || '').replace('.html', '').replace('preview-', '');
+  var H = function (P, k) { return P[k] == null ? null : P[k]; };
+  var night = { '#d9894a': function (P) { return P.c1; }, '#e0566a': function (P) { return P.c2; }, '#c9a94e': function (P) { return P.c3; } };
+  var MAPS = {
+    'live': night, 'just-chatting': night,
+    'starting': { '#e6decf': function (P) { return hsl2hex(P.h1, .32, .87); }, '#d8cdb8': function (P) { return hsl2hex(P.h1, .3, .79); },
+                  '#c9a97a': function (P) { return hsl2hex(P.h1, .38, .58); }, '#f28a1a': function (P) { return hsl2hex(P.h1, clamp(P.s1 + .2, .7, .9), .5); },
+                  '#e8283e': function (P) { return hsl2hex(P.h2, clamp(P.s2 + .2, .7, .9), .5); } },
+    'brb':      { '#1fa45a': function (P) { return hsl2hex(P.h1, clamp(P.s1, .5, .7), .38); }, '#178a4a': function (P) { return hsl2hex(P.h1, clamp(P.s1, .5, .7), .31); },
+                  '#0e5e33': function (P) { return hsl2hex(P.h1, .65, .2); }, '#f2ff6b': function (P) { return hsl2hex(P.h2, .95, .72); },
+                  '#ff2a48': function (P) { return hsl2hex(P.h2 + 150, .9, .58); },
+                  '#0e281a': function (P) { return hsl2hex(P.h1, .5, .1); } },
+    'ending':   { '#e8283e': function (P) { return hsl2hex(P.h1, clamp(P.s1 + .1, .6, .8), .48); }, '#c81d33': function (P) { return hsl2hex(P.h1, clamp(P.s1 + .1, .6, .8), .4); },
+                  '#9e1022': function (P) { return hsl2hex(P.h1, .75, .28); }, '#ffe14d': function (P) { return hsl2hex(P.h2, .95, .68); },
+                  '#28080e': function (P) { return hsl2hex(P.h1, .65, .09); } }
+  };
+  var MAP = MAPS[page] || night;
+  var HEXES = Object.keys(MAP), RGBS = HEXES.map(function (h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; });
+  var RX = new RegExp(HEXES.map(function (h) { return h; }).concat(RGBS.map(function (c) { return '(?:rgba?)\\(\\s*' + c[0] + ',\\s*' + c[1] + ',\\s*' + c[2] + '\\b'; })).join('|'), 'gi');
   var SKIP = '[data-chat],[data-np],.chatbox,#ahbAlert,#ahbGreet,#ahbLogo,#fxLane,#ahbSpChip';
   var SKIPSEL = /\.cm\b|chatbox|ahbAlert|ahbGreet|ahbLogo|fxLane|\.cbk|\.sk\b|ahbSp/;
   var recs = [], scanned = false;
   function rgbOf(hex) { return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]; }
+  function srcHex(m) { var l = m.toLowerCase(); if (l[0] === '#') return l; var n = l.replace(/^rgba?\(/, '').split(',').map(function (x) { return parseInt(x, 10); });
+    for (var i = 0; i < RGBS.length; i++) if (RGBS[i][0] === n[0] && RGBS[i][1] === n[1] && RGBS[i][2] === n[2]) return HEXES[i]; return null; }
   function fill(tpl, P) {
-    return tpl.replace(RX, function (m, a1, a2, a3) {
-      var key = /#d9894a|217/i.test(m) ? 'c1' : /#e0566a|224/i.test(m) ? 'c2' : 'c3', hex = P[key];
-      var fn = a1 || a2 || a3; if (!fn) return hex; var c = rgbOf(hex); return fn + '(' + c[0] + ', ' + c[1] + ', ' + c[2];
+    return tpl.replace(RX, function (m) {
+      var src = srcHex(m), hex = P ? MAP[src](P) : src; if (!hex) return m;
+      if (m[0] === '#') return hex; var c = rgbOf(hex); return m.replace(/^(rgba?)\(.*$/i, '$1(') + c[0] + ', ' + c[1] + ', ' + c[2];
     });
   }
   var TR = 'color 1.2s ease, background-color 1.2s ease, border-color 1.2s ease, fill 1.2s ease, stroke 1.2s ease, stop-color 1.2s ease';
@@ -95,7 +115,7 @@
   }
   var lastKey = '';
   function apply(P) {
-    if (!root) return; scan(); P = P || DEF; var key = P.c1 + P.c2 + P.c3; if (key === lastKey) return; lastKey = key;
+    if (!root) return; scan(); if (P && P.h1 == null && MAP !== night) P = null; var key = P ? JSON.stringify(P) : 'def'; if (key === lastKey) return; lastKey = key;
     recs.forEach(function (r) { r.st.setProperty(r.p, fill(r.t, P), r.pri); });
   }
   function applyFrom(o) { apply(o && !o.idle && !o.err && o.pal ? o.pal : null); chip(o && o.err); }

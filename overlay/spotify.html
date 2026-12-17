@@ -27,7 +27,7 @@ a{color:#7fd4ff}
 .hide{display:none}
 </style></head><body><main>
 <h1>Connect Spotify to your overlay</h1>
-<p class="sub">Your Live and Just Chatting scenes will take their colours from the album cover of the song that's playing. One-time setup, about 5 minutes.</p>
+<p class="sub">All five scenes (Live, Just Chatting, Starting, BRB, Ending) will take their colours from the album cover of the song that's playing. One-time setup, about 5 minutes.</p>
 
 <section class="card" id="s1">
   <h2><span class="n">1</span>Make a Spotify app (free)</h2>
@@ -49,9 +49,12 @@ a{color:#7fd4ff}
 
 <section class="card hide" id="s3">
   <h2><span class="n">3</span>Use these links in TikTok LIVE Studio</h2>
-  <p>In LIVE Studio, open your <b>Live</b> scene's overlay source and replace its link with the first one, then do the same for <b>Just Chatting</b>. These links contain your private Spotify key, so don't share them or show them on stream.</p>
+  <p>In LIVE Studio, open each scene's overlay source and replace its link with the matching one below. These links contain your private Spotify key, so don't share them or show them on stream.</p>
   <div class="row"><b style="width:120px">Live</b><span class="mono" id="l1"></span><button class="sec" data-c="l1">Copy</button></div>
   <div class="row"><b style="width:120px">Just Chatting</b><span class="mono" id="l2"></span><button class="sec" data-c="l2">Copy</button></div>
+  <div class="row"><b style="width:120px">Starting</b><span class="mono" id="l3"></span><button class="sec" data-c="l3">Copy</button></div>
+  <div class="row"><b style="width:120px">BRB</b><span class="mono" id="l4"></span><button class="sec" data-c="l4">Copy</button></div>
+  <div class="row"><b style="width:120px">Ending</b><span class="mono" id="l5"></span><button class="sec" data-c="l5">Copy</button></div>
   <p class="sub" style="margin:10px 0 0">The login lasts about 6 months (Spotify's rule). When it expires, the overlay goes back to its normal colours and shows a small note; just come back here and connect again.</p>
 </section>
 
@@ -84,7 +87,7 @@ a{color:#7fd4ff}
   function showLinks(c, r) {
     var key = btoa(JSON.stringify({ c: c, r: r })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     var base = location.origin + location.pathname.replace(/spotify\.html$/, '');
-    $('l1').textContent = base + 'live.html?sp=' + key; $('l2').textContent = base + 'just-chatting.html?sp=' + key;
+    $('l1').textContent = base + 'live.html?sp=' + key; $('l2').textContent = base + 'just-chatting.html?sp=' + key; $('l3').textContent = base + 'starting.html?sp=' + key; $('l4').textContent = base + 'brb.html?sp=' + key; $('l5').textContent = base + 'ending.html?sp=' + key;
     $('s3').classList.remove('hide'); $('s4').classList.remove('hide');
   }
   window.ahbSpOnUpdate = function (o) {
