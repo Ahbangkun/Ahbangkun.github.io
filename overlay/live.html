@@ -555,7 +555,7 @@ if (CFG.test) {
   const MAXW=+(P.get('maxspawn')||16), LIFE=+(P.get('spawnlife')||90)*1000;
   const W=new Map();
   function spawn(d){
-    if(!laneEl||P.get('spawn')==='0') return null;
+    if(!laneEl||P.get('spawn')!=='1') return null;
     const id=idOf(d); let w=W.get(id);
     if(w){w.seen=Date.now();return w;}
     if(W.size>=MAXW){let old=null;for(const v of W.values()) if(!old||v.seen<old.seen) old=v; if(old) remove(old);}
@@ -737,7 +737,7 @@ if (CFG.test) {
     d=d||{};
     try{
       const nm=nameOf(d), short=nm.length>18?nm.slice(0,17)+'…':nm;
-      if(ev==='chat'&&/^\s*!bonk/i.test(d.comment||'')){ if(!(window.ahbBad&&ahbBad(d.comment||''))) bonkCmd(d,d.comment); return; }
+      if(ev==='chat'&&P.get('spawn')==='1'&&/^\s*!bonk/i.test(d.comment||'')){ if(!(window.ahbBad&&ahbBad(d.comment||''))) bonkCmd(d,d.comment); return; }
       if(ev==='chat'){ if(!(window.ahbBad&&ahbBad(d.comment||''))){ const w=spawn(d); if(w&&window.ahbTier&&ahbTier(d)==='fan') makeFan(w.el); say(w,d.comment||''); } }
       else if(ev==='like'){ likeRain(d); }
       else if(ev==='member'){ spawn(d); greet(d); }
