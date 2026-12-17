@@ -793,6 +793,28 @@ if (CFG.test) {
     setInterval(()=>{onEvent('member',{nickname:N[i%N.length],uniqueId:N[i%N.length]});i++},2500); }
 })();
 </script>
+<style id="ahbLogoCss">
+#ahbLogo{position:absolute;z-index:8;pointer-events:none}
+#ahbLogo img{display:block;width:100%;height:auto;transform-origin:50% 60%;animation:ahbLogoIn .9s cubic-bezier(.2,1.6,.4,1) both, ahbLogoBob 4.5s ease-in-out 1s infinite}
+@keyframes ahbLogoIn{0%{transform:scale(.2) rotate(-12deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes ahbLogoBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-1deg)}}
+</style>
+<script id="ahbLogoJs">(function(){
+var root=document.querySelector('.root'); if(!root) return;
+var page=(location.pathname.split('/').pop()||'').replace('.html','');
+var q=new URLSearchParams(location.search); if(q.get('logo')==='0') return;
+var spot={'live':{l:1497,t:710,w:390},'just-chatting':{l:22,t:4,w:262},'starting':{l:40,t:660,w:500},'brb':{l:40,t:660,w:500},'ending':{l:40,t:660,w:500}}[page];
+if(!spot) return;
+if(page==='just-chatting'){var bar=root.querySelector('.hw');if(bar&&/Ahbangkun/.test(bar.textContent)){bar.style.visibility='hidden';var s=bar.nextElementSibling;if(s&&s.tagName.toLowerCase()==='svg')s.style.visibility='hidden';}}
+if(page==='starting'||page==='brb'||page==='ending'){var tag=root.querySelector('.tagin');if(tag)tag.style.display='none';}
+var d=document.createElement('div');d.id='ahbLogo';d.style.left=spot.l+'px';d.style.top=spot.t+'px';d.style.width=spot.w+'px';
+d.innerHTML='<img src="img/logo-ahbangkun.webp" alt="Ahbangkun logo" onerror="this.onerror=null;this.src=\'img/logo-ahbangkun.png\'">';
+root.appendChild(d);
+function replay(){var i=d.querySelector('img');i.style.animation='none';void i.offsetWidth;i.style.animation='';}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)replay();});
+window.addEventListener('obsSourceVisibleChanged',function(e){if(e.detail&&e.detail.visible)replay();});
+var last=performance.now();(function f(t){if(t-last>800)replay();last=t;requestAnimationFrame(f);})(last);
+})();</script>
 <script id="autofit">
 (function(){const st=document.querySelector('.root');if(!st)return;const d=document.documentElement,b=document.body;
 d.style.overflow=b.style.overflow='hidden';b.style.margin='0';d.style.width=b.style.width='100%';d.style.height=b.style.height='100%';
