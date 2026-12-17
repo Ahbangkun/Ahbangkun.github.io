@@ -803,9 +803,9 @@ if (CFG.test) {
 var root=document.querySelector('.root'); if(!root) return;
 var page=(location.pathname.split('/').pop()||'').replace('.html','');
 var q=new URLSearchParams(location.search); if(q.get('logo')==='0') return;
-var spot={'live':{l:1497,t:710,w:390},'just-chatting':{l:22,t:4,w:262},'starting':{l:40,t:660,w:500},'brb':{l:40,t:660,w:500},'ending':{l:40,t:660,w:500}}[page];
+var spot={'live':{l:14,t:2,w:236},'just-chatting':{l:22,t:4,w:262},'starting':{l:24,t:540,w:690},'brb':{l:24,t:540,w:690},'ending':{l:24,t:540,w:690}}[page];
 if(!spot) return;
-if(page==='just-chatting'){var bar=root.querySelector('.hw');if(bar&&/Ahbangkun/.test(bar.textContent)){bar.style.visibility='hidden';var s=bar.nextElementSibling;if(s&&s.tagName.toLowerCase()==='svg')s.style.visibility='hidden';}}
+if(page==='just-chatting'||page==='live'){var bar=root.querySelector('.hw');if(bar&&/Ahbangkun/.test(bar.textContent)){bar.style.visibility='hidden';var s=bar.nextElementSibling;if(s&&s.tagName.toLowerCase()==='svg')s.style.visibility='hidden';}}
 if(page==='starting'||page==='brb'||page==='ending'){var tag=root.querySelector('.tagin');if(tag)tag.style.display='none';}
 var d=document.createElement('div');d.id='ahbLogo';d.style.left=spot.l+'px';d.style.top=spot.t+'px';d.style.width=spot.w+'px';
 d.innerHTML='<img src="img/logo-ahbangkun.webp" alt="Ahbangkun logo" onerror="this.onerror=null;this.src=\'img/logo-ahbangkun.png\'">';
