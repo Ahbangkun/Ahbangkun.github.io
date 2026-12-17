@@ -127,6 +127,37 @@
 .cm.fan .nm::before{content:'♥ FAN';display:inline-block;transform:skewX(12deg);background:#FFC24A;color:#111;font-size:12px;padding:1px 6px;margin-right:8px;vertical-align:2px}
 .cm.fan .av{border-color:#FFC24A;box-shadow:5px 5px 0 #FF2A3D,0 0 18px rgba(255,194,74,.7)}
 @keyframes fanShine{0%{background-position:-150% 0}60%,100%{background-position:250% 0}}
+/* ===== sticker-banner chat (tiers) ===== */
+.chatbox .cm{position:relative;gap:0;padding:20px 16px 10px 0;align-items:flex-start}
+.chatbox .cm .av{position:absolute;left:2px;top:2px;width:46px;height:46px;border-radius:50%;border:3px solid #1B1B1D;box-shadow:0 0 0 3px #fff;transform:rotate(-6deg);z-index:4;margin:0;filter:none}
+.chatbox .cm .bd{flex:1;min-width:0;position:relative;transform:rotate(var(--rot,0deg));margin-left:8px}
+.chatbox .cm .nm{position:absolute;left:36px;top:-17px;z-index:3;max-width:72%;background:#fff;color:var(--nc,#1B1B1D);border:3px solid #1B1B1D;border-radius:999px;padding:1px 16px 3px 16px;font-family:'Dela Gothic One',sans-serif;font-size:15px;letter-spacing:.02em;transform:none;box-shadow:2px 3px 0 #1B1B1D;margin:0}
+.chatbox .cm .nm span{transform:none}
+.chatbox .cm .nm::before{content:none}
+.chatbox .cm .tx{position:relative;z-index:1;display:block;max-width:100%;margin:0;box-sizing:border-box;padding:22px 20px 12px 52px;border-radius:20px;color:var(--fg,#1B1B1D);background:var(--bg);border:3.5px solid #1B1B1D;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ring,#FF8A1F),4px 6px 0 7px rgba(0,0,0,.35);font-family:'M PLUS 1p',sans-serif;font-weight:900;font-size:21px;line-height:1.25;transform:none;text-shadow:none}
+.chatbox .cm .tx b,.chatbox .cm .tx::before,.chatbox .cm .tx::after{display:none}
+.chatbox .cm .tx i{background:var(--fg,#1B1B1D)}
+.chatbox .cm.shake .tx{animation:none}
+.chatbox .cm.shake .bd{animation:stShake .35s steps(5) .45s 1}
+@keyframes stShake{0%,100%{transform:rotate(var(--rot,0deg))}25%{transform:rotate(var(--rot,0deg)) translate(-3px,1px)}50%{transform:rotate(var(--rot,0deg)) translate(3px,-1px)}75%{transform:rotate(var(--rot,0deg)) translate(-2px,0)}}
+/* tiers */
+.chatbox .cm{--bg:radial-gradient(circle,rgba(255,255,255,.35) 1.6px,transparent 2px) 0 0/11px 11px,linear-gradient(100deg,#FFB54A 0%,#FF8A1F 100%);--fg:#1B1B1D;--ring:#FF8A1F;--nc:#E8731A}
+.chatbox .cm.guest{--bg:linear-gradient(100deg,#F4F1EA,#E4DFD4);--fg:#5d5a55;--ring:#C9C3B6;--nc:#8a857c}
+.chatbox .cm.guest .tx{font-size:19px;padding:20px 18px 10px 50px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ring)}
+.chatbox .cm.guest .av{filter:grayscale(.7)}
+.chatbox .cm.fan{--bg:radial-gradient(circle,rgba(255,255,255,.22) 1.6px,transparent 2px) 0 0/11px 11px,linear-gradient(100deg,#FF4A5E 0%,#C8102E 100%);--fg:#fff;--ring:#FFC24A;--nc:#C8102E}
+.chatbox .cm.fan .nm::after{content:'♥ FAN';margin-left:8px;font-size:11px;background:#FFC24A;color:#1B1B1D;border-radius:6px;padding:0 5px;vertical-align:2px}
+.chatbox .cm.mod{--bg:repeating-linear-gradient(135deg,rgba(255,255,255,.10) 0 10px,transparent 10px 20px),linear-gradient(100deg,#2BD37E 0%,#0F8A4D 100%);--fg:#fff;--ring:#1B1B1D;--nc:#0F8A4D}
+.chatbox .cm.mod .nm::after{content:'MOD';margin-left:8px;font-size:11px;background:#1B1B1D;color:#fff;border-radius:6px;padding:0 5px;vertical-align:2px}
+.chatbox .cm.rb .bd::before{content:'';position:absolute;inset:-9px;border-radius:28px;background:linear-gradient(90deg,#ff2a3d,#ff8a1f,#ffe14d,#22d37a,#2ef2ff,#7a5cff,#ff3cac,#ff2a3d);background-size:300% 100%;animation:rbFlow 2.2s linear infinite;z-index:0}
+.chatbox .cm.rb .tx{box-shadow:0 0 0 4px #fff,4px 6px 0 7px rgba(0,0,0,.35)}
+.chatbox .cm.old.rb .bd::before{animation:none}
+/* stickers */
+.chatbox .cm .sk{position:absolute;z-index:5;pointer-events:none;animation:skWig 2.6s ease-in-out infinite;will-change:transform}
+.chatbox .cm.old .sk{animation:none}
+.chatbox .cm .sk svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes skWig{0%,100%{transform:rotate(var(--sr,0deg))}50%{transform:rotate(calc(var(--sr,0deg) + 9deg)) scale(1.06)}}
+@keyframes rbFlow{from{background-position:0 0}to{background-position:300% 0}}
 </style>
 <script id="chatjs">
 (function(){
@@ -137,6 +168,30 @@
   const col=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return COLS[Math.abs(h)%COLS.length]};
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const MAX=14;
+  const STK=(function(){const K='#1B1B1D';const w=p=>'<svg viewBox="0 0 40 40"><g stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">'+p+'</g><g stroke="'+K+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">'+p+'</g></svg>';
+    const S={
+      star:c=>w('<path d="M20 4l4.6 9.8 10.4 1.2-7.7 7.2 2.1 10.4L20 27.4l-9.4 5.2 2.1-10.4L5 15l10.4-1.2z" fill="'+c+'"/>'),
+      spark:c=>w('<path d="M20 3C21.5 15 25 18.5 37 20 25 21.5 21.5 25 20 37 18.5 25 15 21.5 3 20 15 18.5 18.5 15 20 3z" fill="'+c+'"/>'),
+      heart:c=>w('<path d="M20 34C9 26 4 20 4 13a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 7-5 13-16 21z" fill="'+c+'"/>'),
+      x:c=>w('<path d="M8 13l5-5 7 7 7-7 5 5-7 7 7 7-5 5-7-7-7 7-5-5 7-7z" fill="'+c+'"/>'),
+      spiral:c=>w('<circle cx="20" cy="20" r="15" fill="'+c+'"/><path d="M20 20a2.5 2.5 0 0 1 5 0 5 5 0 0 1-10 0 7.5 7.5 0 0 1 15 0 10 10 0 0 1-20 0" fill="none"/>'),
+      bolt:c=>w('<path d="M23 3L8 23h10l-3 14 17-21H22z" fill="'+c+'"/>'),
+      crown:c=>w('<path d="M5 30V12l8 7 7-11 7 11 8-7v18z" fill="'+c+'"/><circle cx="20" cy="22" r="2.5" fill="#FF2A48"/>'),
+      antenna:c=>w('<path d="M12 30C14 18 20 10 31 7" fill="none"/><circle cx="11" cy="31" r="6" fill="'+c+'"/>'),
+      shield:c=>w('<path d="M20 4l13 5v9c0 9-6 15-13 18-7-3-13-9-13-18V9z" fill="'+c+'"/><path d="M14 20l4 4 8-9" fill="none"/>'),
+      bubble:c=>w('<circle cx="20" cy="20" r="13" fill="'+c+'"/><circle cx="15" cy="15" r="3" fill="#fff"/>')
+    };
+    const SET={guest:[['x','#C9C3B6']],
+      follower:[['star','#FFE14D'],['spiral','#FF8A1F'],['x','#FF2A48'],['spark','#fff']],
+      fan:[['crown','#FFC24A'],['heart','#FF2A48'],['antenna','#FF2A48'],['spark','#FFC24A'],['spiral','#FF8A1F']],
+      mod:[['shield','#2BD37E'],['bolt','#FFE14D'],['star','#fff'],['x','#1B1B1D']]};
+    const SPOTS=[{right:'-6px',top:'-16px',s:38},{right:'34px',bottom:'-14px',s:30},{left:'-14px',bottom:'-10px',s:28}];
+    return function(el,tier){const bd=el.querySelector('.bd'); if(!bd) return; const key=el.classList.contains('mod')?'mod':(SET[tier]?tier:'follower');
+      const pool=SET[key].slice().sort(()=>Math.random()-.5); const n=key==='guest'?1:(key==='fan'?3:2);
+      for(let i=0;i<n&&i<pool.length;i++){const sp=SPOTS[i],d=document.createElement('div');d.className='sk';d.style.width=d.style.height=sp.s+'px';
+        for(const k of ['left','right','top','bottom']) if(sp[k]) d.style[k]=sp[k];
+        d.style.setProperty('--sr',((Math.random()*40-20)|0)+'deg'); d.style.animationDelay=(-Math.random()*2.6).toFixed(2)+'s';
+        d.innerHTML=S[pool[i][0]](pool[i][1]); bd.appendChild(d);} };})();
   function add(d){
     const EMO={"smile": "😊", "happy": "😄", "angry": "😠", "cry": "😢", "embarrassed": "😳", "surprised": "😮", "wronged": "🥺", "shout": "😫", "flushed": "😳", "yummy": "😋", "complacent": "😌", "drool": "🤤", "scream": "😱", "weep": "😭", "speechless": "😶", "funnyface": "🤪", "laughwithtears": "😂", "wicked": "😈", "facewithrollingeyes": "🙄", "sulk": "😤", "thinking": "🤔", "lovely": "🥰", "greedy": "🤑", "wow": "🤩", "joyful": "😁", "hehe": "😏", "slap": "🤚", "tears": "😢", "stun": "😵", "cute": "🥰", "blink": "😉", "disdain": "😒", "astonish": "😲", "rage": "😡", "cool": "😎", "excited": "🤩", "proud": "😤", "smileface": "☺️", "evil": "👿", "angel": "😇", "laugh": "😆", "pride": "😤", "nap": "😴", "loveface": "😍", "awkward": "😅", "shock": "😨", "heart": "❤️", "like": "👍", "fire": "🔥", "rose": "🌹", "gift": "🎁", "kiss": "😘", "sad": "😞", "shy": "☺️"};const raw=String(d.comment||'').trim(); const emotes=Array.isArray(d.emotes)?d.emotes:[]; if(!raw&&!emotes.length) return; if(window.ahbBad&&ahbBad(raw)) return;const text=raw.replace(/\[([a-z]+)\]/gi,(m,k)=>EMO[k.toLowerCase()]||m);const toks=Array.from(text.slice(0,200)).map(c=>({c}));emotes.slice().sort((a,b)=>(b.placeInComment||0)-(a.placeInComment||0)).forEach(e=>{const im=(e.emote&&e.emote.image)||e.image||{}; const lst=im.url||im.urlList||im.url_list||[]; const u=e.emoteImageUrl||e.imageUrl||im.imageUrl||(Array.isArray(lst)?lst[0]:lst); if(!u) return; const pos=e.placeInComment!=null?e.placeInComment:(e.index!=null?e.index:toks.length); const i=Math.min(toks.length,Math.max(0,+pos||0)); toks.splice(i,0,{img:u});});
     const name=(window.ahbName||(x=>x))(d.nickname||d.uniqueId||'viewer'), pic=d.profilePictureUrl||(d.userDetails&&d.userDetails.profilePictureUrls&&d.userDetails.profilePictureUrls[0])||'';
@@ -144,8 +199,8 @@
     el.style.setProperty('--c',col(d.uniqueId||name));
     el.innerHTML='<div class="av"'+(pic?' style="background-image:url(&quot;'+esc(pic)+'&quot;)"':'')+'></div><div class="bd"><div class="nm"><span>'+esc(name)+'</span></div><div class="tx"><b class="l1"></b><b class="l2"></b><b class="l3"></b><span></span><i></i></div></div>';
     box.appendChild(el);
-    (function(){const P=['polygon(5% 10%,30% 2%,66% 8%,100% 0,96% 55%,100% 100%,60% 92%,24% 100%,6% 90%,6% 64%,0 46%,6% 40%)', 'polygon(6% 0,45% 6%,100% 2%,97% 40%,100% 92%,55% 100%,10% 94%,6% 66%,0 52%,6% 44%)', 'polygon(4% 6%,52% 0,100% 8%,95% 50%,98% 100%,40% 94%,7% 100%,6% 62%,0 40%,7% 36%)'];el.style.setProperty('--poly',P[Math.random()*P.length|0]);el.style.setProperty('--rot',((Math.random()*5-2.5).toFixed(1))+'deg');
-      const tier=window.ahbTier?ahbTier(d):'follower'; el.classList.add(tier); if(window.ahbRainbow&&ahbRainbow(d)) el.classList.add('rb');
+    (function(){const P=['polygon(5% 10%,30% 2%,66% 8%,100% 0,96% 55%,100% 100%,60% 92%,24% 100%,6% 90%,6% 64%,0 46%,6% 40%)', 'polygon(6% 0,45% 6%,100% 2%,97% 40%,100% 92%,55% 100%,10% 94%,6% 66%,0 52%,6% 44%)', 'polygon(4% 6%,52% 0,100% 8%,95% 50%,98% 100%,40% 94%,7% 100%,6% 62%,0 40%,7% 36%)'];el.style.setProperty('--poly',P[Math.random()*P.length|0]);el.style.setProperty('--rot',((Math.random()*3-1.5).toFixed(1))+'deg');
+      const tier=window.ahbTier?ahbTier(d):'follower'; el.classList.add(tier); if(window.ahbRainbow&&ahbRainbow(d)) el.classList.add('rb'); try{STK(el,tier)}catch(e){}
       if(tier==='guest'){ el.classList.add('vg'); }
       else if(tier==='fan'){ el.classList.add('v0','shake'); const l4=document.createElement('b'); l4.className='l4'; el.querySelector('.tx').insertBefore(l4, el.querySelector('.tx span')); }
       else { el.classList.add('v'+(Math.random()*4|0)); if(Math.random()<.5) el.classList.add('shake'); } })();
