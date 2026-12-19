@@ -9,6 +9,7 @@
   const SUB = [ // matched anywhere once spaces/punctuation are removed
     'fuck','fck','phuck','motherf','shit','bitch','cunt','nigg','faggot','pussy','asshole','ashole','bastard','slut','whore','retard',
     'wanker','twat','bollock','dildo','jizz','porn','tranny','killyourself','neckyourself',
+    'cibai','chibai','jibai','cipet','kanina','kaninabu','pundek','sohai','gooning','gooner','goonsesh','gooncave',
     'pukimak','lancau','pepek','burit','bangang','bangsat','kontol','jancok','jancuk','ngentot','haramjadah','goblok','pantek',
     'chutiya','madarchod','behenchod','bhenchod','bhosdi','thevidiya','putangina','tangina',
     'mierda','pendejo','cabron','putain','salope','connard','scheisse','scheiße','hurensohn','fotze',
@@ -19,12 +20,12 @@
   ];
   const WORD = [ // matched as whole words only (avoids false hits inside normal words)
     'fuk','fuq','fk','stfu','wtf','dick','cock','cum','fag','fags','prick','tits','rape','raped','kys','wank','spic','coon','paki','chink','kike',
-    'babi','puki','pkm','kote','sial','pantat','anjing','tolol','memek','lanjiao',
+    'goon','goons','cb','knn','ccb','nabei','babi','puki','pkm','kote','sial','pantat','anjing','tolol','memek','lanjiao',
     'puta','puto','joder','coño','verga','merde','gago','ulol','punda','oombu','otha','gaand','randi','бля','cnm','nmsl','sb'
   ];
   SUB.push(...["sexy", "sexual", "sexting", "seks", "porn", "nude", "horny", "boob", "tiddies", "titties", "penis", "vagina", "blowjob", "handjob", "rimjob", "deepthroat", "cumshot", "creampie", "orgasm", "masturbat", "jerkoff", "jackoff", "wankoff", "milf", "hentai", "onlyfans", "nsfw", "erotic", "thicc", "bdsm", "fetish", "kinky", "stepbro", "stepsis", "sugardaddy", "sendnude", "ahegao","fapping","fapper", "lewd", "gyatt", "bussy", "nippl", "condom", "pornhub", "xvideo", "xnxx", "lancap", "bogel", "tetek", "konek", "ngewe", "sange", "bokep", "colmek", "做爱", "做愛", "色情", "自慰", "打飞机", "打飛機", "约炮", "約炮", "奶子", "黄片", "黃片", "骚货", "騷貨", "エロ", "セックス", "おっぱい", "ちんちん", "オナニー", "えっち", "エッチ", "섹스", "야동", "자위", "sexo", "tetas", "follar", "verga", "pornô", "buceta"]);
   WORD.push(...["sex", "fap", "thot", "hoe", "hoes", "nudes", "dick", "cock", "titty", "tits", "booty", "spank", "moan", "moaning", "pp", "horni", "sus69", "seggs", "segs", "smash"]);
-  const INNU=[/(^|[^a-z])(a+h+n*|o+h+|mm+h*|n+g+h+|h+n+g+)[\s~♡❤️!.,…]+(a+h+n*|o+h+|mm+h*|n+g+h+|h+n+g+)[\s~♡❤️!.,…]+(a+h+n*|o+h+|mm+h*|n+g+h+|h+n+g+)([^a-z]|$)/i,/(^|[^a-z])(a+h+n*|o+h+|u+h+n+|n+g+h+|h+n+g+)\s*[~♡❤]/i,/\b(yamete|yamate|ara\s*ara|hn{2,}g+h*|ng+h{2,})\b/i,/\btelu[r]?\s*(saya|aku|ak|aq|sy|ku|ko|kau)\b/i,/\b(batang|anu|burung|pisang|adik|benda)\s*(saya|aku|ak|aq|sy|ku)\s*(ni\s*)?(besar|panjang|keras|tegang|naik|bangun)/i,/\b(keras|tegang|stim|sange)\s*(dah|sudah|gila|weh|la|lah)\b/i,/\b(pelir|butoh|batang\s*zakar|zakar|faraj|kemaluan|melancap|ronggeng)\b/i,/🍆/u,/🍑\s*(💦|👅|🍆)/u,/(💦|👅)\s*🍑/u,/💦\s*👅|👅\s*💦/u,/(🥵|😩|😫)\s*💦/u,/👉\s*👌/u,/👌\s*👈/u,/(^|\D)6\s*9(\D|$)/u,/\bride\s+me\b/i,/\bsit\s+on\s+(my|ur|your)\s+(face|lap)\b/i,/\bstep\s*(bro|sis)\b/i,/\bsend\s+(nudes|pics)\b/i,/\bdaddy\s*(uwu|pls|please|🥵|😩)/i,/\bs\s*e\s*x\b/i];
+  const INNU=[/\b(mak|mok|emak|bapak|bapa)\s*(kau|ko|kao|hang|engkau|lu|mu|korang)\s*(hijau|ijau|green)\b/i,/(^|[^a-z])(a+h+n*|o+h+|mm+h*|n+g+h+|h+n+g+)[\s~♡❤️!.,…]+(a+h+n*|o+h+|mm+h*|n+g+h+|h+n+g+)[\s~♡❤️!.,…]+(a+h+n*|o+h+|mm+h*|n+g+h+|h+n+g+)([^a-z]|$)/i,/(^|[^a-z])(a+h+n*|o+h+|u+h+n+|n+g+h+|h+n+g+)\s*[~♡❤]/i,/\b(yamete|yamate|ara\s*ara|hn{2,}g+h*|ng+h{2,})\b/i,/\btelu[r]?\s*(saya|aku|ak|aq|sy|ku|ko|kau)\b/i,/\b(batang|anu|burung|pisang|adik|benda)\s*(saya|aku|ak|aq|sy|ku)\s*(ni\s*)?(besar|panjang|keras|tegang|naik|bangun)/i,/\b(keras|tegang|stim|sange)\s*(dah|sudah|gila|weh|la|lah)\b/i,/\b(pelir|butoh|batang\s*zakar|zakar|faraj|kemaluan|melancap|ronggeng)\b/i,/🍆/u,/🍑\s*(💦|👅|🍆)/u,/(💦|👅)\s*🍑/u,/💦\s*👅|👅\s*💦/u,/(🥵|😩|😫)\s*💦/u,/👉\s*👌/u,/👌\s*👈/u,/(^|\D)6\s*9(\D|$)/u,/\bride\s+me\b/i,/\bsit\s+on\s+(my|ur|your)\s+(face|lap)\b/i,/\bstep\s*(bro|sis)\b/i,/\bsend\s+(nudes|pics)\b/i,/\bdaddy\s*(uwu|pls|please|🥵|😩)/i,/\bs\s*e\s*x\b/i];
   const P = new URLSearchParams(location.search);
   (P.get('block')||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean).forEach(w=>SUB.push(w));
   const LEET = {'0':'o','1':'i','!':'i','|':'i','3':'e','4':'a','@':'a','$':'s','5':'s','7':'t','+':'t','8':'b','9':'g','€':'e'};
