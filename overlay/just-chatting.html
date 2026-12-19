@@ -689,26 +689,74 @@ window.ahbIntro=play;
   })();
 
   // ---------- text-to-speech for chat (only one overlay page speaks at a time) ----------
-  const TTS={q:[],on:false,last:0};
+  const TTS={q:[],on:false,lastName:'',lastNameT:0,seen:new Map()};
   function ttsOK(){return 'speechSynthesis' in window && P.get('tts')!=='0';}
-  function pickVoice(text){
-    const vs=speechSynthesis.getVoices(); if(!vs.length) return null;
-    const lang=/[\u3040-\u30ff]/.test(text)?'ja':/[\uac00-\ud7af]/.test(text)?'ko':/[\u4e00-\u9fff]/.test(text)?'zh':/\b(saya|awak|kau|tak|nak|boleh|terima kasih|apa|ni)\b/i.test(text)?'ms':'en';
-    return vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang))||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en'))||vs[0];
+  const MS_W=/\b(saya|aku|awak|kau|ko|korang|kitorang|tak|tk|x|nak|nk|boleh|blh|terima ?kasih|apa|ape|ni|tu|ke|je|jer|lah|la|kan|dah|lagi|lg|sebab|sbb|macam|mcm|yang|yg|dengan|dgn|untuk|utk|bukan|bkn|makan|mkn|best|gila|weh|wei|abang|bang|kak|adik|sikit|banyak|cantik|lawa|comel|hebat|mantap|jom|sini|mana|bila|kenapa|camne|macamana|tengok|lukis|selamat|pagi|petang|malam)\b/gi;
+  function langOf(t){
+    if(/[\u3040-\u30ff]/.test(t)) return 'ja'; if(/[\uac00-\ud7af]/.test(t)) return 'ko'; if(/[\u4e00-\u9fff]/.test(t)) return 'zh';
+    const words=(t.match(/\p{L}+/gu)||[]).length||1, ms=(t.match(MS_W)||[]).length; return ms>=2||ms/words>=.25?'ms':'en';
+  }
+  function pickVoice(lang){
+    const vs=speechSynthesis.getVoices(); if(!vs.length) return null; const want=(P.get('ttsvoice')||'').toLowerCase();
+    if(want&&lang==='en'){ const w=vs.find(v=>v.name.toLowerCase().includes(want)); if(w) return w; }
+    const by=l=>vs.find(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(l)&&/natural|online|neural/i.test(v.name))||vs.find(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(l));
+    return by(lang)||(lang==='ms'?by('id'):null)||by('en')||vs[0];
+  }
+  // chat shorthand -> what a person would actually say
+  const SLANG={en:{lol:'haha',lmao:'hahaha',lmfao:'hahaha',rofl:'hahaha',xd:'haha',brb:'be right back',gg:'good game',ggwp:'good game, well played',wp:'well played',
+      ty:'thank you',tq:'thank you',tqvm:'thank you very much',tysm:'thank you so much',thx:'thanks',thnx:'thanks',np:'no problem',idk:'I don\'t know',idc:'I don\'t care',
+      omg:'oh my god',omfg:'oh my god',btw:'by the way',imo:'in my opinion',ikr:'I know right',wdym:'what do you mean',ngl:'not gonna lie',tbh:'to be honest',fr:'for real',
+      rn:'right now',irl:'in real life',pls:'please',plz:'please',plss:'please',u:'you',ur:'your',r:'are',ya:'you',bc:'because',cuz:'because',coz:'because',
+      gn:'good night',gm:'good morning',hbd:'happy birthday',ily:'I love you',w:'win',dw:'don\'t worry',nvm:'never mind',ofc:'of course',sis:'sis',bro:'bro',
+      asap:'as soon as possible',afk:'away',ppl:'people',msg:'message',pic:'picture',vid:'video',fav:'favourite',ez:'easy',hru:'how are you',wbu:'what about you',sus:'sus'},
+    ms:{x:'tak',tk:'tak',xde:'takde',nk:'nak',sy:'saya',ak:'aku',aq:'aku',ko:'kau',dgn:'dengan',yg:'yang',utk:'untuk',bkn:'bukan',mcm:'macam',lg:'lagi',sbb:'sebab',
+      mkn:'makan',blh:'boleh',dh:'dah',jgn:'jangan',sgt:'sangat',tgk:'tengok',bg:'abang',bng:'abang',kak:'kakak',org:'orang',skrg:'sekarang',cmne:'camne',tq:'terima kasih',
+      tqvm:'terima kasih banyak',wkwk:'haha',wkwkwk:'haha',hehe:'hehe',kn:'kan',jer:'je',pastu:'lepas tu',mmg:'memang',bnyk:'banyak',sikit:'sikit',pe:'apa',ape:'apa'}};
+  const EMO=[[/😂|🤣|😹/gu,' haha '],[/❤️|❤|💕|💖|💗|🥰|😍/gu,' love it '],[/🔥/gu,' fire '],[/👋/gu,' hi '],[/👏/gu,' clap clap '],[/😭/gu,' crying '],[/💀/gu,' I\'m dead '],[/🙏/gu,' please '],[/👍/gu,' nice ']];
+  function cleanName(n){
+    n=String(n||'').replace(/^@/,'').replace(/[_.\-]+/g,' ').replace(/\d{2,}$/,'').replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim();
+    if(!n||!/\p{L}/u.test(n)) return 'someone'; const w=n.split(' '); n=w.slice(0,3).join(' ');
+    return n.length>22?n.slice(0,22):n;
+  }
+  function speakable(msg){
+    let t=String(msg||'');
+    t=t.replace(/https?:\/\/\S+|www\.\S+/gi,' a link ');
+    let em=0; for(const [rx,w] of EMO) t=t.replace(rx,m=>em++<2?w:' ');
+    t=t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,' ');
+    t=t.replace(/@ahbangkun\b/gi,'Ahbangkun').replace(/@([\w.]+)/g,(m,n)=>cleanName(n));
+    if(t.replace(/[^\p{L}]/gu,'').length>4&&t===t.toUpperCase()) t=t.toLowerCase(); // SHOUTING isn't spelled out
+    t=t.replace(/\b(l+o+l+|l+m+a+o+|x+d+)\b/gi,m=>/^l+o/i.test(m)?'lol':/^l/i.test(m)?'lmao':'xd');
+    t=t.replace(/\b(?:ha|he|hi|wk|kw|xd){3,}\w*\b/gi,'haha');                    // hahahahaha, wkwkwkwk
+    t=t.replace(/(\p{L})\1{2,}/gu,'$1$1');                                       // sooooo -> soo
+    t=t.replace(/([!?.])\1+/g,'$1').replace(/([!?]){2,}/g,'$1');                // !!!! -> !
+    const lang=langOf(t.replace(/\bahbangkun\b/gi,''));
+    t=t.replace(/\bahbangkun\b/gi,'Ah bang kun');
+    const dict=Object.assign({},SLANG.en,lang==='ms'?SLANG.ms:{});
+    t=t.replace(/\b[\p{L}']+\b/gu,w=>{const k=w.toLowerCase(); return Object.prototype.hasOwnProperty.call(dict,k)?dict[k]:w;});
+    t=t.replace(/\s+/g,' ').trim();
+    if(t.length>140){ t=t.slice(0,140); t=t.slice(0,Math.max(60,t.lastIndexOf(' ')))+', and so on'; }
+    return {t,lang};
   }
   function ttsNext(){
-    if(!TTS.on||speechSynthesis.speaking) return; const it=TTS.q.shift(); if(!it) return;
-    const u=new SpeechSynthesisUtterance(it); const v=pickVoice(it); if(v){u.voice=v;u.lang=v.lang;}
-    u.rate=+(P.get('ttsrate')||1.05); u.volume=Math.min(1,+(P.get('ttsvol')||1)); u.onend=u.onerror=()=>setTimeout(ttsNext,250);
-    speechSynthesis.speak(u);
+    if(!TTS.on||speechSynthesis.speaking) return;
+    let it=TTS.q.shift(); while(it&&Date.now()-it.at>30000) it=TTS.q.shift(); if(!it) return;   // don't read stale chat
+    const u=new SpeechSynthesisUtterance(it.text); const v=pickVoice(it.lang); if(v){u.voice=v;u.lang=v.lang;}
+    const base=+(P.get('ttsrate')||1.05); u.rate=Math.min(1.6,base*(TTS.q.length>=3?1.2:1)); u.volume=Math.min(1,+(P.get('ttsvol')||1));
+    u.onend=u.onerror=()=>setTimeout(ttsNext,220); speechSynthesis.speak(u);
   }
   function ttsSay(name,msg){
     if(!ttsOK()||!TTS.on) return;
-    msg=String(msg||'').replace(/https?:\/\/\S+/g,'').replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF]/gu,'').trim();
-    if(!msg||msg.startsWith('!')||msg.length>150||!/\p{L}/u.test(msg)) return;
+    const raw=String(msg||'').trim(); if(!raw||raw.startsWith('!')) return;
+    const {t,lang}=speakable(raw); if(!t||!/\p{L}/u.test(t)) return;
+    const now=Date.now(), key=t.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+    for(const [k,at] of TTS.seen) if(now-at>20000) TTS.seen.delete(k);
+    if(TTS.seen.has(key)) return; TTS.seen.set(key,now);                             // skip copy-paste spam
+    const nm=cleanName(name), again=nm===TTS.lastName&&now-TTS.lastNameT<25000; TTS.lastName=nm; TTS.lastNameT=now;
+    const lead=again?'':(lang==='ms'?nm+' kata, ':lang==='en'?nm+' says, ':nm+', ');
     if(TTS.q.length>=5) TTS.q.shift();
-    TTS.q.push(name+' says, '+msg); ttsNext();
+    TTS.q.push({text:lead+t,lang,at:now}); ttsNext();
   }
+  window.ahbTTSText=function(n,m){const s=speakable(m);return s.lang+' | '+s.t;};
   window.ahbTTS=ttsSay;
   if(ttsOK()){
     const start=()=>{TTS.on=true;speechSynthesis.getVoices();ttsNext();};
