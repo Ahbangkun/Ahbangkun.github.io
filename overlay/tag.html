@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Ahbangkun · Tag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=M+PLUS+1p:wght@800&display=swap" rel="stylesheet">
+<!-- A small sticker for stream disclaimers.  ?t=main text  &s=small line  (defaults: #FAKEBLOOD / game effects only)
+     Browser source size: 640 x 170, transparent. -->
+<style>
+  html,body{margin:0;background:transparent;overflow:hidden;width:640px;height:170px}
+  .st{position:absolute;left:24px;top:32px;display:inline-flex;align-items:center;gap:16px;padding:10px 26px 10px 14px;background:#1B1B1D;border:4px solid #fff;
+      border-radius:18px;box-shadow:8px 8px 0 #E8283E;transform:rotate(-3deg);animation:in .7s cubic-bezier(.2,1.5,.4,1) both, bob 4s ease-in-out 1s infinite}
+  .drop{width:56px;height:56px;flex:none;animation:drip 2.4s ease-in-out infinite}
+  .t{font-family:Anton,sans-serif;font-size:46px;line-height:1;letter-spacing:.03em;color:#fff}
+  .t b{color:#E8283E;font-weight:400}
+  .s{font-family:'M PLUS 1p',sans-serif;font-weight:800;font-size:17px;letter-spacing:.12em;color:#3FCF5E;margin-top:4px;text-transform:uppercase}
+  .tape{position:absolute;right:-14px;top:-14px;width:70px;height:24px;background:rgba(242,138,26,.9);transform:rotate(28deg)}
+  @keyframes in{from{opacity:0;transform:translateY(-40px) rotate(-12deg) scale(.6)}to{opacity:1;transform:rotate(-3deg)}}
+  @keyframes bob{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-4px)}}
+  @keyframes drip{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(3px) scaleY(1.06)}}
+</style></head><body>
+<div class="st">
+  <svg class="drop" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C32 4 12 30 12 42a20 20 0 0 0 40 0C52 30 32 4 32 4z" fill="#E8283E" stroke="#fff" stroke-width="4"/><ellipse cx="25" cy="40" rx="4" ry="7" fill="#fff" opacity=".55"/></svg>
+  <div><div class="t" id="t"><b>#</b>FAKEBLOOD</div><div class="s" id="s">game effects only · no real violence</div></div>
+  <i class="tape"></i>
+</div>
+<script>
+  (function(){const P=new URLSearchParams(location.search),t=P.get('t'),s=P.get('s');
+    if(t){const e=document.getElementById('t');e.textContent='';const h=t.startsWith('#');if(h){const b=document.createElement('b');b.textContent='#';e.appendChild(b);}e.appendChild(document.createTextNode((h?t.slice(1):t).toUpperCase()));}
+    if(s!==null) document.getElementById('s').textContent=s;
+    function replay(){const st=document.querySelector('.st');st.style.animation='none';void st.offsetWidth;st.style.animation='';}
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)replay();});
+    window.addEventListener('obsSourceVisibleChanged',e=>{if(e.detail&&e.detail.visible)replay();});})();
+</script>
+</body></html>
