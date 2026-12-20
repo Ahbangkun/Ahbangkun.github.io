@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Ahbangkun · Censor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=M+PLUS+1p:wght@800&display=swap" rel="stylesheet">
+<!-- Panic-button cover for the game area. Browser source 1432 x 806, shown/hidden with a Streamlabs hotkey. -->
+<style>
+  html,body{margin:0;width:1432px;height:806px;overflow:hidden;background:#0c0c10}
+  .root{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 46%,#1d1e25 0,#0c0c10 70%)}
+  .noise{position:absolute;inset:-50%;background-image:repeating-radial-gradient(circle at 17% 32%,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);animation:nz .25s steps(3) infinite;opacity:.8}
+  @keyframes nz{0%{transform:translate(0,0)}33%{transform:translate(-14px,9px)}66%{transform:translate(11px,-7px)}100%{transform:translate(0,0)}}
+  .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 5px);pointer-events:none}
+  .haz{position:absolute;left:-40px;right:-40px;height:44px;background:repeating-linear-gradient(-45deg,#E8283E 0 34px,#1B1B1D 34px 68px);animation:hz 1.4s linear infinite}
+  .haz.t{top:0}.haz.b{bottom:0;animation-direction:reverse}
+  @keyframes hz{to{background-position:96px 0}}
+  .card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);width:820px;padding:34px 40px 30px;background:#1B1B1D;border:5px solid #fff;border-radius:28px;
+        box-shadow:14px 14px 0 #E8283E;text-align:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+  @keyframes pop{from{transform:translate(-50%,-50%) rotate(-10deg) scale(.5);opacity:0}to{transform:translate(-50%,-50%) rotate(-2deg) scale(1);opacity:1}}
+  .logo{width:300px;display:block;margin:-110px auto 6px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.4));animation:wob 2.4s ease-in-out infinite}
+  @keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-6px)}}
+  .big{font-family:Anton,sans-serif;font-size:96px;line-height:.95;color:#fff;letter-spacing:.02em}
+  .big b{color:#E8283E;font-weight:400}
+  .jp{display:inline-block;margin:14px 0 6px;font-family:'Dela Gothic One',sans-serif;font-size:34px;color:#1B1B1D;background:#F28A1A;padding:4px 18px;transform:rotate(-2deg)}
+  .line{font-family:'M PLUS 1p',sans-serif;font-weight:800;font-size:26px;color:#3FCF5E;letter-spacing:.06em;margin-top:12px;min-height:36px}
+  .eyes{position:absolute;top:118px;width:74px;height:74px;animation:spin 3s linear infinite}
+  .eyes.l{left:60px}.eyes.r{right:60px;animation-direction:reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .glitch{animation:gl 3.2s steps(1) infinite}
+  @keyframes gl{0%,92%,100%{transform:none;text-shadow:none}93%{transform:translate(4px,-2px);text-shadow:-4px 0 #E8283E,4px 0 #3FCF5E}96%{transform:translate(-3px,2px);text-shadow:3px 0 #F28A1A}}
+</style></head><body>
+<div class="root">
+  <div class="noise"></div>
+  <div class="haz t"></div><div class="haz b"></div>
+  <svg class="eyes l" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="44" fill="#F28A1A" stroke="#1B1B1D" stroke-width="6"/><path d="M0 0 m 0 -4 a 4 4 0 1 1 -4 4 a 10 10 0 0 1 12 -10 a 18 18 0 0 1 14 22 a 28 28 0 0 1 -32 18 a 36 36 0 0 1 -18 -40" fill="none" stroke="#1B1B1D" stroke-width="6" stroke-linecap="round"/></svg>
+  <svg class="eyes r" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="44" fill="#F28A1A" stroke="#1B1B1D" stroke-width="6"/><path d="M0 0 m 0 -4 a 4 4 0 1 1 -4 4 a 10 10 0 0 1 12 -10 a 18 18 0 0 1 14 22 a 28 28 0 0 1 -32 18 a 36 36 0 0 1 -18 -40" fill="none" stroke="#1B1B1D" stroke-width="6" stroke-linecap="round"/></svg>
+  <div class="card">
+    <img class="logo" src="img/logo-ahbangkun.webp" alt="">
+    <div class="big glitch">EH, NOT FOR<br><b>TIKTOK</b> 👀</div>
+    <div class="jp">検閲中 · censored</div>
+    <div class="line" id="line">hold up, skipping this part…</div>
+  </div>
+  <div class="scan"></div>
+</div>
+<script>
+(function(){
+  const L=['hold up, skipping this part…','tunggu kejap, bahagian ni tak boleh 🙈','talk amongst yourselves ♪','back to the action in a sec!'];
+  let i=0; setInterval(()=>{i=(i+1)%L.length; document.getElementById('line').textContent=L[i];},2600);
+  function replay(){const c=document.querySelector('.card');c.style.animation='none';void c.offsetWidth;c.style.animation='';}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)replay();});
+  window.addEventListener('obsSourceVisibleChanged',e=>{if(e.detail&&e.detail.visible)replay();});
+})();
+</script>
+</body></html>
