@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahbangkun · Live Captions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=M+PLUS+1p:wght@800;900&family=Noto+Sans+SC:wght@800&family=Noto+Sans+KR:wght@800&family=Noto+Sans+Thai:wght@800&family=Noto+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+  /* The page background is pure blue so Streamlabs can key it out (Color Key: custom colour #0000FF). */
+  :root{--key:#0000FF;--ink:#1B1B1D;--red:#E8283E;--green:#3FCF5E;--orange:#F28A1A}
+  html,body{margin:0;height:100%;background:var(--key);overflow:hidden;cursor:default}
+  #wrap{position:absolute;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 40px}
+  #tag{display:inline-flex;align-items:center;gap:10px;font-family:Anton,sans-serif;font-size:22px;letter-spacing:.1em;color:#fff;background:var(--ink);
+       padding:4px 16px 4px 12px;border-radius:20px;box-shadow:4px 4px 0 var(--red);opacity:0;transition:opacity .3s}
+  #tag i{width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block}
+  #tag b{font-weight:400;color:var(--orange)}
+  #line{max-width:1500px;text-align:center;font-family:'M PLUS 1p','Noto Sans','Noto Sans SC','Noto Sans KR','Noto Sans Thai',sans-serif;font-weight:900;
+        font-size:54px;line-height:1.18;color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;letter-spacing:.01em;
+        display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:opacity .4s}
+  #line .tmp{color:#FFE9C4}
+  #line .bonk{color:var(--orange)}
+  body.idle #line,body.idle #tag{opacity:0}
+  /* control panel: only visible while the mouse is over the window, so it never shows on stream */
+  #ctl{position:absolute;left:12px;top:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 15px system-ui,sans-serif;color:#fff;
+       background:rgba(20,20,24,.92);border-radius:12px;padding:10px 12px;opacity:0;pointer-events:none;transition:opacity .2s}
+  body.hover #ctl{opacity:1;pointer-events:auto}
+  #ctl select,#ctl button{font:inherit;border-radius:8px;border:0;padding:6px 10px;background:#2c2d35;color:#fff}
+  #ctl button.on{background:var(--green);color:var(--ink)}
+  #ctl .fav{background:#2c2d35}
+  #ctl .fav.cur{background:var(--orange);color:var(--ink)}
+  #ctl small{opacity:.7}
+  #msg{position:absolute;left:0;right:0;top:44%;text-align:center;font:700 26px system-ui,sans-serif;color:#fff;text-shadow:0 2px 0 #000}
+</style></head>
+<body class="idle">
+<div id="ctl">
+  <button id="go" class="on">● Listening</button>
+  <span>Language</span><select id="lang"></select>
+  <span id="favs"></span>
+  <small>Keys 1–6 switch language · Space pauses · mouse off the window to hide this bar</small>
+</div>
+<div id="msg"></div>
+<div id="wrap"><div id="tag"><i></i>AHBANGKUN <b id="lg">MS</b></div><div id="line"></div></div>
+<script id="cleanjs">
+// Profanity / slur filter for chat, names and spawns. Messages that match are dropped; names that match show as "viewer".
+// Extra words can be added from the link: ?block=word1,word2
+(function(){
+  const SUB = [ // matched anywhere once spaces/punctuation are removed
+    'fuck','fck','phuck','motherf','shit','bitch','cunt','nigg','faggot','pussy','asshole','ashole','bastard','slut','whore','retard',
+    'wanker','twat','bollock','dildo','jizz','porn','tranny','killyourself','neckyourself',
+    'cibai','chibai','jibai','cipet','kanina','kaninabu','pundek','sohai','gooning','gooner','goonsesh','gooncave',
+    'pukimak','lancau','pepek','burit','bangang','bangsat','kontol','jancok','jancuk','ngentot','haramjadah','goblok','pantek',
+    'chutiya','madarchod','behenchod','bhenchod','bhosdi','thevidiya','putangina','tangina',
+    'mierda','pendejo','cabron','putain','salope','connard','scheisse','scheiße','hurensohn','fotze',
+    'хуй','пизд','ебат','ебан','блять','сука',
+    '操你','肏','他妈','妈的','傻逼','煞笔','屌','鸡巴','雞巴','婊子','贱人','賤人','草泥马','尼玛','王八蛋','狗日','㞗','閪','仆街','撚',
+    '死ね','ちんこ','まんこ','ちんぽ','くたばれ','キチガイ','きちがい','ガイジ','殺す',
+    '씨발','시발','ㅅㅂ','병신','ㅂㅅ','개새끼','좆','존나','미친놈'
+  ];
+  const WORD = [ // matched as whole words only (avoids false hits inside normal words)
+    'fuk','fuq','fk','stfu','wtf','dick','cock','cum','fag','fags','prick','tits','rape','raped','kys','wank','spic','coon','paki','chink','kike',
+    'goon','goons','cb','knn','ccb','nabei','babi','puki','pkm','kote','sial','pantat','anjing','tolol','memek','lanjiao',
+    'puta','puto','joder','coño','verga','merde','gago','ulol','punda','oombu','otha','gaand','randi','бля','cnm','nmsl','sb'
+  ];
+  SUB.push(...["sexy", "sexual", "sexting", "seks", "porn", "nude", "horny", "boob", "tiddies", "titties", "penis", "vagina", "blowjob", "handjob", "rimjob", "deepthroat", "cumshot", "creampie", "orgasm", "masturbat", "jerkoff", "jackoff", "wankoff", "milf", "hentai", "onlyfans", "nsfw", "erotic", "thicc", "bdsm", "fetish", "kinky", "stepbro", "stepsis", "sugardaddy", "sendnude", "ahegao","fapping","fapper", "lewd", "gyatt", "bussy", "nippl", "condom", "pornhub", "xvideo", "xnxx", "lancap", "bogel", "tetek", "konek", "ngewe", "sange", "bokep", "colmek", "做爱", "做愛", "色情", "自慰", "打飞机", "打飛機", "约炮", "約炮", "奶子", "黄片", "黃片", "骚货", "騷貨", "エロ", "セックス", "おっぱい", "ちんちん", "オナニー", "えっち", "エッチ", "섹스", "야동", "자위", "sexo", "tetas", "follar", "verga", "pornô", "buceta"]);
+  WORD.push(...["sex", "fap", "thot", "hoe", "hoes", "nudes", "dick", "cock", "titty", "tits", "booty", "spank", "moan", "moaning", "pp", "horni", "sus69", "seggs", "segs", "smash"]);
+  const INNU=[/\b(mak|mok|emak|bapak|bapa)\s*(kau|ko|kao|hang|engkau|lu|mu|korang)\s*(hijau|ijau|green)\b/i,/(^|[^a-z])(a+h+n*|o+h+|mm+h*|n+g+h+|h+n+g+)[\s~♡❤️!.,…]+(a+h+n*|o+h+|mm+h*|n+g+h+|h+n+g+)[\s~♡❤️!.,…]+(a+h+n*|o+h+|mm+h*|n+g+h+|h+n+g+)([^a-z]|$)/i,/(^|[^a-z])(a+h+n*|o+h+|u+h+n+|n+g+h+|h+n+g+)\s*[~♡❤]/i,/\b(yamete|yamate|ara\s*ara|hn{2,}g+h*|ng+h{2,})\b/i,/\btelu[r]?\s*(saya|aku|ak|aq|sy|ku|ko|kau)\b/i,/\b(batang|anu|burung|pisang|adik|benda)\s*(saya|aku|ak|aq|sy|ku)\s*(ni\s*)?(besar|panjang|keras|tegang|naik|bangun)/i,/\b(keras|tegang|stim|sange)\s*(dah|sudah|gila|weh|la|lah)\b/i,/\b(pelir|butoh|batang\s*zakar|zakar|faraj|kemaluan|melancap|ronggeng)\b/i,/🍆/u,/🍑\s*(💦|👅|🍆)/u,/(💦|👅)\s*🍑/u,/💦\s*👅|👅\s*💦/u,/(🥵|😩|😫)\s*💦/u,/👉\s*👌/u,/👌\s*👈/u,/(^|\D)6\s*9(\D|$)/u,/\bride\s+me\b/i,/\bsit\s+on\s+(my|ur|your)\s+(face|lap)\b/i,/\bstep\s*(bro|sis)\b/i,/\bsend\s+(nudes|pics)\b/i,/\bdaddy\s*(uwu|pls|please|🥵|😩)/i,/\bs\s*e\s*x\b/i];
+  const P = new URLSearchParams(location.search);
+  (P.get('block')||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean).forEach(w=>SUB.push(w));
+  const LEET = {'0':'o','1':'i','!':'i','|':'i','3':'e','4':'a','@':'a','$':'s','5':'s','7':'t','+':'t','8':'b','9':'g','€':'e'};
+  const fold = s => String(s||'').normalize('NFKC').toLowerCase().replace(/[​-‏⁠﻿]/g,'')
+                    .replace(/[01!|3457@$+89€]/g, c => LEET[c] || c)
+                    .normalize('NFKD').replace(/[̀-ͯ]/g,'').normalize('NFC');
+  const squeeze = s => s.replace(/(.)\1+/g,'$1');      // fuuuck -> fuck
+  const trim3 = s => s.replace(/(.)\1\1+/g,'$1');      // niiigger -> nigger (keeps real double letters)
+  const subs = SUB.map(w => fold(w));
+  const subsSq = subs.filter(w => squeeze(w) === w);   // only words with no double letters are safe to squeeze-match
+  const words = new Set(WORD.map(fold)), wordsSq = new Set(WORD.map(fold).filter(w => squeeze(w) === w));
+  function bad(text){
+    if (INNU.some(r=>r.test(String(text||'')))) return true;
+    const t = fold(text); if(!t) return false;
+    const flat = t.replace(/[^\p{L}]/gu,''), flat3 = trim3(flat), flatSq = squeeze(flat);
+    for (const w of subs) if (flat.includes(w) || flat3.includes(w)) return true;
+    for (const w of subsSq) if (flatSq.includes(w)) return true;
+    for (const w of t.split(/[^\p{L}]+/u)) if (w && (words.has(w) || words.has(trim3(w)) || wordsSq.has(squeeze(w)))) return true;
+    // spaced-out letters: "f u c k"
+    const singles = t.split(/[^\p{L}]+/u).filter(Boolean); let run='';
+    for (const w of singles) { if (w.length===1) { run+=w; } else { if(run.length>2 && subs.some(s=>run.includes(s))) return true; run=''; } }
+    if (run.length>2 && subs.some(s=>run.includes(s))) return true;
+    return false;
+  }
+  window.ahbBad = bad;
+  window.ahbName = n => bad(n) ? 'viewer' : n;
+})();
+
+// ---- viewer tiers: fan club (Heart Me / fan badge) > follower > guest (not following) ----
+(function(){
+  let fans={}; try{fans=JSON.parse(localStorage.getItem('ahb_fans')||'{}')}catch(e){}
+  const idOf=d=>String(d.uniqueId||d.userId||d.nickname||'');
+  window.ahbAddFan=d=>{const id=idOf(d); if(!id) return; fans[id]=Date.now(); try{localStorage.setItem('ahb_fans',JSON.stringify(fans))}catch(e){}};
+  window.ahbFanLv=d=>+(d.teamMemberLevel||d.fanTicketCount&&0||0)||0;
+  window.ahbTier=d=>{
+    d=d||{};
+    const badges=JSON.stringify(d.userBadges||d.badges||'').toLowerCase();
+    if((+d.teamMemberLevel>0)||fans[idOf(d)]||badges.includes('fans')||badges.includes('fan_club')||badges.includes('fanclub')) return 'fan';
+    if(d.followRole===0||d.followRole==='0'||d.isFollower===false) return 'guest';
+    return 'follower';
+  };
+})();
+
+(function(){
+  let g={}; try{g=JSON.parse(localStorage.getItem('ahb_gifters')||'{}')}catch(e){}
+  const idOf=d=>String(d.uniqueId||d.userId||d.nickname||'');
+  window.ahbAddGifter=d=>{const id=idOf(d); if(!id) return; g[id]=Date.now(); try{localStorage.setItem('ahb_gifters',JSON.stringify(g))}catch(e){}};
+  window.ahbRainbow=d=>{d=d||{}; return !!g[idOf(d)] || (window.ahbTier&&ahbTier(d)==='fan') || +d.gifterLevel>0;};
+})();
+</script>
+
+<script>
+(function(){
+  const P=new URLSearchParams(location.search);
+  const LANGS=[['ms-MY','Bahasa Melayu'],['en-US','English (US)'],['en-GB','English (UK)'],['en-IN','English (India)'],['id-ID','Bahasa Indonesia'],
+    ['zh-CN','中文 普通话'],['zh-TW','中文 台灣'],['yue-Hant-HK','粵語 Cantonese'],['ja-JP','日本語'],['ko-KR','한국어'],['th-TH','ไทย'],['vi-VN','Tiếng Việt'],
+    ['fil-PH','Filipino'],['ta-IN','தமிழ்'],['hi-IN','हिन्दी'],['ar-SA','العربية'],['es-ES','Español'],['es-MX','Español (MX)'],['pt-BR','Português (BR)'],
+    ['fr-FR','Français'],['de-DE','Deutsch'],['it-IT','Italiano'],['ru-RU','Русский'],['tr-TR','Türkçe'],['nl-NL','Nederlands'],['pl-PL','Polski']];
+  const FAV=(P.get('fav')||'ms-MY,en-US,id-ID,zh-CN,ja-JP,ko-KR').split(',');
+  const $=id=>document.getElementById(id), sel=$('lang'), line=$('line'), msg=$('msg');
+  let lang; try{lang=localStorage.getItem('ahb_cap_lang')}catch(e){} lang=P.get('lang')||lang||'ms-MY';
+  LANGS.forEach(([c,n])=>{const o=document.createElement('option');o.value=c;o.textContent=n+'  ('+c+')';sel.appendChild(o)});
+  sel.value=lang;
+  function drawFavs(){ $('favs').innerHTML=FAV.map((c,i)=>'<button class="fav'+(c===lang?' cur':'')+'" data-c="'+c+'">'+(i+1)+' · '+c.split('-')[0].toUpperCase()+'</button>').join(' ');
+    document.querySelectorAll('.fav').forEach(b=>b.onclick=()=>setLang(b.dataset.c)); }
+  function setLang(c){ lang=c; sel.value=c; try{localStorage.setItem('ahb_cap_lang',c)}catch(e){} $('lg').textContent=c.split('-')[0].toUpperCase(); drawFavs(); restart(); }
+  sel.onchange=()=>setLang(sel.value);
+  $('lg').textContent=lang.split('-')[0].toUpperCase(); drawFavs();
+
+  // hide the control bar unless the mouse is over the window
+  let ht; document.addEventListener('mousemove',()=>{document.body.classList.add('hover');clearTimeout(ht);ht=setTimeout(()=>document.body.classList.remove('hover'),2500)});
+  document.addEventListener('mouseleave',()=>document.body.classList.remove('hover'));
+
+  // bad-word masking (same filter as the overlay chat)
+  const isBad=t=>typeof window.ahbBad==='function'&&window.ahbBad(t);
+  function clean(t){
+    const out=t.split(/(\s+)/).map(w=>/\s/.test(w)||!w?w:(isBad(w)?'<span class="bonk">★★★</span>':esc(w))).join('');
+    const plain=out.replace(/<[^>]+>/g,'');
+    return isBad(plain)?'<span class="bonk">[bonk!]</span>':out;
+  }
+  function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ msg.textContent='Open this page in Google Chrome — this browser has no speech recognition.'; return; }
+  let rec=null, on=true, finalTxt='', idleT=null, restartT=null;
+  function show(fin,tmp){
+    const keep=(fin+' '+tmp).trim(); if(!keep) return;
+    // keep only the tail so it stays within two lines
+    const MAX=/^(zh|ja|ko|yue|th)/.test(lang)?46:110; let f=fin, t=tmp;
+    if(t.length>MAX){ t=t.slice(-MAX); f=''; } else if((f+' '+t).length>MAX){ f=f.slice(-(MAX-t.length-1)); const sp=f.indexOf(' '); if(sp>=0&&sp<20&&!/^(zh|ja|ko|yue|th)/.test(lang)) f=f.slice(sp+1); }
+    line.innerHTML=clean(f)+(t?' <span class="tmp">'+clean(t)+'</span>':'');
+    document.body.classList.remove('idle'); $('tag').style.opacity=1;
+    clearTimeout(idleT); idleT=setTimeout(()=>{document.body.classList.add('idle'); finalTxt='';},4500);
+  }
+  function start(){
+    if(!on) return;
+    rec=new SR(); rec.lang=lang; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=1;
+    rec.onresult=e=>{ let tmp=''; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) finalTxt=(finalTxt+' '+r[0].transcript).trim(); else tmp+=r[0].transcript; }
+      if(finalTxt.length>400) finalTxt=finalTxt.slice(-200); show(finalTxt,tmp.trim()); msg.textContent=''; };
+    rec.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ on=false; $('go').classList.remove('on'); $('go').textContent='○ Paused';
+        msg.textContent='Click the 🎤 / lock icon in the address bar and allow the microphone, then press Space.'; }
+      else if(e.error==='network'){ msg.textContent='No internet for speech — retrying…'; } };
+    rec.onend=()=>{ clearTimeout(restartT); if(on) restartT=setTimeout(start,250); };
+    try{ rec.start(); }catch(e){ restartT=setTimeout(start,800); }
+  }
+  function restart(){ finalTxt=''; line.innerHTML=''; if(rec){ try{rec.onend=null;rec.abort();}catch(e){} } if(on) start(); }
+  function toggle(){ on=!on; $('go').classList.toggle('on',on); $('go').textContent=on?'● Listening':'○ Paused'; if(on) start(); else if(rec){ try{rec.onend=null;rec.abort();}catch(e){} document.body.classList.add('idle'); } }
+  $('go').onclick=toggle;
+  document.addEventListener('keydown',e=>{ if(e.target===sel) return;
+    if(e.code==='Space'){ e.preventDefault(); toggle(); }
+    const n=+e.key; if(n>=1&&n<=FAV.length) setLang(FAV[n-1]); });
+  start();
+})();
+</script>
+</body></html>
