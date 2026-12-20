@@ -768,7 +768,7 @@ if (CFG.test) {
   }
   window.ahbTTSText=function(n,m){const s=speakable(m);return s.lang+' | '+s.t;};
   window.ahbTTS=ttsSay;
-  if(P.get('ttstest')){setInterval(function(){TTS.on=true;ttsSay('Tester','Text to speech test. Hello chat!');},6000);}
+  if(P.get('ttstest')){var tn=0,tw=['apple','banana','cherry','durian','mango','papaya','rambutan','grape'];setInterval(function(){TTS.on=true;ttsSay('Tester'+(tn%3),'Text to speech test, '+tw[(tn++)%tw.length]+' '+tw[(tn*3)%tw.length]);},6000);}
   if(ttsOK()){
     const start=()=>{TTS.on=true;speechSynthesis.getVoices();ttsNext();};
     if(navigator.locks&&navigator.locks.request){ navigator.locks.request('ahb-tts',()=>new Promise(()=>start())).catch(()=>start()); }
