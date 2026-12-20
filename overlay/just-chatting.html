@@ -758,6 +758,7 @@ window.ahbIntro=play;
   }
   window.ahbTTSText=function(n,m){const s=speakable(m);return s.lang+' | '+s.t;};
   window.ahbTTS=ttsSay;
+  if(P.get('ttstest')){setInterval(function(){TTS.on=true;ttsSay('Tester','Text to speech test. Hello chat!');},6000);}
   if(ttsOK()){
     const start=()=>{TTS.on=true;speechSynthesis.getVoices();ttsNext();};
     if(navigator.locks&&navigator.locks.request){ navigator.locks.request('ahb-tts',()=>new Promise(()=>start())).catch(()=>start()); }
