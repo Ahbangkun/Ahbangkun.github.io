@@ -700,7 +700,7 @@ if (CFG.test) {
 
   // ---------- text-to-speech for chat (only one overlay page speaks at a time) ----------
   const TTS={q:[],on:false,lastName:'',lastNameT:0,seen:new Map()};
-  function ttsOK(){return 'speechSynthesis' in window && P.get('tts')!=='0';}
+  function ttsOK(){return 'speechSynthesis' in window && P.get('tts')==='1';}
   const MS_W=/\b(saya|aku|awak|kau|ko|korang|kitorang|tak|tk|x|nak|nk|boleh|blh|terima ?kasih|apa|ape|ni|tu|ke|je|jer|lah|la|kan|dah|lagi|lg|sebab|sbb|macam|mcm|yang|yg|dengan|dgn|untuk|utk|bukan|bkn|makan|mkn|best|gila|weh|wei|abang|bang|kak|adik|sikit|banyak|cantik|lawa|comel|hebat|mantap|jom|sini|mana|bila|kenapa|camne|macamana|tengok|lukis|selamat|pagi|petang|malam)\b/gi;
   function langOf(t){
     if(/[\u3040-\u30ff]/.test(t)) return 'ja'; if(/[\uac00-\ud7af]/.test(t)) return 'ko'; if(/[\u4e00-\u9fff]/.test(t)) return 'zh';
