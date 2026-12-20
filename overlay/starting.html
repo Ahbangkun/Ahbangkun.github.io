@@ -707,6 +707,7 @@ if (CFG.test) {
   function pickVoice(lang){
     const vs=speechSynthesis.getVoices(); if(!vs.length) return null; const want=(P.get('ttsvoice')||'').toLowerCase();
     if(want&&lang==='en'){ const w=vs.find(v=>v.name.toLowerCase().includes(want)); if(w) return w; }
+    if(lang==='en'){ for(const n of ['ana online','aria online','jenny online','zira','hazel','susan','catherine']){ const w=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en')&&v.name.toLowerCase().includes(n)); if(w) return w; } }
     const by=l=>vs.find(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(l)&&/natural|online|neural/i.test(v.name))||vs.find(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(l));
     return by(lang)||(lang==='ms'?by('id'):null)||by('en')||vs[0];
   }
@@ -749,7 +750,7 @@ if (CFG.test) {
     if(!TTS.on||speechSynthesis.speaking) return;
     let it=TTS.q.shift(); while(it&&Date.now()-it.at>30000) it=TTS.q.shift(); if(!it) return;   // don't read stale chat
     const u=new SpeechSynthesisUtterance(it.text); const v=pickVoice(it.lang); if(v){u.voice=v;u.lang=v.lang;}
-    const base=+(P.get('ttsrate')||1.05); u.rate=Math.min(1.6,base*(TTS.q.length>=3?1.2:1)); u.volume=Math.min(1,+(P.get('ttsvol')||1));
+    const base=+(P.get('ttsrate')||1.22); u.pitch=Math.min(2,+(P.get('ttspitch')||1.55)); u.rate=Math.min(1.6,base*(TTS.q.length>=3?1.2:1)); u.volume=Math.min(1,+(P.get('ttsvol')||1));
     u.onend=u.onerror=()=>setTimeout(ttsNext,220); speechSynthesis.speak(u);
   }
   function ttsSay(name,msg){
@@ -766,7 +767,7 @@ if (CFG.test) {
   }
   window.ahbTTSText=function(n,m){const s=speakable(m);return s.lang+' | '+s.t;};
   window.ahbTTS=ttsSay;
-  if(P.get('ttstest')){var tn=0,tw=['apple','banana','cherry','durian','mango','papaya','rambutan','grape'];setInterval(function(){TTS.on=true;ttsSay('Tester'+(tn%3),'Text to speech test, '+tw[(tn++)%tw.length]+' '+tw[(tn*3)%tw.length]);},6000);}
+  if(P.get('ttstest')){var tl=['Hello chat! Welcome to the stream!','Wah, this drawing is so cool la!','Thank you for the gift! Let\'s go!'],tn=0;var ti=setInterval(function(){TTS.on=true;ttsSay('Tester'+tn,tl[tn]);if(++tn>=tl.length)clearInterval(ti);},4500);}
   if(ttsOK()){
     const start=()=>{TTS.on=true;speechSynthesis.getVoices();ttsNext();};
     if(navigator.locks&&navigator.locks.request){ navigator.locks.request('ahb-tts',()=>new Promise(()=>start())).catch(()=>start()); }
